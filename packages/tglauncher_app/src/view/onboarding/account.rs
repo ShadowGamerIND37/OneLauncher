@@ -181,10 +181,10 @@ fn login_card(
         )
         .maybe_child(error.map(|message| error_row(message)))
         .child({
-            let offline_open_a = offline_open.clone();
-            let ely_open_a = ely_open.clone();
-            let offline_open_b = offline_open.clone();
-            let ely_open_b = ely_open.clone();
+            let mut offline_open_a = offline_open.clone();
+            let mut ely_open_a = ely_open.clone();
+            let mut offline_open_b = offline_open.clone();
+            let mut ely_open_b = ely_open.clone();
             rect()
                 .horizontal()
                 .spacing(8.)
