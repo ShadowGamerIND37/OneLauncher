@@ -43,7 +43,7 @@ import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 
 public final class MainMenuFpsSampler {
-    private static final String POLYPLUS_PACKAGE = "org.polyfrost.polyplus.";
+    private static final String POLYPLUS_PACKAGE = "org.tg.tgpolyplus.";
 
     private static final long MAX_TICK_GAP_NANOS = 250L * 1_000_000L;
 
