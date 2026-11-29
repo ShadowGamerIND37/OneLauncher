@@ -198,6 +198,21 @@ impl AuthService {
             .await
     }
 
+    /// Signs in with username + password against the ely.by authserver and
+    /// stores the resulting session as an [`AccountKind::Ely`] account.
+    pub async fn add_ely_account(
+        &self,
+        username: String,
+        password: String,
+    ) -> AuthResult<MinecraftAccount> {
+        let account = crate::ely::ely_by_login(self.net.http(), &username, &password).await?;
+        self.store
+            .lock()
+            .await
+            .add_ely_account_and_save(account)
+            .await
+    }
+
     pub async fn list_accounts(&self) -> Vec<MinecraftAccount> {
         self.store.lock().await.list_accounts()
     }
@@ -387,10 +402,8 @@ impl AuthService {
             Err(err) => return Err(err),
         };
 
-        if account.is_offline() && !self.has_microsoft_account().await {
-            return Err(AuthError::OfflineRequiresMicrosoft);
-        }
-
+        // Offline/crack accounts are allowed without a Microsoft account:
+        // the user explicitly asked to play without owning a Microsoft copy.
         Ok(account)
     }
 

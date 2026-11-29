@@ -12,9 +12,11 @@ use crate::components::{
     use_microsoft_login,
 };
 use crate::hooks::{
-    AddOfflineAccountKeys, RefreshAccountKeys, RemoveAccountKeys, SetDefaultAccountKeys,
+    AddElyAccountKeys, AddOfflineAccountKeys, RefreshAccountKeys, RemoveAccountKeys,
+    SetDefaultAccountKeys,
     accounts_have_microsoft, try_accounts, try_default_account, use_accounts,
-    use_add_offline_account, use_current_account, use_refresh_account, use_remove_account,
+    use_add_ely_account, use_add_offline_account, use_current_account, use_refresh_account,
+    use_remove_account,
     use_set_default_account,
 };
 use crate::i18n::t;
@@ -38,13 +40,18 @@ impl Component for SettingsAccounts {
 
         let msa = use_microsoft_login();
         let add_offline = use_add_offline_account();
+        let add_ely = use_add_ely_account();
         let set_default = use_set_default_account();
         let remove = use_remove_account();
         let refresh = use_refresh_account();
 
         let mut username = use_state(String::new);
+        let mut ely_username = use_state(String::new);
+        let mut ely_password = use_state(String::new);
         let mut show_offline = use_state(|| false);
+        let mut show_ely = use_state(|| false);
         let mut closing_offline = use_state(|| false);
+        let mut closing_ely = use_state(|| false);
 
         use_side_effect(move || {
             if !*closing_offline.read() {
@@ -63,6 +70,24 @@ impl Component for SettingsAccounts {
             }
         });
 
+        use_side_effect(move || {
+            if !*closing_ely.read() {
+                return;
+            }
+            match &*add_ely.read().state() {
+                MutationStateData::Settled { res: Ok(_), .. } => {
+                    closing_ely.set(false);
+                    show_ely.set(false);
+                    ely_username.set(String::new());
+                    ely_password.set(String::new());
+                }
+                MutationStateData::Settled { res: Err(_), .. } => {
+                    closing_ely.set(false);
+                }
+                _ => {}
+            }
+        });
+
         let accounts = try_accounts(&accounts_query).unwrap_or_default();
         let default_account = try_default_account(&default_query);
         let default_id = default_account.as_ref().map(|a| a.id);
@@ -73,6 +98,7 @@ impl Component for SettingsAccounts {
             .then(|| tglauncher_auth::offline_uuid(&offline_name).to_string());
 
         let offline_error = mutation_err_text(&add_offline);
+        let ely_error = mutation_err_text(&add_ely);
 
         let on_confirm_offline = move |_| {
             let name = username.peek().trim().to_string();
@@ -81,6 +107,19 @@ impl Component for SettingsAccounts {
             }
             add_offline.mutate(AddOfflineAccountKeys { username: name });
             closing_offline.set(true);
+        };
+
+        let on_confirm_ely = move |_| {
+            let user = ely_username.peek().trim().to_string();
+            let pass = ely_password.peek().clone();
+            if user.is_empty() || pass.is_empty() {
+                return;
+            }
+            add_ely.mutate(AddElyAccountKeys {
+                username: user,
+                password: pass,
+            });
+            closing_ely.set(true);
         };
 
         let mut rows: Vec<Element> = accounts
@@ -112,6 +151,7 @@ impl Component for SettingsAccounts {
                 msa.pending,
                 msa.error.clone(),
                 move |_| show_offline.set(true),
+                move |_| show_ely.set(true),
                 {
                     let msa = msa.clone();
                     move |_| msa.start()
@@ -130,6 +170,15 @@ impl Component for SettingsAccounts {
                     show_offline,
                 )
             }))
+            .maybe_child(show_ely.read().then(|| {
+                ely_dialog(
+                    ely_username,
+                    ely_password,
+                    ely_error,
+                    on_confirm_ely,
+                    show_ely,
+                )
+            }))
             .maybe_child(msa.popup())
             .into_element()
     }
@@ -141,6 +190,7 @@ fn hero(
     microsoft_pending: bool,
     error: Option<String>,
     on_open_offline: impl FnMut(Event<PressEventData>) + 'static,
+    on_open_ely: impl FnMut(Event<PressEventData>) + 'static,
     on_add_microsoft: impl FnMut(Event<PressEventData>) + 'static,
 ) -> impl IntoElement {
     let (name, subtitle) = match &account {
@@ -224,22 +274,107 @@ fn hero(
                                 .child(
                                     Button::new()
                                         .secondary()
-                                        .enabled(has_microsoft)
                                         .on_press(on_open_offline)
-                                        .child(Icon::new(IconType::Plus).size(16.))
+                                        .child(Icon::new(IconType::Users01).size(16.))
                                         .text(t("tglauncher.settings.accounts.add_offline")),
+                                )
+                                .child(
+                                    Button::new()
+                                        .secondary()
+                                        .on_press(on_open_ely)
+                                        .child(Icon::new(IconType::Key01).size(16.))
+                                        .text(t("tglauncher.settings.accounts.add_ely")),
                                 ),
                         )
                         .map(error, |el, msg| {
                             el.child(hint_line(IconType::AlertTriangle, msg, colors::danger()))
                         })
-                        .maybe(!has_microsoft, |el| {
+                        .maybe(has_microsoft, |el| {
                             el.child(hint_line(
                                 IconType::InfoCircle,
-                                t("tglauncher.settings.accounts.microsoft_required").to_string(),
+                                t("tglauncher.settings.accounts.microsoft_present").to_string(),
                                 colors::fg_secondary(),
                             ))
                         }),
+                ),
+        )
+        .into_element()
+}
+
+fn ely_dialog(
+    username: State<String>,
+    password: State<String>,
+    error: Option<String>,
+    on_confirm: impl FnMut(Event<PressEventData>) + 'static,
+    mut show_ely: State<bool>,
+) -> impl IntoElement {
+    OverlayPopup::new()
+        .on_close(move |()| show_ely.set(false))
+        .child(
+            rect()
+                .width(Size::window_percent(100.))
+                .height(Size::window_percent(100.))
+                .center()
+                .child(
+                    rect()
+                        .vertical()
+                        .width(Size::px(380.))
+                        .max_width(Size::window_percent(90.))
+                        .spacing(16.)
+                        .padding(Gaps::new_all(20.))
+                        .corner_radius(rounded(16.))
+                        .background(colors::page_elevated())
+                        .border(border_all_color(1., colors::component_border()))
+                        .child(
+                            label()
+                                .text(t("tglauncher.settings.accounts.ely.title"))
+                                .font_size(text_size(18.))
+                                .font_weight(FontWeight::SEMI_BOLD)
+                                .color(colors::fg_primary()),
+                        )
+                        .child(
+                            rect()
+                                .vertical()
+                                .width(Size::fill())
+                                .spacing(6.)
+                                .child(field_label(t("tglauncher.settings.accounts.ely.username")))
+                                .child(TextInput::new(username).placeholder(t(
+                                    "tglauncher.settings.accounts.ely.username_placeholder",
+                                ))),
+                        )
+                        .child(
+                            rect()
+                                .vertical()
+                                .width(Size::fill())
+                                .spacing(6.)
+                                .child(field_label(t("tglauncher.settings.accounts.ely.password")))
+                                .child(TextInput::new(password).placeholder(t(
+                                    "tglauncher.settings.accounts.ely.password_placeholder",
+                                ))),
+                        )
+                        .map(error, |el, msg| {
+                            el.child(hint_line(IconType::AlertTriangle, msg, colors::danger()))
+                        })
+                        .child(
+                            rect()
+                                .horizontal()
+                                .width(Size::fill())
+                                .main_align(Alignment::End)
+                                .spacing(8.)
+                                .child(
+                                    Button::new()
+                                        .ghost()
+                                        .on_press(move |_| show_ely.set(false))
+                                        .text(t("tglauncher.common.cancel")),
+                                )
+                                .child(
+                                    Button::new()
+                                        .primary()
+                                        .on_press(on_confirm)
+                                        .child(Icon::new(IconType::Key01).size(16.))
+                                        .text(t("tglauncher.settings.accounts.ely.confirm")),
+                                ),
+                        ),
                 ),
         )
         .into_element()
@@ -637,6 +772,7 @@ fn kind_label(kind: AccountKind) -> &'static str {
     match kind {
         AccountKind::Microsoft => "Microsoft",
         AccountKind::Offline => t("tglauncher.settings.accounts.kind.offline"),
+        AccountKind::Ely => t("tglauncher.settings.accounts.kind.ely"),
     }
 }
 

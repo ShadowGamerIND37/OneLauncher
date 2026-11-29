@@ -4,6 +4,7 @@
 
 mod data;
 mod diagnostics;
+mod ely;
 mod error;
 mod msa;
 mod offline;
@@ -13,6 +14,7 @@ mod store;
 pub use data::{
     AccountKind, BrowserLogin, DeviceCodeLogin, MicrosoftLoginSession, MinecraftAccount,
 };
+pub use ely::{ELY_AUTHSERVER_URL, ely_by_login};
 pub use diagnostics::{AuthErrorGuidance, AuthErrorSample, diagnose_auth_error, preview_samples};
 pub use error::{AuthError, AuthResult, MinecraftAuthError, MinecraftAuthStep};
 pub use msa::PendingBrowserLogin;
