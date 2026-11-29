@@ -189,6 +189,7 @@ impl Actions {
         let _ = self.pump.send(signal);
     }
 
+    #[allow(dead_code)]
     fn bundle_check_due(&self, cluster_id: ClusterId) -> bool {
         self.bundle_checks
             .lock()
@@ -2191,8 +2192,11 @@ impl Actions {
                 if let Err(err) = tglauncher_core::clusters::apply_remote_migrations(&state).await {
                     tracing::error!("cluster migrations failed: {err:#}");
                 }
-                if let Err(err) = tglauncher_core::clusters::ensure_from_bundles(&state).await {
-                    tracing::error!("bundle cluster provisioning failed: {err:#}");
+                // Bundle clusters are no longer auto-provisioned: the launcher
+                // must not pull mods in on its own. Versions still get plain
+                // instances via ensure_from_versions.
+                if let Err(err) = tglauncher_core::clusters::ensure_from_versions(&state).await {
+                    tracing::error!("version cluster provisioning failed: {err:#}");
                 }
             })
             .await;
@@ -2213,8 +2217,10 @@ impl Actions {
         cluster_id: ClusterId,
         manual: bool,
     ) -> Option<UpdateCheck> {
-        if !manual && !self.bundle_check_due(cluster_id) {
-            tracing::debug!(cluster_id, "bundle update check skipped, checked recently");
+        if !manual {
+            // Automatic bundle updates would download mods on their own; only an
+            // explicit user action may sync and apply them.
+            tracing::debug!(cluster_id, "automatic bundle update skipped");
             return Some(UpdateCheck::default());
         }
 

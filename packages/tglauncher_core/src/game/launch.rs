@@ -25,7 +25,6 @@ use crate::state::{LauncherServices, LauncherState};
 use tglauncher_auth::MinecraftAccount;
 use tglauncher_common::domain::GameLoader;
 use tglauncher_common::paths;
-use tglauncher_content::bundles::BUNDLE_APPLY_BUDGET;
 use tglauncher_discord::Presence;
 use tglauncher_events::{CrashModIssue, CrashRemedy, GroupedProgressSession, LaunchStage};
 use tglauncher_mc::{
@@ -227,17 +226,15 @@ async fn start(
             }
         }
     };
-    if cluster.uses_bundles()
-        && let Err(err) = tglauncher_content::bundles::install_cluster_bundles(
-            cluster_id,
-            state.bundles.as_ref(),
-            Some(&progress),
-            &state.services.content(),
-            Some(Instant::now() + bundle_budget.unwrap_or(BUNDLE_APPLY_BUDGET)),
-        )
-        .await
-    {
-        tracing::warn!(cluster_id, error = %err, "failed to install bundle content");
+    // Bundle mods are never installed automatically: the launcher must not
+    // download mods on its own. Any bundle artifacts already present in the
+    // instance are disabled (reversible from the instance's bundles page) so
+    // the game launches without them.
+    if cluster.uses_bundles() {
+        let _ = bundle_budget;
+        if let Err(err) = disable_bundle_artifacts(cluster_id, state).await {
+            tracing::warn!(cluster_id, error = %err, "failed to disable bundle artifacts");
+        }
     }
     let cluster = match crate::clusters::auto_update_loader(state, &cluster).await {
         Ok(updated) => updated.unwrap_or(cluster),
@@ -1342,4 +1339,25 @@ mod jvm_arg_tests {
         assert_eq!(jvm_args_with(Some("-Xss2m"), None), "-Xss2m");
         assert_eq!(jvm_args_with(None, None), "");
     }
+}
+
+/// Disables every bundle-tracked artifact of the instance without touching
+/// user-added files, so nothing bundle-provided is downloaded or loaded
+/// unless the user explicitly re-enables it.
+async fn disable_bundle_artifacts(
+    cluster_id: i64,
+    state: &Arc<LauncherState>,
+) -> LauncherResult<()> {
+    let ctx = state.services.content();
+    let tracked = tglauncher_db::dao::cluster_bundle::list_bundle_tracked(&ctx.db, cluster_id).await?;
+    for row in tracked.into_iter().filter(|row| row.enabled != 0) {
+        tglauncher_content::packages::PackageStore::set_artifact_enabled_to(
+            cluster_id,
+            &row.hash,
+            false,
+            &ctx,
+        )
+        .await?;
+    }
+    Ok(())
 }
