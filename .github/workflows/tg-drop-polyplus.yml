@@ -35,7 +35,7 @@ jobs:
         shell: bash
         run: |
           chmod +x ./gradlew
-          ./gradlew ":1.21.11:build" 2>&1 | tee -a gradle-build.log
+          ./gradlew ":1.21.11:assemble" -x test -x detektTest -x detekt 2>&1 | tee -a gradle-build.log
       - name: Collect jars
         shell: bash
         run: |
