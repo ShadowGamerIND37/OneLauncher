@@ -31,5 +31,5 @@ package() {
   bsdtar -xf data.tar.*
   rm -f debian-binary control.tar.* data.tar.*
 
-  ln -s oneclient_app "$pkgdir/usr/bin/tglauncher"
+  ln -s tglauncher_app "$pkgdir/usr/bin/tglauncher"
 }

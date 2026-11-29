@@ -26,7 +26,7 @@ unique="TGLauncher_${VERSION}_${OS_KEY}_${ARCH}.${ext}"
 cp "$updater_file" "$OUT_DIR/$unique"
 cp "$updater_file.sig" "$OUT_DIR/$unique.sig"
 
-# cargo-packager names the .deb after the binary (oneclient_app_<ver>_amd64.deb).
+# cargo-packager names the .deb after the binary (tglauncher_app_<ver>_amd64.deb).
 # Rename it to the same TGLauncher_<ver>_<os>_<arch> scheme as the other assets so
 # the AUR tglauncher-bin package can point at a stable, predictable URL.
 deb_unique=""
@@ -37,7 +37,7 @@ if [ -e "${deb_matches[0]:-}" ]; then
 fi
 
 # Same treatment for the .rpm (cargo-generate-rpm names it
-# oneclient_app-<ver>-1.x86_64.rpm).
+# tglauncher_app-<ver>-1.x86_64.rpm).
 rpm_unique=""
 rpm_matches=("$OUT_DIR"/*.rpm)
 if [ -e "${rpm_matches[0]:-}" ]; then

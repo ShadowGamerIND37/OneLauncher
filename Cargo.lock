@@ -4647,7 +4647,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
-name = "oneclient_app"
+name = "tglauncher_app"
 version = "2.13.0"
 dependencies = [
  "accesskit",
@@ -4670,18 +4670,18 @@ dependencies = [
  "inventory",
  "mimalloc",
  "notify",
- "oneclient_auth",
- "oneclient_cluster",
- "oneclient_common",
- "oneclient_content",
- "oneclient_core",
- "oneclient_db",
- "oneclient_events",
- "oneclient_java",
- "oneclient_macro",
- "oneclient_mc",
- "oneclient_net",
- "oneclient_polyplus",
+ "tglauncher_auth",
+ "tglauncher_cluster",
+ "tglauncher_common",
+ "tglauncher_content",
+ "tglauncher_core",
+ "tglauncher_db",
+ "tglauncher_events",
+ "tglauncher_java",
+ "tglauncher_macro",
+ "tglauncher_mc",
+ "tglauncher_net",
+ "tglauncher_polyplus",
  "open",
  "percent-encoding",
  "plusrenderer",
@@ -4705,15 +4705,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_auth"
+name = "tglauncher_auth"
 version = "2.13.0"
 dependencies = [
  "base64 0.23.1",
  "chrono",
  "md-5",
- "oneclient_common",
- "oneclient_events",
- "oneclient_net",
+ "tglauncher_common",
+ "tglauncher_events",
+ "tglauncher_net",
  "polyio",
  "rand 0.10.3",
  "reqwest 0.13.5",
@@ -4729,15 +4729,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_cluster"
+name = "tglauncher_cluster"
 version = "2.13.0"
 dependencies = [
  "bytes 1.12.1",
  "chrono",
  "image",
- "oneclient_common",
- "oneclient_db",
- "oneclient_net",
+ "tglauncher_common",
+ "tglauncher_db",
+ "tglauncher_net",
  "polyio",
  "regex",
  "reqwest 0.13.5",
@@ -4753,7 +4753,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_common"
+name = "tglauncher_common"
 version = "2.13.0"
 dependencies = [
  "directories",
@@ -4766,7 +4766,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_content"
+name = "tglauncher_content"
 version = "2.13.0"
 dependencies = [
  "async-trait",
@@ -4775,10 +4775,10 @@ dependencies = [
  "futures-lite",
  "futures-util",
  "htmd",
- "oneclient_common",
- "oneclient_db",
- "oneclient_events",
- "oneclient_net",
+ "tglauncher_common",
+ "tglauncher_db",
+ "tglauncher_events",
+ "tglauncher_net",
  "polyio",
  "pulldown-cmark",
  "reqwest 0.13.5",
@@ -4794,7 +4794,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_core"
+name = "tglauncher_core"
 version = "2.13.0"
 dependencies = [
  "async-compression",
@@ -4818,17 +4818,17 @@ dependencies = [
  "interfrost",
  "libc",
  "md-5",
- "oneclient_auth",
- "oneclient_cluster",
- "oneclient_common",
- "oneclient_content",
- "oneclient_db",
- "oneclient_discord",
- "oneclient_events",
- "oneclient_java",
- "oneclient_mc",
- "oneclient_net",
- "oneclient_polyplus",
+ "tglauncher_auth",
+ "tglauncher_cluster",
+ "tglauncher_common",
+ "tglauncher_content",
+ "tglauncher_db",
+ "tglauncher_discord",
+ "tglauncher_events",
+ "tglauncher_java",
+ "tglauncher_mc",
+ "tglauncher_net",
+ "tglauncher_polyplus",
  "parking_lot",
  "polyio",
  "rand 0.10.3",
@@ -4860,7 +4860,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_db"
+name = "tglauncher_db"
 version = "2.13.0"
 dependencies = [
  "async-tempfile",
@@ -4875,19 +4875,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_discord"
+name = "tglauncher_discord"
 version = "2.13.0"
 dependencies = [
  "chrono",
  "discord-rich-presence",
- "oneclient_common",
+ "tglauncher_common",
  "tokio",
  "tracing",
  "tracing-subscriber",
 ]
 
 [[package]]
-name = "oneclient_events"
+name = "tglauncher_events"
 version = "2.13.0"
 dependencies = [
  "thiserror 2.0.21",
@@ -4897,7 +4897,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_java"
+name = "tglauncher_java"
 version = "2.13.0"
 dependencies = [
  "astral-tokio-tar",
@@ -4907,9 +4907,9 @@ dependencies = [
  "futures-lite",
  "futures-util",
  "libc",
- "oneclient_common",
- "oneclient_events",
- "oneclient_net",
+ "tglauncher_common",
+ "tglauncher_events",
+ "tglauncher_net",
  "polyio",
  "reqwest 0.13.5",
  "serde",
@@ -4922,7 +4922,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_macro"
+name = "tglauncher_macro"
 version = "2.13.0"
 dependencies = [
  "proc-macro2",
@@ -4931,16 +4931,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_mc"
+name = "tglauncher_mc"
 version = "2.13.0"
 dependencies = [
  "base64 0.23.1",
  "chrono",
  "futures-util",
  "interfrost",
- "oneclient_common",
- "oneclient_events",
- "oneclient_net",
+ "tglauncher_common",
+ "tglauncher_events",
+ "tglauncher_net",
  "polyio",
  "reqwest 0.13.5",
  "serde",
@@ -4953,7 +4953,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_net"
+name = "tglauncher_net"
 version = "2.13.0"
 dependencies = [
  "arc-swap",
@@ -4961,8 +4961,8 @@ dependencies = [
  "bytes 1.12.1",
  "futures-lite",
  "futures-util",
- "oneclient_common",
- "oneclient_events",
+ "tglauncher_common",
+ "tglauncher_events",
  "polyio",
  "reqwest 0.13.5",
  "serde",
@@ -4975,7 +4975,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "oneclient_polyplus"
+name = "tglauncher_polyplus"
 version = "2.13.0"
 dependencies = [
  "async-tungstenite 0.35.0",
@@ -4983,10 +4983,10 @@ dependencies = [
  "chrono",
  "futures-util",
  "image",
- "oneclient_auth",
- "oneclient_common",
- "oneclient_events",
- "oneclient_net",
+ "tglauncher_auth",
+ "tglauncher_common",
+ "tglauncher_events",
+ "tglauncher_net",
  "polyio",
  "rand 0.10.3",
  "reqwest 0.13.5",
@@ -5322,7 +5322,7 @@ checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
 [[package]]
 name = "plusrenderer"
 version = "0.1.0"
-source = "git+https://github.com/Polyfrost/plusrenderer?rev=914ddf8cae388126407d86925a05fa3db085ebbc#914ddf8cae388126407d86925a05fa3db085ebbc"
+source = "git+https://github.com/TG/plusrenderer?rev=914ddf8cae388126407d86925a05fa3db085ebbc#914ddf8cae388126407d86925a05fa3db085ebbc"
 dependencies = [
  "serde",
  "serde_json",

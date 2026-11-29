@@ -30,10 +30,10 @@ bsdtar -xf %{SOURCE0}
 %install
 mkdir -p %{buildroot}
 cp -a usr %{buildroot}/
-ln -s oneclient_app %{buildroot}%{_bindir}/tglauncher
+ln -s tglauncher_app %{buildroot}%{_bindir}/tglauncher
 
 %files
-%{_bindir}/oneclient_app
+%{_bindir}/tglauncher_app
 %{_bindir}/tglauncher
 %{_datadir}/applications/*.desktop
 %{_datadir}/icons/hicolor/*/apps/*

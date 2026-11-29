@@ -6,7 +6,7 @@ The source code of this repository is licensed under the GNU General Public Lice
 
 ```txt
 OneLauncher - Open source Rust-based Minecraft Launcher
-Copyright (C) 2023~CURRENT  Polyfrost and Contributors
+Copyright (C) 2023~CURRENT  TG and Contributors
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 3 of the License.
 
@@ -20,7 +20,7 @@ You should have received a copy of the GNU General Public License along with thi
 
 ```txt
 TG Launcher - A Minecraft Launcher
-Copyright (C) 2023~CURRENT  Polyfrost and Contributors
+Copyright (C) 2023~CURRENT  TG and Contributors
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 3 of the License.
 
@@ -30,12 +30,12 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
 You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
 ```
 
-## Polyfrost branding
+## TG branding
 
-Any files depicting [Polyfrost branding](https://polyfrost.org/legal/branding), including the Polyfrost logo, any landing and background images, the OneConfig logo, the OneLauncher logo, and variations thereof, are licensed under the following:
+Any files depicting [TG branding](https://github.com/ShadowGamerIND37/OneLauncher), including the TG logo, any landing and background images, the OneConfig logo, the OneLauncher logo, and variations thereof, are licensed under the following:
 
 ```txt
-All rights reserved. Copyright (C) 2022~CURRENT Polyfrost
+All rights reserved. Copyright (C) 2022~CURRENT TG
 ```
 
 This includes, but may not be limited to, the following files:
@@ -45,7 +45,7 @@ This includes, but may not be limited to, the following files:
 
 ## Additional Libraries
 
-The following are libraries, projects, and codebases which we (Polyfrost and Contributors) copied or modified, with additional attribution inline (THIS IS A NON-EXHAUSTIVE LIST, IF WE ARE MISSING A LICENSE, PLEASE LEAVE A TICKET IN [our Discord server](https://polyfrost.org/discord)):
+The following are libraries, projects, and codebases which we (TG and Contributors) copied or modified, with additional attribution inline (THIS IS A NON-EXHAUSTIVE LIST, IF WE ARE MISSING A LICENSE, PLEASE LEAVE A TICKET IN [our Discord server](https://github.com/ShadowGamerIND37/OneLauncher)):
 
 ## [Gamemode]
 
