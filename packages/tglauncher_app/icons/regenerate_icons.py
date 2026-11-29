@@ -78,6 +78,15 @@ def svg_wrap(img, path):
 # --- in-app startup logo (assets/logo.svg, rendered by SvgViewer) ---
 svg_wrap(render(512), ASSETS / "logo.svg")
 
+# --- navbar icon (IconType::IconLogo -> assets/icons/icon-logo.svg) ---
+b64 = png_b64(render(256))
+(ASSETS / "icons" / "icon-logo.svg").write_text(
+    '<svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" '
+    f'xmlns:xlink="http://www.w3.org/1999/xlink"><image width="80" height="80" '
+    f'xlink:href="data:image/png;base64,{b64}"/></svg>\n'
+)
+print("wrote", ASSETS / "icons" / "icon-logo.svg")
+
 # --- macOS iconset layer (actool --app-icon TGLauncher) ---
 iconset_assets = ICONS / "TGLauncher.icon" / "Assets"
 old = iconset_assets / "tglauncher-mark.svg"
