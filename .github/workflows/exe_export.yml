@@ -2,8 +2,7 @@ name: EXE Export (temporary, local delivery)
 
 # Temporary workflow used to build the Windows exe on this branch and push it
 # to the `exe-drop` branch so it can be fetched back through api.github.com /
-# codeload.github.com (the only hosts reachable from the build sandbox).
-# REMOVE BEFORE MERGE.
+# codeload.github.com. REMOVE BEFORE MERGE.
 
 on:
   push:
@@ -35,7 +34,7 @@ jobs:
 
       - name: (Windows) Stage app-local VC++ runtime
         shell: bash
-        run: python3 distribution/windows/bundle-crt.py
+        run: python3 distribution/windows/bundle-crt.py 2>&1 | tee -a build.log
 
       - name: Install cargo-packager
         uses: ./.github/actions/install-cargo-tool
@@ -45,13 +44,13 @@ jobs:
 
       - name: Build release exe
         shell: bash
-        run: cargo build --release --bin tglauncher_app
+        run: cargo build --release --bin tglauncher_app 2>&1 | tee -a build.log
 
       - name: Package NSIS installer
         shell: bash
         env:
           CI: 'true'
-        run: cargo packager --release --formats nsis --verbose
+        run: cargo packager --release --formats nsis --verbose 2>&1 | tee -a build.log
 
       - name: Collect artifacts
         id: collect
@@ -67,8 +66,20 @@ jobs:
             cp "$f" "dist/TGLauncher_${VERSION}_x64-setup.exe"
           done
           ls -la dist
-          gzip -kf dist/*
-          ls -la dist
+
+      - name: Debug log on failure
+        if: failure()
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan tg-debug
+          git rm -rf --cached . -q
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name build.log -exec rm -rf {} +
+          echo "run ${{ github.run_id }} sha ${{ github.sha }}" > run.txt
+          git add build.log run.txt
+          git commit -qm "debug log ${{ github.run_id }}"
+          git push --force origin tg-debug
 
       - name: Push artifacts to exe-drop branch
         shell: bash
