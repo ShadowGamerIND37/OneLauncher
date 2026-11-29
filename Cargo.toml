@@ -20,19 +20,19 @@ version = "2.13.0"
 
 [workspace.dependencies]
 # core
-oneclient_auth = {path = "./packages/oneclient_auth"}
-oneclient_cluster = {path = "./packages/oneclient_cluster"}
-oneclient_common = {path = "./packages/oneclient_common"}
-oneclient_content = {path = "./packages/oneclient_content"}
-oneclient_core = {path = "./packages/oneclient_core"}
-oneclient_db = {path = "./packages/oneclient_db"}
-oneclient_discord = {path = "./packages/oneclient_discord"}
-oneclient_events = {path = "./packages/oneclient_events"}
-oneclient_java = {path = "./packages/oneclient_java"}
-oneclient_macro = {path = "./packages/oneclient_macro"}
-oneclient_mc = {path = "./packages/oneclient_mc"}
-oneclient_net = {path = "./packages/oneclient_net"}
-oneclient_polyplus = {path = "./packages/oneclient_polyplus"}
+tglauncher_auth = {path = "./packages/tglauncher_auth"}
+tglauncher_cluster = {path = "./packages/tglauncher_cluster"}
+tglauncher_common = {path = "./packages/tglauncher_common"}
+tglauncher_content = {path = "./packages/tglauncher_content"}
+tglauncher_core = {path = "./packages/tglauncher_core"}
+tglauncher_db = {path = "./packages/tglauncher_db"}
+tglauncher_discord = {path = "./packages/tglauncher_discord"}
+tglauncher_events = {path = "./packages/tglauncher_events"}
+tglauncher_java = {path = "./packages/tglauncher_java"}
+tglauncher_macro = {path = "./packages/tglauncher_macro"}
+tglauncher_mc = {path = "./packages/tglauncher_mc"}
+tglauncher_net = {path = "./packages/tglauncher_net"}
+tglauncher_polyplus = {path = "./packages/tglauncher_polyplus"}
 polyio = {path = "./packages/polyio"}
 
 # core (extra)
@@ -153,7 +153,7 @@ freya-core = "0.5.4"
 freya-testing = "0.5.4"
 freya-winit = "0.5.4"
 freya-skia-safe = "=0.104.0" # draws the plusrenderer player model
-plusrenderer = {git = "https://github.com/Polyfrost/plusrenderer", rev = "914ddf8cae388126407d86925a05fa3db085ebbc"}
+plusrenderer = {git = "https://github.com/Polyfrost/plusrenderer", rev = "a3ee6af27898fa6880cdabeb622aec13cb36f150"}
 image = {version = "=0.25.10", default-features = false, features = ["png", "jpeg", "ico"]}
 
 # Proc macros are dylibs rustc loads during the build, and stripping them with

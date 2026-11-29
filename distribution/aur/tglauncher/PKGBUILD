@@ -47,18 +47,18 @@ build() {
   export CARGO_HOME="$srcdir/cargo-home"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
-  cargo build --release --frozen --bin oneclient_app
+  cargo build --release --frozen --bin tglauncher_app
 }
 
 package() {
   cd "$srcdir/$_srcdir"
-  local appdir="packages/oneclient_app"
+  local appdir="packages/tglauncher_app"
 
-  install -Dm755 "target/release/oneclient_app" "$pkgdir/usr/bin/oneclient_app"
-  ln -s oneclient_app "$pkgdir/usr/bin/tglauncher"
+  install -Dm755 "target/release/tglauncher_app" "$pkgdir/usr/bin/tglauncher_app"
+  ln -s tglauncher_app "$pkgdir/usr/bin/tglauncher"
 
   install -dm755 "$pkgdir/usr/share/applications"
-  sed -e 's|{{exec}}|oneclient_app|g' \
+  sed -e 's|{{exec}}|tglauncher_app|g' \
       -e 's|{{icon}}|org.tg.TGLauncher|g' \
       "$appdir/distribution/linux/org.tg.tglauncher.template" \
       > "$pkgdir/usr/share/applications/org.tg.TGLauncher.desktop"
