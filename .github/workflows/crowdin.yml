@@ -70,7 +70,8 @@ jobs:
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       AWS_DEFAULT_REGION: auto
       AWS_ENDPOINT_URL: ${{ vars.R2_ENDPOINT }}
-      R2_TARGET: s3://${{ vars.R2_BUCKET }}/tglauncher/v1
+      # functional backend storage path on the translations bucket (the launcher reads /oneclient/v1)
+      R2_TARGET: s3://${{ vars.R2_BUCKET }}/oneclient/v1
 
     steps:
       - name: Checkout
