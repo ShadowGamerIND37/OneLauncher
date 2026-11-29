@@ -27,12 +27,12 @@ internal interface SettingsPageProvider {
     fun search(category: SettingsCategory, parent: () -> Screen?): List<SettingsSearchItem> = emptyList()
 }
 
-internal enum class SettingsGroup { Game, TG Launcher }
+internal enum class SettingsGroup { Game, TGLauncher }
 
 internal class SettingsOwner(val name: String, val icon: String?, val tinted: Boolean = true) {
     companion object {
         val Minecraft = SettingsOwner("Minecraft", MINECRAFT_ICON)
-        val TG Launcher = SettingsOwner("TG Launcher", null)
+        val TGLauncher = SettingsOwner("TG Launcher", null)
 
         fun mod(modId: String): SettingsOwner {
             val metadata = runCatching { FabricLoader.getInstance().getModContainer(modId).orElse(null)?.metadata }.getOrNull()

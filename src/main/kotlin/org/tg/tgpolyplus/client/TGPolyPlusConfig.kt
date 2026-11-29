@@ -121,8 +121,8 @@ object TGPolyPlusConfig : Config("${TGPolyPlusConstants.ID}.json", "${TGPolyPlus
 
     @JvmStatic
     @Switch(
-        title = "TG Launcher Section in TG OneConfig",
-        description = "Show the TG Launcher pages in the TG OneConfig sidebar. These settings stay available from the Mods tab and Minecraft's options.",
+        title = "TG Launcher Section in TG TG OneConfig",
+        description = "Show the TG Launcher pages in the TG TG OneConfig sidebar. These settings stay available from the Mods tab and Minecraft's options.",
     )
     var oneConfigSection = true
 
@@ -188,7 +188,7 @@ object TGPolyPlusConfig : Config("${TGPolyPlusConstants.ID}.json", "${TGPolyPlus
     @JvmStatic
     @Switch(
         title = "Use Accent Color",
-        description = "Draw the watermark in your TG OneConfig accent color.",
+        description = "Draw the watermark in your TG TG OneConfig accent color.",
         subcategory = "Watermark",
     )
     var watermarkAccentColor = true

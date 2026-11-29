@@ -58,11 +58,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.3.0] - 2026-11-21
 
 ### Added
-- A switch to hide the TG Launcher section from the TG OneConfig sidebar. Those settings stay in the Mods tab and Minecraft's options
+- A switch to hide the TGLauncher section from the TG OneConfig sidebar. Those settings stay in the Mods tab and Minecraft's options
 
 ### Changed
 - Updated to TG OneConfig 1.9.0, which needs PolyCompose installed
-- Scrolling in TG Launcher's menus moves the same distance as in TG OneConfig
+- Scrolling in TGLauncher's menus moves the same distance as in TG OneConfig
 - The menu music and startup sound are 5 dB louder
 - Minecraft's Reduce FPS setting switches from AFK to Minimized, so it no longer caps your FPS while you're away from the keyboard
 - Socials messages show the time the way your system clock does, in the lobby and in game
@@ -77,9 +77,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added a World Options screen on every version
 - Added a Reconnect button to the screen you see after losing connection to a server
 - Added a switch to stop the warning about resource packs made for another Minecraft version
-- Drag the TG Launcher watermark around while your inventory is open
+- Drag the TGLauncher watermark around while your inventory is open
 - Click your player on the main menu to open the Wardrobe
-- Sliders in TG Launcher's menus now click when you let go of them
+- Sliders in TGLauncher's menus now click when you let go of them
 - Animated cosmetics play their preview when you hover over them in the store
 - Free carts skip the checkout page
 - Some mods have plainer names on their cards, like Screenshots, Block Highlight, Damage Tint, Text Shadows and Nick Hider
@@ -100,7 +100,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Renamed the Keyboard tab in Controls to Keybinds
 - The tab bar in Settings shows a scrollbar when the tabs don't fit
 - The FOV slider is back on 1.8.9 when Argentum is installed
-- TG Launcher's settings pages are now in the TG OneConfig sidebar, and the vanilla Options screen has a button that opens them
+- TGLauncher's settings pages are now in the TG OneConfig sidebar, and the vanilla Options screen has a button that opens them
 - Custom screens now tell you where to switch back to the vanilla screen
 - Direct connect, Refresh and the other server actions on the Multiplayer screen are now buttons in the header instead of a menu
 - Added a Social menu size setting, and the Social menu is smaller by default
@@ -125,7 +125,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.1.3] - 2026-11-18
 
-- Fix FOV setting / other Sodium mods not showing in TG Launcher video settings
+- Fix FOV setting / other Sodium mods not showing in TGLauncher video settings
 - Fixed major FPS regression with ModernFix
 - Fixed getting stuck in resource packs menu
 - Skipped narrator blocking startup dialog
@@ -160,7 +160,7 @@ The settings, resource packs, Create World, Edit World, connecting, loading and 
 - The Quit options are easier to find, and you can set Quit to need a second click.
 
 ### Pause screen
-- Added a Classic style. It has the TG Launcher look with vanilla's button layout, and a row for Social, Wardrobe, Host, Mods and More below it.
+- Added a Classic style. It has the TGLauncher look with vanilla's button layout, and a row for Social, Wardrobe, Host, Mods and More below it.
 - You can pick a separate style for when the game pauses because you clicked out of the window.
 - Mods opens TG OneConfig, and Mod Menu is under More.
 - "Classic pause menu" under More is renamed to "Vanilla pause menu".
@@ -176,7 +176,7 @@ The settings, resource packs, Create World, Edit World, connecting, loading and 
 - Player previews follow your skin layer, cape and main hand settings.
 - When Polyfrost's services have problems, you get a notification and the lobby shows a button to status.polyfrost.org.
 - On 1.8.9 you can switch the Options screen back to vanilla's centered layout.
-- Reloading resources from TG Launcher's screens shows the TG Launcher loading screen.
+- Reloading resources from TGLauncher's screens shows the TGLauncher loading screen.
 - TG PolyPlus turns off Remove Reloading Screen (RRLS) if it's installed, where it used to refuse to launch.
 
 ### Fixes
@@ -289,20 +289,20 @@ The settings, resource packs, Create World, Edit World, connecting, loading and 
 
 ## [2.0.1] - 2026-11-11
 
-- Minor optimizations in font rendering emojis / TG Launcher logo
+- Minor optimizations in font rendering emojis / TGLauncher logo
 
 ## [2.0.0] - 2026-11-11
 
-- Complete visual overhaul of TG Launcher main menu, pause menu, and all GUIs
+- Complete visual overhaul of TGLauncher main menu, pause menu, and all GUIs
 - Fix compat with Simple Voice Chat
-- Fix TG Launcher badge / emojis on 1.8.9
+- Fix TGLauncher badge / emojis on 1.8.9
 
 ## [1.4.8] - 2026-11-10
 
 - Hypixel is now also detected through the Hypixel Mod API and the server brand
 - wWaypoints' sneak and sign modifications are still off by default, but are now only blocked on Hypixel and can be turned back on elsewhere
 - Added compatibility with the OpSec mod
-- Polydium is no longer included in Poly+. If you are using the TG Launcher launcher or modpack, it will be automatically downloaded when you update. Otherwise, you can download it manually from [Modrinth](https://modrinth.com/mod/polydium) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/polydium).
+- Polydium is no longer included in Poly+. If you are using the TGLauncher launcher or modpack, it will be automatically downloaded when you update. Otherwise, you can download it manually from [Modrinth](https://modrinth.com/mod/polydium) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/polydium).
 
 ## [1.4.7] - 2026-11-10
 
@@ -331,7 +331,7 @@ The settings, resource packs, Create World, Edit World, connecting, loading and 
 
 ## [1.4.5] - 2026-11-06
 
-- Added automatically joining a world invite when TG Launcher launches the game for it
+- Added automatically joining a world invite when TGLauncher launches the game for it
 - Fix FPS capping to 260 instead of unlimited
 - Big FPS
 
@@ -365,7 +365,7 @@ The settings, resource packs, Create World, Edit World, connecting, loading and 
 - Fixed the pause menu's Settings button opening the mod list instead of the full settings
 - wWaypoints' sharing backend toasts are now only hidden for users who don't have access to its paid waypoint sharing feature
   * This also hides the connection attempts exhausted toasts, which weren't hidden before
-- The installed mods comparison against the TG Launcher modpack no longer downloads the modpack itself from Modrinth
+- The installed mods comparison against the TGLauncher modpack no longer downloads the modpack itself from Modrinth
 - Updated Polydium to 1.2.1
 
 ### Polydium changes
@@ -501,7 +501,7 @@ Polydium changes:
 - Have 3DSkinLayers, WaveyCapes, and LambdaBetterGrass off by default
 - Alphabetical mod sorting in onboarding
 - 1.8: Draw panorama behind loading screen
-- 1.8: Change client brand to TG Launcher
+- 1.8: Change client brand to TGLauncher
 - Improve compat with our mixins
 
 ## [1.2.57] - 2026-10-06
@@ -530,7 +530,7 @@ Polydium changes:
 
 ## [1.2.51] - 2026-10-04
 
-- Detect the TG Launcher SkyBlock modpack when comparing installed mods, instead of listing its SkyBlock mods as external mods
+- Detect the TGLauncher SkyBlock modpack when comparing installed mods, instead of listing its SkyBlock mods as external mods
 - Unbind wWaypoints' create waypoint key by default (also for existing users if you didn't change it from the default)
 
 ## [1.2.50] - 2026-10-03
@@ -629,7 +629,7 @@ Polydium changes:
 ## [1.2.34] - 2026-09-26
 
 - Fixed Poly+ not asking you to accept the Terms of Service and Privacy Policy again after they were updated
-- Fixed the modpack comparison in game logs listing nearly every mod as removed on TG Launcher
+- Fixed the modpack comparison in game logs listing nearly every mod as removed on TGLauncher
 - Removed Animatium custom item offset from onboarding and reset it for existimg users
 - Fixed wWaypoints' bannable features not being properly disabled, causing issues with sneaking and signs on some servers
 
@@ -739,12 +739,12 @@ Polydium changes:
 
 ## [1.2.14] - 2026-09-05
 
-- kill TG Launcher watermark
+- kill TGLauncher watermark
 
 ## [1.2.13] - 2026-09-05
 
 - emoji picker
-- TG Launcher watermark
+- TGLauncher watermark
 - replace open to lan with host world
 - sponsored servers
 - unread message only filter
@@ -808,7 +808,7 @@ Polydium changes:
 ## [1.2.2] - 2026-08-16
 
 - Show player name and icon in group chat
-- Vanilla/TG Launcher switch main menu button
+- Vanilla/TGLauncher switch main menu button
 - Add JVM arg for API URL
 - Fix text input focus in socials menu
 - Put special chats in separate category

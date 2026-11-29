@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(ClientBrandRetriever.class)
 public abstract class MixinClientBrandRetriever {
     @ModifyReturnValue(method = "getClientModName", at = @At("RETURN"))
-    private static String tgpolyplus$tgLauncherBrand(String original) {
+    private static String tgpolyplus$oneClientBrand(String original) {
         //? if = 1.8.9 {
         /*return "fabric".equals(original) ? "tg launcher" : original;
         *///?} else

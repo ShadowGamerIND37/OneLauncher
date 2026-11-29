@@ -62,7 +62,7 @@ public class MixinClientPacketListener {
             shift = At.Shift.AFTER
         )
     )
-    private void tgpolyplus$tgLauncherServerApi(CustomPayloadS2CPacket packet, CallbackInfo ci) {
+    private void tgpolyplus$oneClientServerApi(CustomPayloadS2CPacket packet, CallbackInfo ci) {
         TGLauncherServerApi.onLegacyPayload(packet.getChannel(), packet.getData());
     }
 }

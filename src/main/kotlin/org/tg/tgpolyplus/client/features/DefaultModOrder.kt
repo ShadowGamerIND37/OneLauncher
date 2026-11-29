@@ -96,7 +96,7 @@ object DefaultModOrder {
 
         val defaults = bundledOrder()
         if (defaults.isEmpty()) {
-            logger.warn("Bundled mod order is missing or empty, leaving TG OneConfig's order alone")
+            logger.warn("Bundled mod order is missing or empty, leaving TG TG OneConfig's order alone")
             return
         }
 

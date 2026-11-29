@@ -83,7 +83,7 @@ object TGPolyPlusLobbyConfig : Config(
     @JvmStatic
     @Switch(
         title = "Mute Lobby Music",
-        description = "Silence the lobby music and TG OneConfig's ambience without changing your track or volume.",
+        description = "Silence the lobby music and TG TG OneConfig's ambience without changing your track or volume.",
     )
     var lobbyMusicMuted = false
 
@@ -97,7 +97,7 @@ object TGPolyPlusLobbyConfig : Config(
     @JvmStatic
     @Switch(
         title = "Mute During Media",
-        description = "Fade out the lobby music and TG OneConfig's ambience while music or a video plays on your computer.",
+        description = "Fade out the lobby music and TG TG OneConfig's ambience while music or a video plays on your computer.",
     )
     var muteAmbienceDuringMedia = true
 

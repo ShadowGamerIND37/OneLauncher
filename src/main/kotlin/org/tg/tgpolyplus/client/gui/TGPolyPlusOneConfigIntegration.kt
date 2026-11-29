@@ -50,7 +50,7 @@ object TGPolyPlusTGOneConfigIntegration {
         override fun Content() = ProvidePopupSounds(false) { TGPolyPlusCosmeticsScreen() }
     }
 
-    private val tgLauncherGroup = PageGroup.create(
+    private val oneClientGroup = PageGroup.create(
         "tgpolyplus:tg launcher",
         PageText.translatable("tgpolyplus.pagegroup.tg launcher", "TG Launcher"),
         TG_GROUP_ORDER,
@@ -78,7 +78,7 @@ object TGPolyPlusTGOneConfigIntegration {
         override fun Content() = ModConfig(configId)
     }
 
-    private val tgLauncherPages: List<TGOneConfigPage> = listOf(
+    private val oneClientPages: List<TGOneConfigPage> = listOf(
         TGLauncherPageSpec("general", "", "General", "settings"),
         TGLauncherPageSpec("cosmetics", "-cosmetics", "Cosmetics", "assets/tgpolyplus/ico/stars.svg"),
         TGLauncherPageSpec("lobby", "-lobby", "Lobby", SOCIAL_ASSETS + "minecraft-block.svg"),
@@ -86,14 +86,14 @@ object TGPolyPlusTGOneConfigIntegration {
         TGLauncherPageSpec("party", "-party", "Party", SOCIAL_ASSETS + "users-01.svg"),
         TGLauncherPageSpec("pause", "-pause", "Pause screen", SOCIAL_ASSETS + "pause-circle.svg"),
         TGLauncherPageSpec("screens", "-screens", "Screens", "cog"),
-    ).mapIndexed { index, spec -> TGLauncherConfigPage(spec, index, tgLauncherGroup) }
+    ).mapIndexed { index, spec -> TGLauncherConfigPage(spec, index, oneClientGroup) }
 
-    private val generalPage = tgLauncherPages.first()
-    private val screensPage = tgLauncherPages.last()
+    private val generalPage = oneClientPages.first()
+    private val screensPage = oneClientPages.last()
 
     fun register() {
         if (TGOneConfigPages.byId(wardrobePage.id) == null) TGOneConfigPages.register(wardrobePage)
-        tgLauncherPages.forEach { TGOneConfigPages.registerIfAbsent(it) }
+        oneClientPages.forEach { TGOneConfigPages.registerIfAbsent(it) }
         ModCardIcons.register { modId, defaultIcon -> modCardIcon(modId, defaultIcon) }
         ModSortModes.register(DefaultModOrder.recommendedMode)
         ChangelogSources.register(ModpackChangelog)

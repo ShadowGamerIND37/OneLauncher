@@ -211,7 +211,7 @@ private fun MusicPopover(
             valueText = { "${it.roundToInt()}%" },
         )
         PanelSlider(
-            "TG OneConfig ambience",
+            "TG TG OneConfig ambience",
             ambience,
             {
                 ambience = it

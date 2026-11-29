@@ -3,7 +3,7 @@
 [![Modrinth downloads](https://img.shields.io/modrinth/dt/Iw9mZi4a?style=flat&logo=modrinth&label=Modrinth&color=1bd96a)](https://modrinth.com/mod/tgpolyplus)
 [![CurseForge downloads](https://img.shields.io/curseforge/dt/1740831?style=flat&logo=curseforge&label=CurseForge&color=f16436)](https://www.curseforge.com/minecraft/mc-mods/tgpolyplus)
 
-TG PolyPlus is the companion mod for TG Launcher. It adds TG Launcher's online features to the game.
+TG PolyPlus is the companion mod for TGLauncher. It adds TGLauncher's online features to the game.
 
 ### Host a world
 
@@ -62,7 +62,7 @@ Type a shortcode like `:sob:` and it turns into an emoji. You get suggestions wh
 
 ### Extras
 
-- A first launch setup screen for toggle sprint, motion blur, GUI scale and other TG Launcher mods
+- A first launch setup screen for toggle sprint, motion blur, GUI scale and other TGLauncher mods
 - A branded loading screen
 - A warning when your memory allocation is hurting performance
 - A raw input switch in the controls screen (1.8.9)

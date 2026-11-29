@@ -65,7 +65,7 @@ class BadModsTest {
 
     @Test
     fun `explanation markdown becomes plain text`() {
-        val md = "# Remove Reloading Screen (RRLS)\n\nTGLauncher already ships **safer** mods. See [docs](https://x.y).\n"
+        val md = "# Remove Reloading Screen (RRLS)\n\nTG Launcher already ships **safer** mods. See [docs](https://x.y).\n"
         assertEquals("TG Launcher already ships safer mods. See docs.", BadMods.plainText(md))
     }
 }

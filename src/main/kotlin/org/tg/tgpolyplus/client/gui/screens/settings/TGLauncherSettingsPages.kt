@@ -49,10 +49,10 @@ private const val TG_ENTRY_PREFIX = "tg launcher:config:"
 private const val TG_FOCUS = "tg launcher:option:"
 
 internal object TGLauncherSettingsPages : SettingsEntryProvider {
-    private val logger = LogManager.getLogger("TGPolyPlus/TGLauncherSettings")
+    private val logger = LogManager.getLogger("TGPolyPlus/TG LauncherSettings")
     private val shell = ShellController()
     private val saver = Executors.newSingleThreadExecutor { runnable ->
-        Thread(runnable, "TGPolyPlus-TGLauncherSettingsSave").apply { isDaemon = true }
+        Thread(runnable, "TGPolyPlus-TG LauncherSettingsSave").apply { isDaemon = true }
     }
 
     fun register() = SettingsPages.register(this)
@@ -140,10 +140,10 @@ internal object TGLauncherSettingsPages : SettingsEntryProvider {
             "These settings are not loaded",
             Modifier.fillMaxSize(),
             icon = "settings",
-            text = "They may still be loading, or open in TG OneConfig instead.",
+            text = "They may still be loading, or open in TG TG OneConfig instead.",
             action = {
                 TextButton(
-                    "Open in TG OneConfig",
+                    "Open in TG TG OneConfig",
                     { TGOneConfigUI.open(TGOneConfigDestination.ModConfig(TGOneConfigPages.modConfig(id))) },
                     style = ControlStyle.Primary,
                     size = ControlSize.Large,
