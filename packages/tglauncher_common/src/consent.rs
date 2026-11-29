@@ -1,13 +1,13 @@
 use std::sync::atomic::{AtomicBool, Ordering};
 
 /// Hosts that are out of bounds for someone who didn't accept TOS
-const GATED_DOMAINS: &[&str] = &["tg.org", "sentry.io"];
+const GATED_DOMAINS: &[&str] = &["polyfrost.org", "sentry.io"];
 
 /// Hosts that are allowed even if someone didn't accept TOS
 const ALLOWED_HOSTS: &[&str] = &[
-    "data-v2.tg.org",
-    "meta.tg.org",
-    "status.tg.org",
+    "data-v2.polyfrost.org",
+    "meta.polyfrost.org",
+    "status.polyfrost.org",
 ];
 
 static DECLINED: AtomicBool = AtomicBool::new(false);
@@ -58,10 +58,10 @@ mod tests {
     #[test]
     fn gates_tg_services_and_the_crash_reporter() {
         for host in [
-            "tg.org",
-            "plus.tg.org",
-            "PLUS.TG.ORG",
-            "plus.tg.org.",
+            "polyfrost.org",
+            "plus.polyfrost.org",
+            "PLUS.POLYFROST.ORG",
+            "plus.polyfrost.org.",
             "o4511714343124992.ingest.us.sentry.io",
         ] {
             assert!(is_gated_host(host), "expected {host} to be gated");
@@ -77,8 +77,8 @@ mod tests {
             "api.minecraftservices.com",
             "www.gstatic.com",
             "github.com",
-            "nottg.org",
-            "tg.org.attacker.com",
+            "notpolyfrost.org",
+            "polyfrost.org.attacker.com",
             "evil-sentry.io.attacker.com",
         ] {
             assert!(!is_gated_host(host), "unexpected gate on {host}");
@@ -93,7 +93,7 @@ mod tests {
             "https://data-v2.polyfrost.org/oneclient/tos.json",
             "https://meta.polyfrost.org/fabric/v2/manifest.json",
             "https://status.polyfrost.org/index.json",
-            "https://META.TG.ORG./minecraft/v1/manifest.json",
+            "https://META.POLYFROST.ORG./minecraft/v1/manifest.json",
         ] {
             assert!(!is_gated_url(url), "unexpected gate on {url}");
         }
