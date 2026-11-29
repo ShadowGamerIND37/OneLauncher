@@ -5,8 +5,8 @@ preserve_hierarchy: true
 
 files:
   - source: /packages/tglauncher_app/lang/en_us.json
-    dest: /tglauncher.json
-    translation: /translations/%locale_with_underscore%/tglauncher.json
+    dest: /oneclient.json  # functional backend file name (launcher downloads oneclient.json)
+    translation: /translations/%locale_with_underscore%/oneclient.json
     update_option: update_as_unapproved
     languages_mapping:
       locale_with_underscore:
