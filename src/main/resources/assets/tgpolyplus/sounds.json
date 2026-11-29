@@ -1,0 +1,74 @@
+{
+  "lobby/startup": {
+    "sounds": [
+      {
+        "name": "tgpolyplus:lobby/startup",
+        "stream": false
+      }
+    ]
+  },
+  "lobby/day": {
+    "sounds": [
+      {
+        "name": "tgpolyplus:lobby/day",
+        "stream": true
+      }
+    ]
+  },
+  "lobby/night": {
+    "sounds": [
+      {
+        "name": "tgpolyplus:lobby/night",
+        "stream": true
+      }
+    ]
+  },
+  "lobby/golden": {
+    "sounds": [
+      {
+        "name": "tgpolyplus:lobby/golden",
+        "stream": true
+      }
+    ]
+  },
+  "lobby/aurora": {
+    "sounds": [
+      {
+        "name": "tgpolyplus:lobby/aurora",
+        "stream": true
+      }
+    ]
+  },
+  "lobby/interior_building": {
+    "sounds": [
+      {
+        "name": "tgpolyplus:lobby/interior_building",
+        "stream": true
+      }
+    ]
+  },
+  "lobby/interior_cave": {
+    "sounds": [
+      {
+        "name": "tgpolyplus:lobby/interior_cave",
+        "stream": true
+      }
+    ]
+  },
+  "lobby/nether": {
+    "sounds": [
+      {
+        "name": "tgpolyplus:lobby/nether",
+        "stream": true
+      }
+    ]
+  },
+  "lobby/the_end": {
+    "sounds": [
+      {
+        "name": "tgpolyplus:lobby/the_end",
+        "stream": true
+      }
+    ]
+  }
+}

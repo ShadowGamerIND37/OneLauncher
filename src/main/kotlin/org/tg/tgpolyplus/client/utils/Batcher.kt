@@ -1,0 +1,31 @@
+package org.tg.tgpolyplus.client.utils
+
+import org.tg.tgpolyplus.client.TGPolyPlusClient
+import java.time.Duration
+import java.util.concurrent.locks.ReentrantLock
+import kotlin.concurrent.withLock
+import kotlinx.coroutines.launch
+
+class Batcher(val delay: Duration, val onBatch: suspend (Set<String>) -> Unit) {
+    private val lock = ReentrantLock()
+    private val pending = HashSet<String>()
+    private var scheduled = false
+
+    fun add(item: String) {
+        lock.withLock {
+            pending.add(item)
+            if (scheduled) return
+            scheduled = true
+        }
+
+        TGPolyPlusClient.SCOPE.launch {
+            kotlinx.coroutines.delay(delay.toMillis())
+            // reset before onBatch, not after, so a failing onBatch can't stall every later flush
+            val batch = lock.withLock {
+                scheduled = false
+                pending.toSet().also { pending.clear() }
+            }
+            onBatch(batch)
+        }
+    }
+}

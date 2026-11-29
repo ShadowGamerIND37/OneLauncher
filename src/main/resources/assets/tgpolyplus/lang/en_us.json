@@ -1,0 +1,19 @@
+{
+  "tgpolyplus.hostWorld": "Host World",
+  "tgpolyplus.mainmenu.switchToTGLauncher": "TG Launcher Menu",
+  "tgpolyplus.featured.sponsored": "Sponsored",
+  "tgpolyplus.featured.restore": "Restore",
+  "tgpolyplus.reconnect": "Reconnect",
+  "tgpolyplus.serverFolder": "Folder",
+  "tgpolyplus.serverFolder.hint": "Folder (optional)",
+  "tgpolyplus.serverFolder.pick": "Pick an existing folder",
+  "tgpolyplus.serverSort": "Sort: %s",
+  "tgpolyplus.serverSort.custom": "Custom",
+  "tgpolyplus.mmc.debugifyNote": "TG Launcher/TG PolyPlus note: we automatically disable the bannable features from Debugify, so you can keep playing safely.",
+  "tgpolyplus.session.refresh": "Refresh Session",
+  "tgpolyplus.session.refreshing": "Refreshing session...",
+  "tgpolyplus.session.reconnecting": "Reconnecting...",
+  "tgpolyplus.session.refreshFailed": "Refresh failed - click to retry",
+  "tgpolyplus.page.wardrobe": "Wardrobe",
+  "tgpolyplus.sodium.options.view_bobbing.tooltip": "If enabled, the player's view will sway and bob when moving around. Players who experience motion sickness while playing may benefit from disabling this."
+}

@@ -1,0 +1,51 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${mod_version}",
+    "name": "${mod_name}",
+    "icon": "icon.png",
+    "description": "${mod_description}",
+    "authors": [
+        "TG"
+    ],
+    "environment": "client",
+    "entrypoints": {
+        "preLaunch": [
+            "org.tg.tgpolyplus.TGPolyPlusPreLaunch"
+        ],
+        "client": [
+            "org.tg.tgpolyplus.TGPolyPlusEntrypoint"
+        ],
+        "voicechat": [
+            "org.tg.tgpolyplus.client.network.p2p.P2PVoicechatPlugin"
+        ],
+        "debugify": [
+            "org.tg.tgpolyplus.compat.DebugifyBannableFixes"
+        ],
+        "mixinsquared": [
+            "org.tg.tgpolyplus.compat.RrlsMixinCanceller"
+        ]
+    },
+    "languageAdapters": {
+        "tgpolyplus-early": "org.tg.tgpolyplus.compat.EarlyConfigAdapter"
+    },
+    "mixins": [
+        "mixins.${mod_id}.json"
+    ],
+    "depends": {
+        "minecraft": "${minor_mc_version}",
+        "fabric-api": "*",
+        "fabricloader": ">=0.16.0",
+        "java": ">=21",
+        "fabric-language-kotlin": ">=1.14.1",
+        "tgoneconfigv1": ">=${tgoneconfig_version}",
+        "polycompose": ">=${polycompose_version}"
+    },
+    "breaks": {
+        "auto-reauth": "*",
+        "wwaypoints": "<0.8.0"
+    },
+    "conflicts": {
+        "rrls": "*"
+    }
+}
