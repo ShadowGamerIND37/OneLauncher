@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.screens.world
 
@@ -12,7 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.DialogTitle
 import org.tg.tgoneconfig.api.ui.v1.components.ModalDialog
@@ -20,7 +20,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.ProvidePopupSounds
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TextField
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.screens.ScreenShell
 
 abstract class WorldDialogShell(shell: ScreenShell) : WorldShellScreen(shell) {
@@ -62,7 +62,7 @@ class DirectJoinShell(shell: ScreenShell, private val draft: DirectJoinDraft) : 
 
 @Composable
 fun ConfirmDialog(spec: DialogSpec, onResult: (Boolean) -> Unit) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     ModalDialog(
         onDismiss = { onResult(false) },
         width = 440.dp,
@@ -83,7 +83,7 @@ fun DirectJoinDialog(draft: DirectJoinDraft) {
     val focus = remember { FocusRequester() }
     val target = address.trim()
     val valid = draft.isValid(target)
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     ModalDialog(
         onDismiss = draft::cancel,
         width = 440.dp,

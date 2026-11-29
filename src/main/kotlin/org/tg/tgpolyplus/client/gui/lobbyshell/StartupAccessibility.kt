@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
@@ -9,7 +9,7 @@ import com.mojang.blaze3d.platform.InputConstants
 import net.minecraft.client.Minecraft
 import net.minecraft.client.resources.language.I18n
 import org.tg.tgoneconfig.api.platform.v1.Platform
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.A11y
 import org.tg.tgoneconfig.internal.ThemeConfig
 import org.tg.tgpolyplus.client.TGPolyPlusConfig

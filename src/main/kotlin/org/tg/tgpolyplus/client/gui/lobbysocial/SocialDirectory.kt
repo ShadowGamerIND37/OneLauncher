@@ -1,9 +1,9 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbysocial
 
 import androidx.compose.ui.text.style.TextOverflow
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,7 +27,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.PanelHeader
 import org.tg.tgoneconfig.api.ui.v1.components.Chip
 import org.tg.tgoneconfig.api.ui.v1.components.Text
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SOCIAL_ASSETS
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.IconButton
@@ -87,7 +87,7 @@ private fun ThreadsColumn(state: SocialPageState, snapshot: SocialSnapshot, modi
                 contentDescription = "New group",
                 onClick = { state.dialog = SocialDialog.NewGroup },
                 modifier = Modifier.size(34.dp),
-                tint = OneConfigTheme.current.textColor,
+                tint = TGOneConfigTheme.current.textColor,
                 tooltipPlacement = TooltipPlacement.BelowStart,
             )
         }
@@ -106,7 +106,7 @@ private fun ThreadsColumn(state: SocialPageState, snapshot: SocialSnapshot, modi
             list.tabs(snapshot).forEach { entry ->
                 Box {
                     Chip(label = entry.name, selected = entry == filter, onClick = { list.chosen = entry })
-                    if (list.badged(entry, snapshot)) Box(Modifier.align(Alignment.TopEnd).size(6.dp).clip(OneConfigTheme.current.circleShape).background(OneConfigTheme.accent))
+                    if (list.badged(entry, snapshot)) Box(Modifier.align(Alignment.TopEnd).size(6.dp).clip(TGOneConfigTheme.current.circleShape).background(TGOneConfigTheme.accent))
                 }
             }
         }
@@ -122,7 +122,7 @@ internal fun ToggleIconButton(icon: String, active: Boolean, tooltip: String, on
         onClick = onClick,
         modifier = Modifier.size(34.dp),
         selected = active,
-        tint = if (active) OneConfigTheme.current.accentTextColor else SocialTextPrimary,
+        tint = if (active) TGOneConfigTheme.current.accentTextColor else SocialTextPrimary,
         tooltipPlacement = TooltipPlacement.BelowStart,
     )
 }
@@ -188,7 +188,7 @@ private fun InboxList(state: SocialPageState, snapshot: SocialSnapshot, modifier
     Column(modifier.panel().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             PanelTitle("Invites and requests")
-            if (snapshot.waiting > 0) Text("${snapshot.countLabel(snapshot.waiting, SocialList.Incoming)} new", color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            if (snapshot.waiting > 0) Text("${snapshot.countLabel(snapshot.waiting, SocialList.Incoming)} new", color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
         val paging = listPaging(state.source, snapshot, true, SocialList.Incoming, SocialList.Outgoing)
         if (items.isEmpty()) {

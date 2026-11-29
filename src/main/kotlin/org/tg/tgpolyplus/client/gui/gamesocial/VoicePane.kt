@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.gamesocial
 
@@ -28,7 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.Divider
 import org.tg.tgoneconfig.api.ui.v1.components.IconButton
 import org.tg.tgoneconfig.api.ui.v1.components.SectionHeader
@@ -38,7 +38,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.TabRow
 import org.tg.tgoneconfig.api.ui.v1.components.TabStyle
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.lobbyshell.BackButton
 import org.tg.tgpolyplus.client.gui.lobbyshell.LobbyIcons
 import org.tg.tgpolyplus.client.gui.lobbyshell.PanelTitle
@@ -74,10 +74,10 @@ internal fun VoicePane(window: SocialWindowState, modifier: Modifier) {
             if (back) BackButton(window::closeVoice)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 PanelTitle("Voice and devices")
-                Text(voiceStatus(party, voice.inVoice), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(voiceStatus(party, voice.inVoice), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             }
             if (party != null) VoiceButtons(party)
-            if (!back) IconButton(icon = LobbyIcons.CLOSE, contentDescription = "Close voice settings", onClick = window::closeVoice, modifier = Modifier.size(34.dp), tint = OneConfigTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
+            if (!back) IconButton(icon = LobbyIcons.CLOSE, contentDescription = "Close voice settings", onClick = window::closeVoice, modifier = Modifier.size(34.dp), tint = TGOneConfigTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
         }
         Divider()
         BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
@@ -117,7 +117,7 @@ private fun Section(title: String, rows: @Composable ColumnScope.() -> Unit) {
 @Composable
 private fun SettingRow(label: String, control: @Composable () -> Unit) {
     Row(Modifier.fillMaxWidth().height(40.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, modifier = Modifier.weight(1f), style = OneConfigTheme.current.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(label, modifier = Modifier.weight(1f), style = TGOneConfigTheme.current.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         control()
     }
 }

@@ -10,7 +10,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import net.minecraft.client.Minecraft
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.polyfrost.compose.minecraft.canvas.InlinePolyCanvas
 import org.tg.tgpolyplus.client.TGPolyPlusMainMenuConfig
 
@@ -42,7 +42,7 @@ private val GlowMask = listOf(
     GlowSpot(0.699f, 1.119f, 0.295f, 0.10f),
 )
 
-@OptIn(ExperimentalOneConfigUiApi::class)
+@OptIn(ExperimentalTGOneConfigUiApi::class)
 object MenuBackgroundPass {
     private val drawScope = CanvasDrawScope()
 

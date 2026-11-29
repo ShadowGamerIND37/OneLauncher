@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.gamesocial
 
@@ -25,10 +25,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ScrollContainer
 import org.tg.tgoneconfig.api.ui.v1.components.Text
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SOCIAL_ASSETS
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.EscapeCloses
@@ -65,7 +65,7 @@ internal fun InvitesBell(items: List<InboxItem>) {
             contentDescription = "Invites",
             onClick = { open = !open },
             modifier = Modifier.size(34.dp),
-            tint = OneConfigTheme.accent,
+            tint = TGOneConfigTheme.accent,
             tooltipPlacement = TooltipPlacement.BelowStart,
         )
         Badge(items.size.toString(), Modifier.align(Alignment.TopEnd), BadgeTone.Accent)
@@ -98,8 +98,8 @@ internal fun InviteRow(item: InboxItem, divided: Boolean, roomy: Boolean = false
     ) {
         PersonHead(item.person, if (roomy) 38.dp else 32.dp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(item.title, style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-            Text(item.brief, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(item.title, style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(item.brief, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
         item.verb?.let { verb -> TextButton(text = verb, onClick = item.accept, modifier = Modifier.height(34.dp), style = ControlStyle.Primary) }
         IconButton(
@@ -107,7 +107,7 @@ internal fun InviteRow(item: InboxItem, divided: Boolean, roomy: Boolean = false
             contentDescription = item.dismissLabel,
             onClick = item.dismiss,
             modifier = Modifier.size(34.dp),
-            tint = OneConfigTheme.current.textColor,
+            tint = TGOneConfigTheme.current.textColor,
             tooltipPlacement = TooltipPlacement.BelowStart,
         )
     }

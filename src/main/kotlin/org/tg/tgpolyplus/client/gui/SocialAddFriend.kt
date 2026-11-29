@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.DialogButtonLayout
@@ -21,7 +21,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.ModalDialog
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TextField
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.network.http.PlayersApi
 import org.tg.tgpolyplus.client.network.http.SocialApi
 import org.tg.tgpolyplus.client.social.FriendsRepository
@@ -86,7 +86,7 @@ internal fun AddFriendDialog(onDismiss: () -> Unit) {
             )
         },
     ) {
-        Text("Enter a username to send a friend request", color = SocialTextSecondary, style = OneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Normal))
+        Text("Enter a username to send a friend request", color = SocialTextSecondary, style = TGOneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Normal))
         TextField(
             value = username,
             onValueChange = { username = it; error = null },
@@ -97,6 +97,6 @@ internal fun AddFriendDialog(onDismiss: () -> Unit) {
             fontSize = 14.sp,
             onSubmit = { submit() },
         )
-        error?.let { Text(it, color = SocialDangerText, style = OneConfigTheme.current.typography.small) }
+        error?.let { Text(it, color = SocialDangerText, style = TGOneConfigTheme.current.typography.small) }
     }
 }

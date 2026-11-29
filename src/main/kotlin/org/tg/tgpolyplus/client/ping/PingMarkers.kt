@@ -1,10 +1,10 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.ping
 
 import net.minecraft.client.Minecraft
 import net.minecraft.world.entity.Entity
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgpolyplus.client.TGPolyPlusPartyConfig
 import org.tg.tgpolyplus.client.party.PartyRepository

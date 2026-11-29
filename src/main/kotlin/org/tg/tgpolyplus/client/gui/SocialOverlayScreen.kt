@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
@@ -10,8 +10,8 @@ import androidx.compose.ui.Modifier
 import com.mojang.blaze3d.platform.InputConstants
 import kotlin.math.pow
 import net.minecraft.client.gui.screens.Screen
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
-import org.tg.tgoneconfig.api.ui.v1.OneConfigPrefs
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.TGOneConfigPrefs
 import org.tg.tgoneconfig.internal.ThemeConfig
 import org.tg.tgoneconfig.internal.ui.components.RetainedVisibility
 import org.tg.tgpolyplus.client.gui.gamesocial.SocialWindow
@@ -52,7 +52,7 @@ private val EaseOutExpo = Easing { x -> if (x >= 1f) 1f else 1f - 2f.pow(-10f * 
 
 @Composable
 internal fun SocialOpenAnimation(content: @Composable () -> Unit) {
-    val openMillis = if (OneConfigPrefs.guiOpenAnimation) (ThemeConfig.animationTime * 1000f).toInt().coerceAtLeast(1) else 1
+    val openMillis = if (TGOneConfigPrefs.guiOpenAnimation) (ThemeConfig.animationTime * 1000f).toInt().coerceAtLeast(1) else 1
     RetainedVisibility(
         visible = true,
         enter = tween(openMillis, easing = EaseOutExpo),

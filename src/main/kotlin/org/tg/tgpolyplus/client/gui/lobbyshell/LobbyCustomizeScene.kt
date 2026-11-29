@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
@@ -33,13 +33,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.sp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.A11yRole
 import org.tg.tgoneconfig.api.ui.v1.components.Select
 import org.tg.tgoneconfig.api.ui.v1.components.Text
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusRecentServers
 import org.tg.tgpolyplus.client.gui.SocialHoverBorder
 import org.tg.tgpolyplus.client.lobby.LobbyPacks
@@ -141,7 +141,7 @@ private fun ownTiles(pinned: String?): List<LobbySceneEntry> {
 
 @Composable
 private fun SceneGroupLabel(text: String) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Text(
         text,
         Modifier.fillMaxWidth().padding(top = 4.dp),
@@ -180,22 +180,22 @@ internal fun SceneTile(
     enabled: Boolean = true,
     onClick: () -> Unit = { pickScene(entry.id) },
 ) {
-    val shape = OneConfigTheme.shape(TileRadius)
+    val shape = TGOneConfigTheme.shape(TileRadius)
     val line = sceneTileLine(entry)
     val hover = rememberHoverState()
-    val accent = OneConfigTheme.accent
+    val accent = TGOneConfigTheme.accent
     val border = when {
         selected -> accent
         hover.hovered && enabled -> SocialHoverBorder
         else -> TileBorder
     }
-    val typography = OneConfigTheme.current.typography
+    val typography = TGOneConfigTheme.current.typography
     Box(
         modifier
             .height(TileHeight)
-            .alpha(if (enabled) 1f else OneConfigTheme.current.disabledAlpha)
+            .alpha(if (enabled) 1f else TGOneConfigTheme.current.disabledAlpha)
             .clip(shape)
-            .oneConfigClickable("${entry.label}, $line", onClick, A11yRole.RadioButton, enabled = enabled, selected = selected, shape = shape, interactionSource = hover.interactionSource),
+            .tgOneConfigClickable("${entry.label}, $line", onClick, A11yRole.RadioButton, enabled = enabled, selected = selected, shape = shape, interactionSource = hover.interactionSource),
     ) {
         SceneMoodBackdrop(entry, Modifier.matchParentSize())
         Box(Modifier.matchParentSize().background(TileScrim))
@@ -278,7 +278,7 @@ internal fun ServerScenesPage(lobby: LobbyShell, state: CustomizeState) {
 
 @Composable
 private fun ServerSceneRow(lobby: LobbyShell, entry: ServerEntry, options: List<String?>) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val data = entry.data
     val current = LobbySceneStore.serverScene(data.ip)
     Row(
@@ -309,14 +309,14 @@ private fun tilePlace(entry: LobbySceneEntry): String =
 private fun AgeChip(text: String) {
     Box(
         Modifier
-            .clip(OneConfigTheme.shape(4.dp))
+            .clip(TGOneConfigTheme.shape(4.dp))
             .background(TileChip)
             .padding(horizontal = 5.dp, vertical = 1.dp),
     ) {
         Text(
             text,
             color = TileText,
-            style = OneConfigTheme.current.typography.caption.copy(fontSize = 10.sp, fontWeight = FontWeight.Medium),
+            style = TGOneConfigTheme.current.typography.caption.copy(fontSize = 10.sp, fontWeight = FontWeight.Medium),
             maxLines = 1,
             softWrap = false,
         )

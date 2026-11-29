@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.screens.worldoptions
 
@@ -16,7 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.SearchField
@@ -26,7 +26,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TextField
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.lobbyshell.PanelPageColumn
 import org.tg.tgpolyplus.client.gui.lobbyshell.PanelToggle
 import org.tg.tgpolyplus.client.gui.lobbyshell.card
@@ -60,7 +60,7 @@ private fun OptionItemRow(item: OptionsItem) {
 
 @Composable
 private fun ActionRow(item: OptionsItem.Action) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     TooltipBox(item.hint, placement = TooltipPlacement.AboveCenter, maxWidth = 320.dp) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = RowMinHeight).padding(horizontal = 10.dp, vertical = 4.dp),
@@ -83,7 +83,7 @@ private fun NumberRow(
     invalid: Boolean,
     onChange: (String) -> Unit,
 ) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     TooltipBox(hint, placement = TooltipPlacement.AboveCenter, maxWidth = 320.dp) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = RowMinHeight).padding(horizontal = 10.dp, vertical = 4.dp),
@@ -106,7 +106,7 @@ private fun NumberRow(
 
 @Composable
 private fun InfoRow(item: OptionsItem.Info) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(item.label, color = theme.textColor, style = theme.typography.body)
         item.lines.forEach { Text(it, color = theme.textColorSecondary, style = theme.typography.small) }
@@ -126,7 +126,7 @@ internal fun RulesPage(session: WorldOptionsSession, modifier: Modifier = Modifi
         val groups = session.ruleGroups()
         PanelPageColumn(Modifier.weight(1f)) {
             if (groups.isEmpty()) {
-                val theme = OneConfigTheme.current
+                val theme = TGOneConfigTheme.current
                 Text("No game rules match your search.", color = theme.textColorSecondary, style = theme.typography.body)
             }
             groups.forEach { group -> key(group.title) { RuleCard(session, group) } }

@@ -1,5 +1,5 @@
-// OneConfig's public UI API is still marked experimental
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+// TG OneConfig's public UI API is still marked experimental
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
@@ -53,7 +53,7 @@ import net.minecraft.client.Minecraft
 //? if = 1.8.9 {
 /*import net.minecraft.client.gui.screens.Screen
 *///?}
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.A11yRole
 import org.tg.tgoneconfig.api.ui.v1.a11y.Announce
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
@@ -69,7 +69,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TextField
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.components.selectableRow
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusMainMenuConfig
 import org.tg.tgpolyplus.client.gui.lobbyshell.ConsentStep
 import org.tg.tgpolyplus.client.gui.lobbyshell.CustomizeKit
@@ -286,12 +286,12 @@ private fun AccountsHome(state: AccountsPanelState) {
 @Composable
 private fun AccountRow(state: AccountsPanelState, account: OneLauncherAccounts.Account) {
     val actions = state.actions
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val hover = rememberHoverState()
     var confirmRemove by remember { mutableStateOf(false) }
     val busy = actions.refreshingId == account.id || state.pendingId == account.id
     val idle = actions.idle
-    val shape = OneConfigTheme.shape(CustomizeKit.RowRadius)
+    val shape = TGOneConfigTheme.shape(CustomizeKit.RowRadius)
     val kind = if (account.microsoft) "Microsoft" else "Offline"
     val subtitle = when {
         confirmRemove -> "Remove?"
@@ -338,7 +338,7 @@ private fun AccountRow(state: AccountsPanelState, account: OneLauncherAccounts.A
             )
         }
         when {
-            busy -> Spinner(OneConfigTheme.accent)
+            busy -> Spinner(TGOneConfigTheme.accent)
             confirmRemove -> {
                 RowIcon("check", "Remove ${account.username}", SocialDangerText, idle) {
                     confirmRemove = false
@@ -355,7 +355,7 @@ private fun AccountRow(state: AccountsPanelState, account: OneLauncherAccounts.A
                 if (hover.hovered) {
                     RowIcon("trash-01", "Remove ${account.username}", theme.textColorSecondary, idle) { confirmRemove = true }
                 } else if (account.active) {
-                    LobbyIcon("check", OneConfigTheme.accent, 18.dp)
+                    LobbyIcon("check", TGOneConfigTheme.accent, 18.dp)
                 }
             }
         }
@@ -397,11 +397,11 @@ private fun DiscordRow() {
         else -> "Not linked"
     }
     ServiceRow("Discord", subtitle, confirmUnlink || signedOut) {
-        val theme = OneConfigTheme.current
+        val theme = TGOneConfigTheme.current
         when {
             signedOut -> TextButton(text = "Retry", onClick = DiscordLink::refresh, size = ControlSize.Compact)
             state.waiting -> TextButton(text = "Cancel", onClick = DiscordLink::cancelLink, size = ControlSize.Compact)
-            state.unlinking -> Spinner(OneConfigTheme.accent)
+            state.unlinking -> Spinner(TGOneConfigTheme.accent)
             confirmUnlink && link != null -> {
                 RowIcon("check", "Unlink Discord", SocialDangerText, true) {
                     confirmUnlink = false
@@ -421,7 +421,7 @@ private fun DiscordRow() {
 
 @Composable
 private fun ServiceRow(title: String, subtitle: String, warn: Boolean, enabled: Boolean = true, trailing: @Composable () -> Unit) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Row(
         Modifier
             .fillMaxWidth()
@@ -450,7 +450,7 @@ private fun ServiceRow(title: String, subtitle: String, warn: Boolean, enabled: 
 @Composable
 private fun MicrosoftPage(state: AccountsPanelState) {
     val actions = state.actions
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val session = actions.loginSession
     PanelPageColumn {
         when {
@@ -485,7 +485,7 @@ private fun MicrosoftPage(state: AccountsPanelState) {
                 }
                 PanelHint("If the page didn't open, go to this link and enter the code:")
                 SelectionContainer {
-                    Text(session.verificationUri, Modifier.fillMaxWidth(), color = OneConfigTheme.accent, style = theme.typography.small)
+                    Text(session.verificationUri, Modifier.fillMaxWidth(), color = TGOneConfigTheme.accent, style = theme.typography.small)
                 }
                 actions.busy?.let { BusyLine(it) }
             }
@@ -561,15 +561,15 @@ private fun DangerText(text: String, secondary: Boolean = false) {
         text,
         Modifier.fillMaxWidth(),
         color = if (secondary) SocialDangerText.copy(alpha = 0.8f) else SocialDangerText,
-        style = OneConfigTheme.current.typography.small,
+        style = TGOneConfigTheme.current.typography.small,
     )
 }
 
 @Composable
 private fun BusyLine(text: String) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Spinner(OneConfigTheme.accent)
-        Text(text, color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.small)
+        Spinner(TGOneConfigTheme.accent)
+        Text(text, color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.small)
     }
 }
 
@@ -580,8 +580,8 @@ private fun SkeletonRow() {
         target = SKELETON_HIGH,
         spec = infiniteRepeatable(tween(SKELETON_MS), RepeatMode.Reverse),
     )
-    val fill = OneConfigTheme.current.textColor.copy(alpha = pulse)
-    val bar = OneConfigTheme.shape(4.dp)
+    val fill = TGOneConfigTheme.current.textColor.copy(alpha = pulse)
+    val bar = TGOneConfigTheme.shape(4.dp)
     Row(
         Modifier.fillMaxWidth().height(CustomizeKit.RowHeight).padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,

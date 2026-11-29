@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.wardrobe
 
@@ -28,12 +28,12 @@ import androidx.compose.ui.unit.dp
 import java.time.Duration
 import java.time.Instant
 import java.time.OffsetDateTime
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.Badge
 import org.tg.tgoneconfig.api.ui.v1.components.BadgeStyle
 import org.tg.tgoneconfig.api.ui.v1.components.BadgeTone
 import org.tg.tgoneconfig.api.ui.v1.components.transparencyCheckerboard
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.cosmetics.CosmeticAssetCache
 import org.tg.tgpolyplus.client.cosmetics.CosmeticCatalog
 import org.tg.tgpolyplus.client.cosmetics.CosmeticEquipment
@@ -150,14 +150,14 @@ internal fun BoxScope.OwnershipBadge(owned: Boolean, createdAt: String, modifier
         isNewItem(createdAt) -> "NEW"
         else -> return
     }
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Badge(
         label,
         modifier.align(Alignment.TopStart),
         tone = if (owned) BadgeTone.Success else BadgeTone.Accent,
         style = BadgeStyle.Solid,
-        colors = if (owned) BadgeColors(container = SocialSuccessColor, content = Color.White) else BadgeColors(container = OneConfigTheme.accent, content = theme.accentTextColor),
-        shape = OneConfigTheme.shape(5.dp),
+        colors = if (owned) BadgeColors(container = SocialSuccessColor, content = Color.White) else BadgeColors(container = TGOneConfigTheme.accent, content = theme.accentTextColor),
+        shape = TGOneConfigTheme.shape(5.dp),
         labelStyle = TextStyle(fontSize = 10.sp),
         contentPadding = PaddingValues(horizontal = 7.dp, vertical = 2.dp),
     )
@@ -188,7 +188,7 @@ internal fun CoverThumbnail(coverAssetId: Int?, modifier: Modifier) {
                 contentDescription = null,
                 filterQuality = FilterQuality.None,
                 contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxSize().clip(OneConfigTheme.shape(5.dp)),
+                modifier = Modifier.fillMaxSize().clip(TGOneConfigTheme.shape(5.dp)),
             )
         }
     }
@@ -196,10 +196,10 @@ internal fun CoverThumbnail(coverAssetId: Int?, modifier: Modifier) {
 
 @Composable
 private fun CheckerThumbnail(modifier: Modifier) {
-    val shape = OneConfigTheme.shape(5.dp)
+    val shape = TGOneConfigTheme.shape(5.dp)
     Box(
         modifier.clip(shape)
-            .border(1.dp, OneConfigTheme.current.borderColor, shape)
+            .border(1.dp, TGOneConfigTheme.current.borderColor, shape)
             .transparencyCheckerboard(9.dp),
     )
 }

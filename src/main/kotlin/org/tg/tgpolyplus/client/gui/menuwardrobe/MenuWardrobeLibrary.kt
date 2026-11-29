@@ -1,8 +1,8 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.menuwardrobe
 
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.EscapeCloses
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,7 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.OneConfigUI
+import org.tg.tgoneconfig.api.ui.v1.TGOneConfigUI
 import org.tg.tgpolyplus.client.cosmetics.MojangCapeState
 import org.tg.tgpolyplus.client.gui.lobbyshell.CustomizeKit
 import org.tg.tgpolyplus.client.gui.lobbyshell.PanelPageColumn
@@ -120,7 +120,7 @@ private fun WheelPane(wheelSlot: Int?, picker: PickerModel?, store: WardrobeStor
     val warning = remember(refreshKey) { emoteKeybindWarning() }
     val covers = remember(store.byType, store.popular, store.newest) { store.coversByVariant() }
     PanelPageColumn {
-        warning?.let { WardrobeBanner(it, "View keybinds") { OneConfigUI.open(KEYBINDS_PAGE) } }
+        warning?.let { WardrobeBanner(it, "View keybinds") { TGOneConfigUI.open(KEYBINDS_PAGE) } }
         EmoteWheelEditor(wheelSlot, { covers[it] }, actions.onSelectSlot, Modifier.fillMaxWidth(), framed = false)
         if (picker != null) {
             PanelSection(if (wheelSlot == null) "Add an emote" else "Pick an emote for this slot") {

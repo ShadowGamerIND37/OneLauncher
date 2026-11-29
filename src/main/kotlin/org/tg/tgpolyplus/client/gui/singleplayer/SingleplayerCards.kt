@@ -1,10 +1,10 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.singleplayer
 
 import org.tg.tgoneconfig.api.platform.v1.Platform
 import org.tg.tgpolyplus.client.gui.KitDangerColor
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ControlDefaults
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
@@ -45,7 +45,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.minecraft.network.chat.Component
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SocialDangerText
 import org.tg.tgpolyplus.client.gui.CardSurface
 import org.tg.tgpolyplus.client.gui.SOCIAL_ASSETS
@@ -71,7 +71,7 @@ private const val CARD_TAGS = 2
 
 private val WorldTone.color: Color
     @Composable get() = when (this) {
-        WorldTone.Neutral -> OneConfigTheme.current.mutedText
+        WorldTone.Neutral -> TGOneConfigTheme.current.mutedText
         WorldTone.Warning -> SocialTextPrimary
         WorldTone.Danger -> SocialDangerText
     }
@@ -85,7 +85,7 @@ private fun rememberWorldClick(state: SingleplayerState, world: SingleplayerWorl
 
 @Composable
 private fun WorldBanner(icon: ImageBitmap?, modifier: Modifier) {
-    val fallback = OneConfigTheme.accent.copy(alpha = BANNER_FALLBACK_ALPHA)
+    val fallback = TGOneConfigTheme.accent.copy(alpha = BANNER_FALLBACK_ALPHA)
     Box(modifier.background(fallback)) {
         icon?.let {
             Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, filterQuality = FilterQuality.None)
@@ -95,15 +95,15 @@ private fun WorldBanner(icon: ImageBitmap?, modifier: Modifier) {
 
 @Composable
 private fun WorldTile(icon: ImageBitmap?, size: Dp) {
-    val shape = OneConfigTheme.shape(if (size > 48.dp) 8.dp else 6.dp)
+    val shape = TGOneConfigTheme.shape(if (size > 48.dp) 8.dp else 6.dp)
     Box(
-        Modifier.size(size).clip(shape).background(OneConfigTheme.current.componentBackground).border(1.dp, SocialBorderColor, shape),
+        Modifier.size(size).clip(shape).background(TGOneConfigTheme.current.componentBackground).border(1.dp, SocialBorderColor, shape),
         contentAlignment = Alignment.Center,
     ) {
         if (icon != null) {
             Image(icon, null, Modifier.size(size), contentScale = ContentScale.Crop, filterQuality = FilterQuality.None)
         } else {
-            ThemedIcon(SOCIAL_ASSETS + "minecraft-block.svg", OneConfigTheme.current.mutedText, size / 2)
+            ThemedIcon(SOCIAL_ASSETS + "minecraft-block.svg", TGOneConfigTheme.current.mutedText, size / 2)
         }
     }
 }
@@ -124,13 +124,13 @@ private fun WorldTags(world: SingleplayerWorld, lastPlayed: Boolean, modifier: M
 @Composable
 private fun WorldCardText(world: SingleplayerWorld, titleSize: Int = 16) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(world.name, style = OneConfigTheme.current.typography.body.copy(fontSize = titleSize.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-        Text(world.meta, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(world.name, style = TGOneConfigTheme.current.typography.body.copy(fontSize = titleSize.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(world.meta, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 2, overflow = TextOverflow.Ellipsis)
         val status = world.status
         if (status != null) {
-            Text(status, color = world.statusTone.color, style = OneConfigTheme.current.typography.small, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(status, color = world.statusTone.color, style = TGOneConfigTheme.current.typography.small, maxLines = 2, overflow = TextOverflow.Ellipsis)
         } else if (world.id != world.name) {
-            Text(world.id, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(world.id, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
     }
 }
@@ -150,7 +150,7 @@ internal fun WorldCard(state: SingleplayerState, world: SingleplayerWorld, onHos
     val tile = 52.dp
     val overhang = 12.dp
     val icon = state.icons[world.id]
-    val shape = OneConfigTheme.shape(16.dp)
+    val shape = TGOneConfigTheme.shape(16.dp)
     val click = rememberWorldClick(state, world)
     Box(
         modifier
@@ -195,7 +195,7 @@ internal fun WorldDetailsPanel(state: SingleplayerState, onHost: (String) -> Uni
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             PanelTitle(world.name)
-            Text(world.id, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(world.id, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             if (world.gameMode.isNotEmpty()) DetailRow("Game mode", world.gameMode)
@@ -203,7 +203,7 @@ internal fun WorldDetailsPanel(state: SingleplayerState, onHost: (String) -> Uni
             if (world.version.isNotEmpty()) DetailRow("Version", world.version)
             if (world.gameMode.isNotEmpty()) DetailRow("Cheats", if (world.commands) "On" else "Off")
         }
-        world.status?.let { Text(it, color = world.statusTone.color, style = OneConfigTheme.current.typography.small, maxLines = 4, overflow = TextOverflow.Ellipsis) }
+        world.status?.let { Text(it, color = world.statusTone.color, style = TGOneConfigTheme.current.typography.small, maxLines = 4, overflow = TextOverflow.Ellipsis) }
         Spacer(Modifier.weight(1f))
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (hostWorldAllowed()) ActionButton("Host", SOCIAL_ASSETS + "log-in-04.svg", world.canPlay, null, Modifier.fillMaxWidth()) { onHost(world.id) }

@@ -1,9 +1,9 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.emotes
 
 import net.minecraft.client.Minecraft
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.keybind.KeybindManager
 import org.tg.tgpolyplus.client.TGPolyPlusConfig
 import org.tg.tgpolyplus.client.gui.EmoteWheelOverlay

@@ -1,9 +1,9 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.lobby
 
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
-import org.tg.tgoneconfig.api.ui.v1.OneConfigUI
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.TGOneConfigUI
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -1615,7 +1615,7 @@ object LobbyScene {
         if (mc.level != null) return null
         return scene.takeIf {
             ClientPlatform.currentScreen().let {
-                it is TGPolyPlusLobbyScreen || OneConfigUI.isOneConfigScreen(it) || (it is ShellScreen && it.shell == ScreenShell.Lobby) || (it != null && it === heldFor)
+                it is TGPolyPlusLobbyScreen || TGOneConfigUI.isTGOneConfigScreen(it) || (it is ShellScreen && it.shell == ScreenShell.Lobby) || (it != null && it === heldFor)
             }
         }
     }

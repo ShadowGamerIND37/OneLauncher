@@ -1,10 +1,10 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.platform.v1.Platform
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -65,13 +65,13 @@ import org.tg.tgoneconfig.api.ui.v1.components.TabItem
 import org.tg.tgoneconfig.api.ui.v1.components.TabRow
 import org.tg.tgoneconfig.api.ui.v1.components.TabStyle
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.selectableCard
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
 import org.tg.tgoneconfig.api.ui.v1.components.contextMenu
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusMainMenuConfig
 import org.tg.tgpolyplus.client.gui.SocialDangerColor
 import org.tg.tgpolyplus.client.gui.SocialDangerText
@@ -185,7 +185,7 @@ private fun BoxScope.HeroWash(lobby: LobbyShell, target: Any?) {
                 else -> WashImage(null)
             }
         }
-        val scrim = if (OneConfigTheme.current.isLight) Color.White else Color.Black
+        val scrim = if (TGOneConfigTheme.current.isLight) Color.White else Color.Black
         Box(Modifier.fillMaxWidth().height(ScrimHeight).background(Brush.verticalGradient(*scrimStops(scrim))))
     }
 }
@@ -198,7 +198,7 @@ private fun scrimStops(color: Color): Array<Pair<Float, Color>> = Array(SCRIM_ST
 
 @Composable
 private fun WashImage(image: ImageBitmap?) {
-    val accent = OneConfigTheme.accent
+    val accent = TGOneConfigTheme.accent
     Box(
         Modifier
             .fillMaxSize()
@@ -328,7 +328,7 @@ private fun HeroLayout(icon: @Composable () -> Unit, trailing: (@Composable () -
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Box(if (OneConfigTheme.current.shadowEnabled) Modifier.shadow(10.dp, OneConfigTheme.shape(12.dp), ambientColor = OneConfigTheme.current.shadowColor, spotColor = OneConfigTheme.current.shadowColor) else Modifier) { icon() }
+        Box(if (TGOneConfigTheme.current.shadowEnabled) Modifier.shadow(10.dp, TGOneConfigTheme.shape(12.dp), ambientColor = TGOneConfigTheme.current.shadowColor, spotColor = TGOneConfigTheme.current.shadowColor) else Modifier) { icon() }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp), content = text)
         trailing?.invoke()
     }
@@ -336,12 +336,12 @@ private fun HeroLayout(icon: @Composable () -> Unit, trailing: (@Composable () -
 
 @Composable
 private fun HeroName(name: String) {
-    Text(name, style = OneConfigTheme.current.typography.body.copy(fontSize = 22.sp, fontWeight = FontWeight.Medium), maxLines = 2, overflow = TextOverflow.Ellipsis)
+    Text(name, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 22.sp, fontWeight = FontWeight.Medium), maxLines = 2, overflow = TextOverflow.Ellipsis)
 }
 
 @Composable
 private fun HeroDetail(text: String, color: Color = SocialTextPrimary.copy(alpha = HERO_DETAIL_ALPHA)) {
-    Text(text, color = color, style = OneConfigTheme.current.typography.small, maxLines = 2, overflow = TextOverflow.Ellipsis)
+    Text(text, color = color, style = TGOneConfigTheme.current.typography.small, maxLines = 2, overflow = TextOverflow.Ellipsis)
 }
 
 @Composable
@@ -368,14 +368,14 @@ private fun ServerStatus(data: ServerData, revision: Int) {
             SocialTextPrimary,
             trailing = "${data.ping} ms",
         )
-        else -> StatusLine(OneConfigTheme.current.mutedText, "Checking status...")
+        else -> StatusLine(TGOneConfigTheme.current.mutedText, "Checking status...")
     }
 }
 
 @Composable
 private fun StatusLine(dot: Color, text: String, color: Color = SocialTextPrimary.copy(alpha = HERO_DETAIL_ALPHA), trailing: String? = null) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Box(Modifier.size(8.dp).clip(OneConfigTheme.current.circleShape).background(dot))
+        Box(Modifier.size(8.dp).clip(TGOneConfigTheme.current.circleShape).background(dot))
         Box(Modifier.weight(1f, fill = false)) { HeroDetail(text, color) }
         trailing?.let { HeroDetail(it) }
     }
@@ -435,12 +435,12 @@ private fun EmptyHero(lobby: LobbyShell, source: PlaySource) {
 
 @Composable
 private fun EmptyIcon(name: String) {
-    val shape = OneConfigTheme.shape(12.dp)
+    val shape = TGOneConfigTheme.shape(12.dp)
     Box(
         Modifier.size(HeroIconSize).clip(shape).background(SocialControlBackground).border(1.dp, SocialBorderColor, shape),
         contentAlignment = Alignment.Center,
     ) {
-        PlayIcon(name, OneConfigTheme.current.mutedText, HeroIconSize * EMPTY_ICON_SCALE)
+        PlayIcon(name, TGOneConfigTheme.current.mutedText, HeroIconSize * EMPTY_ICON_SCALE)
     }
 }
 
@@ -478,7 +478,7 @@ private fun PlayRow(lobby: LobbyShell, source: PlaySource) {
 private fun WatchRow(lobby: LobbyShell) {
     val entry = lobby.activeReplay()
     val blocked = entry != null && !entry.playable
-    val disabledAlpha = OneConfigTheme.current.disabledAlpha
+    val disabledAlpha = TGOneConfigTheme.current.disabledAlpha
     Row(Modifier.padding(horizontal = PanelGutter), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         TooltipBox(if (blocked) entry?.problem else null, Modifier.weight(1f), TooltipPlacement.AboveCenter, Dp.Unspecified) {
             PlayButton(
@@ -507,12 +507,12 @@ private fun HostTile(icon: String, label: String, onClick: () -> Unit) {
             .height(LobbyLayout.PlayHeight)
             .cardFrame(false, hover.hovered)
             .hoverable(hover.interactionSource)
-            .oneConfigClickable(label, onClick),
+            .tgOneConfigClickable(label, onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
     ) {
         PlayIcon(icon, SocialTextPrimary, 18.dp)
-        Text(label, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(label, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }
 
@@ -530,9 +530,9 @@ private fun HostingStrip(lobby: LobbyShell) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Box(Modifier.size(8.dp).clip(OneConfigTheme.current.circleShape).background(SocialSuccessColor))
-        Text("Hosting", style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-        Text(lobby.hostedWorldName.orEmpty(), Modifier.weight(1f), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Box(Modifier.size(8.dp).clip(TGOneConfigTheme.current.circleShape).background(SocialSuccessColor))
+        Text("Hosting", style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(lobby.hostedWorldName.orEmpty(), Modifier.weight(1f), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         val stopIcon = SOCIAL_ASSETS + "x-close.svg"
         TextButton(
             text = "Stop",
@@ -565,9 +565,9 @@ private fun Footer(lobby: LobbyShell, source: PlaySource, quick: Boolean) {
     ) {
         val listed = worlds.isNotEmpty() || rows.isNotEmpty() || replays.isNotEmpty()
         if (!listed) {
-            Text(count, Modifier.weight(1f), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(count, Modifier.weight(1f), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         } else {
-            Text("Recent", Modifier.padding(end = 4.dp), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text("Recent", Modifier.padding(end = 4.dp), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             worlds.forEach { world ->
                 RecentTile(world.name, lobby.isSelected(world), { lobby.select(world) }, { worldMenuItems(lobby, world) }) { WorldIcon(world, TileSize) }
             }
@@ -581,7 +581,7 @@ private fun Footer(lobby: LobbyShell, source: PlaySource, quick: Boolean) {
             Spacer(Modifier.weight(1f))
         }
         when {
-            lobby.page == page -> if (listed) Text(count, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            lobby.page == page -> if (listed) Text(count, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             listed -> AllButton("All", "$saved") { lobby.show(page) }
             source == PlaySource.Singleplayer -> AllButton("All worlds", null) { lobby.show(page) }
             source == PlaySource.Replays -> AllButton("All replays", null) { lobby.show(page) }
@@ -607,7 +607,7 @@ private fun AllButton(label: String, count: String?, onClick: () -> Unit) {
         modifier = Modifier.height(TileSize),
         contentDescription = if (count == null) label else "$label, $count",
         trailing = {
-            count?.let { Text(it, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
+            count?.let { Text(it, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
             ThemedIcon("right-arrow", SocialTextPrimary, 14.dp)
         },
     )
@@ -633,13 +633,13 @@ internal fun HostWorldDialog(worldId: String, screen: Screen, onDismiss: () -> U
 
 @Composable
 private fun WorldIcon(world: LobbyWorld, size: Dp) {
-    val shape = OneConfigTheme.shape(if (size > 48.dp) 12.dp else 8.dp)
+    val shape = TGOneConfigTheme.shape(if (size > 48.dp) 12.dp else 8.dp)
     val icon = rememberFavicon(world.icon)
-    Box(Modifier.size(size).clip(shape).background(OneConfigTheme.current.componentBackground).border(1.dp, SocialBorderColor, shape), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(size).clip(shape).background(TGOneConfigTheme.current.componentBackground).border(1.dp, SocialBorderColor, shape), contentAlignment = Alignment.Center) {
         if (icon != null) {
             Image(icon, null, Modifier.size(size), contentScale = ContentScale.Crop, filterQuality = FilterQuality.None)
         } else {
-            PlayIcon("minecraft-block", OneConfigTheme.current.mutedText, size * EMPTY_ICON_SCALE)
+            PlayIcon("minecraft-block", TGOneConfigTheme.current.mutedText, size * EMPTY_ICON_SCALE)
         }
     }
 }

@@ -1,10 +1,10 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.features
 
 import org.apache.logging.log4j.LogManager
 import org.tg.tgoneconfig.api.config.v1.ConfigManager
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.ModCardOrder
 import org.tg.tgoneconfig.api.ui.v1.ModSortMode
 import org.tg.tgoneconfig.api.ui.v1.ModSortModes
@@ -83,10 +83,10 @@ object DefaultModOrder {
         val path = orderFile()
         runCatching { Files.deleteIfExists(path) }.onFailure { logger.error("Could not delete {}", path, it) }
         initialize()
-        refreshOneConfig()
+        refreshTGOneConfig()
     }
 
-    private fun refreshOneConfig() {
+    private fun refreshTGOneConfig() {
         ModCardOrder.replace(readOrder(orderFile()))
     }
 
@@ -96,7 +96,7 @@ object DefaultModOrder {
 
         val defaults = bundledOrder()
         if (defaults.isEmpty()) {
-            logger.warn("Bundled mod order is missing or empty, leaving OneConfig's order alone")
+            logger.warn("Bundled mod order is missing or empty, leaving TG OneConfig's order alone")
             return
         }
 

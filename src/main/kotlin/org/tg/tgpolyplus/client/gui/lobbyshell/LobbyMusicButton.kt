@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
@@ -29,15 +29,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import kotlinx.coroutines.delay
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.A11y
 import org.tg.tgoneconfig.api.ui.v1.components.LinkText
 import org.tg.tgoneconfig.api.ui.v1.components.Placement
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.rememberAnchoredPosition
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
-import org.tg.tgoneconfig.internal.OneConfigConfig
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
+import org.tg.tgoneconfig.internal.TGOneConfigConfig
 import org.tg.tgoneconfig.internal.ui.sound.UiSounds
 import org.tg.tgpolyplus.client.TGPolyPlusLobbyConfig
 import org.tg.tgpolyplus.client.lobby.LobbyMusic
@@ -60,17 +60,17 @@ private fun readMusic(): MusicView =
         TGPolyPlusLobbyConfig.lobbyMusic,
         TGPolyPlusLobbyConfig.lobbyMusicMuted,
         TGPolyPlusLobbyConfig.lobbyMusicVolume,
-        OneConfigConfig.uiAmbienceVolume,
-        OneConfigConfig.enableUIAmbience,
+        TGOneConfigConfig.uiAmbienceVolume,
+        TGOneConfigConfig.enableUIAmbience,
     )
 
 private fun setAmbience(volume: Float) {
-    OneConfigConfig.uiAmbienceVolume = volume
+    TGOneConfigConfig.uiAmbienceVolume = volume
     UiSounds.refreshAmbience()
 }
 
 private fun saveAmbience() {
-    runCatching { OneConfigConfig.INSTANCE?.save() }
+    runCatching { TGOneConfigConfig.INSTANCE?.save() }
 }
 
 private fun toggleMusic() {
@@ -132,7 +132,7 @@ internal fun LobbyMusicButton(lobby: LobbyShell, first: Boolean, last: Boolean) 
                 view = readMusic()
             },
         ) {
-            if (view.silent) LobbyIcon("volume-x", OneConfigTheme.current.mutedText) else LobbyIcon("volume-max")
+            if (view.silent) LobbyIcon("volume-x", TGOneConfigTheme.current.mutedText) else LobbyIcon("volume-max")
         }
         if (open) {
             Popup(
@@ -189,14 +189,14 @@ private fun MusicPopover(
     Column(
         modifier
             .width(POPOVER_WIDTH)
-            .popup(OneConfigTheme.shape(POPOVER_RADIUS))
+            .popup(TGOneConfigTheme.shape(POPOVER_RADIUS))
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Music", style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1)
+            Text("Music", style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1)
             Spacer(Modifier.weight(1f))
-            Text(mode, Modifier.padding(start = 12.dp), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(mode, Modifier.padding(start = 12.dp), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
         PanelSlider(
             "Lobby music",
@@ -211,7 +211,7 @@ private fun MusicPopover(
             valueText = { "${it.roundToInt()}%" },
         )
         PanelSlider(
-            "OneConfig ambience",
+            "TG OneConfig ambience",
             ambience,
             {
                 ambience = it

@@ -1,11 +1,11 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.Screen
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
-import org.tg.tgoneconfig.api.ui.v1.platform.isOneConfigComposeScreen
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.platform.isTGOneConfigComposeScreen
 import org.tg.tgpolyplus.client.TGPolyPlusMainMenuConfig
 import org.tg.tgpolyplus.client.lobby.LobbyScene
 
@@ -73,10 +73,10 @@ object MenuPanorama {
     }
 
     @JvmStatic
-    fun active(screen: Screen): Boolean = menusActive(screen) && !isOneConfigComposeScreen(screen)
+    fun active(screen: Screen): Boolean = menusActive(screen) && !isTGOneConfigComposeScreen(screen)
 
     @JvmStatic
-    fun panoramaPassNeedsBackdrop(screen: Screen): Boolean = isOneConfigComposeScreen(screen)
+    fun panoramaPassNeedsBackdrop(screen: Screen): Boolean = isTGOneConfigComposeScreen(screen)
 
     private fun backdropWanted(screen: Screen, onPanoramaPass: Boolean): Boolean {
         if (!TGPolyPlusMainMenuConfig.panoramaInAllMenus) return false
@@ -119,7 +119,7 @@ object MenuPanorama {
 
     @JvmStatic
     fun drawComposeBackdrop(ctx: GuiGraphicsExtractor, screen: Screen): Boolean {
-        if (!classicBackdropActive() || !isOneConfigComposeScreen(screen)) return false
+        if (!classicBackdropActive() || !isTGOneConfigComposeScreen(screen)) return false
         if (!backdropWanted(screen, true)) return false
         if (drawnThisPass) return true
         val drew = MenuFxPass.renderInline(ctx)
@@ -166,7 +166,7 @@ object MenuPanorama {
 
     @JvmStatic
     fun drawComposeBackdrop(ctx: GuiGraphics, screen: Screen): Boolean {
-        if (!classicBackdropActive() || !isOneConfigComposeScreen(screen)) return false
+        if (!classicBackdropActive() || !isTGOneConfigComposeScreen(screen)) return false
         if (!backdropWanted(screen, true)) return false
         if (drawnThisPass) return true
         val drew = MenuFxPass.renderInline(ctx)

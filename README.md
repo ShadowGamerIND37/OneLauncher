@@ -80,7 +80,7 @@ TG PolyPlus doesn't work together with Auto Reauth or with wWaypoints older than
 - Minecraft 1.8.9 on Ornithe.
 - Minecraft 1.21.1-26.3 on Fabric.
 
-TG PolyPlus needs [OneConfig](https://modrinth.com/mod/tgoneconfig), the Compose Multiplatform mod and Fabric Language Kotlin. The Fabric builds also need Fabric API.
+TG PolyPlus needs [TG OneConfig](https://modrinth.com/mod/tgoneconfig), the Compose Multiplatform mod and Fabric Language Kotlin. The Fabric builds also need Fabric API.
 
 ## Support
 

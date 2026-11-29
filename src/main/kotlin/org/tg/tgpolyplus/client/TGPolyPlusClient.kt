@@ -75,7 +75,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
-import org.tg.tgpolyplus.client.gui.TGPolyPlusOneConfigIntegration
+import org.tg.tgpolyplus.client.gui.TGPolyPlusTGOneConfigIntegration
 import org.tg.tgpolyplus.client.gui.registerTGPolyPlusPixelIcons
 import org.tg.tgpolyplus.client.gui.screens.settings.TGLauncherSettingsPages
 import org.tg.tgpolyplus.client.gui.screens.settings.ArgentumSettingsPages
@@ -188,7 +188,7 @@ object TGPolyPlusClient {
         step("rich text privacy") { RichTextPrivacy.warmUp() }
         step("default settings") { DefaultSettings.initialize() }
         step("pixel icons") { registerTGPolyPlusPixelIcons() }
-        step("tgoneconfig ui") { TGPolyPlusOneConfigIntegration.register() }
+        step("tgoneconfig ui") { TGPolyPlusTGOneConfigIntegration.register() }
         step("sodium settings") { SodiumSettingsPages.register() }
         step("argentum settings") { ArgentumSettingsPages.register() }
         step("tg launcher settings") { TGLauncherSettingsPages.register() }

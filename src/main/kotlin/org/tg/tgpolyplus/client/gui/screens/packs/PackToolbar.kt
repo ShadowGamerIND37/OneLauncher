@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.screens.packs
 
@@ -33,12 +33,12 @@ import org.tg.tgoneconfig.api.ui.v1.components.SearchField
 import org.tg.tgoneconfig.api.ui.v1.components.Select
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 
 @Composable
 internal fun PackToolbar(session: PackSession, query: String, onQuery: (String) -> Unit, counts: Map<PackFilter, Int>) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val online by produceState(emptyList<PackOnlineAction>(), session, session.revision) {
         value = withContext(Dispatchers.IO) { runCatching { session.onlineActions() }.getOrDefault(emptyList()) }
     }

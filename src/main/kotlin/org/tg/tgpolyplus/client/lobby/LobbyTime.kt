@@ -1,10 +1,10 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.lobby
 
 import androidx.compose.ui.graphics.luminance
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusLobbyConfig
 import org.tg.tgpolyplus.client.party.PartyScene
 import java.time.LocalTime
@@ -45,7 +45,7 @@ enum class LobbyTime(private val label: String) {
         )
 
         private fun lightTheme(): Boolean {
-            val theme = OneConfigTheme.active ?: return false
+            val theme = TGOneConfigTheme.active ?: return false
             return theme.pageBackground.luminance() > LUMINANCE_MIDPOINT && theme.textColor.luminance() < LUMINANCE_MIDPOINT
         }
 

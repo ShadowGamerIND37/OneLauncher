@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class, ExperimentalFoundationApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class, ExperimentalFoundationApi::class)
 
 package org.tg.tgpolyplus.client.gui.pausescreen
 
@@ -51,18 +51,18 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.polyfrost.compose.backend.asComposeImageBitmap
 import org.polyfrost.compose.render.PolyBitmap
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.IconButton
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipChildHover
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SocialBorderColor
 import org.tg.tgpolyplus.client.gui.SocialTextPrimary
 import kotlin.math.abs
 import kotlin.math.sin
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import androidx.compose.ui.text.style.TextOverflow
@@ -245,7 +245,7 @@ internal fun rememberClock(playing: Boolean): State<Long> {
 
 @Composable
 internal fun rememberTone(track: PauseMediaTrack?): MediaTone {
-    val fallback = OneConfigTheme.accent
+    val fallback = TGOneConfigTheme.accent
     val accent = track?.artAccent?.let(::Color) ?: fallback
     val average = track?.artAverage?.let(::Color) ?: accent
     val animatedAccent by Motion.animateColorAsState(accent, tween(TONE_MILLIS))
@@ -304,7 +304,7 @@ internal fun vivid(color: Color, fallback: Color): Color {
 @Composable
 internal fun BoxScope.PanelWash(tone: MediaTone) {
     if (tone.presence <= 0f) return
-    val lightTheme = OneConfigTheme.current.isLight
+    val lightTheme = TGOneConfigTheme.current.isLight
     val head = readableWash(tone.accent, lightTheme).copy(alpha = PANEL_WASH_HEAD * tone.presence)
     val mid = readableWash(lerp(tone.accent, tone.average, 0.5f), lightTheme).copy(alpha = PANEL_WASH_MID * tone.presence)
     val tail = readableWash(tone.average, lightTheme).copy(alpha = PANEL_WASH_TAIL * tone.presence)
@@ -317,12 +317,12 @@ internal fun Title(text: String, size: TextUnit, scroll: Boolean) {
         Text(
             text,
             Modifier.basicMarquee(iterations = Int.MAX_VALUE, initialDelayMillis = MARQUEE_DELAY, velocity = MARQUEE_SPEED),
-            style = OneConfigTheme.current.typography.body.copy(fontSize = size, fontWeight = FontWeight.Medium),
+            style = TGOneConfigTheme.current.typography.body.copy(fontSize = size, fontWeight = FontWeight.Medium),
             maxLines = 1,
             softWrap = false,
         )
     } else {
-        Text(text, style = OneConfigTheme.current.typography.body.copy(fontSize = size, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(text, style = TGOneConfigTheme.current.typography.body.copy(fontSize = size, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }
 
@@ -353,7 +353,7 @@ private val EQ_PHASES = doubleArrayOf(0.0, 1.3, 2.4)
 @Composable
 internal fun Artwork(art: PolyBitmap?, size: Dp, radius: Dp, tone: MediaTone) {
     val bitmap = rememberArt(art)
-    val shape = OneConfigTheme.shape(radius)
+    val shape = TGOneConfigTheme.shape(radius)
     if (bitmap != null) {
         val glow = tone.accent.copy(alpha = GLOW_ALPHA * tone.presence)
         Box(
@@ -370,7 +370,7 @@ internal fun Artwork(art: PolyBitmap?, size: Dp, radius: Dp, tone: MediaTone) {
             Modifier.size(size).background(SocialTextPrimary.copy(alpha = 0.05f), shape).border(1.dp, SocialBorderColor, shape),
             contentAlignment = Alignment.Center,
         ) {
-            PauseGlyph(asset("headphones-02"), OneConfigTheme.current.mutedText, size * 0.42f)
+            PauseGlyph(asset("headphones-02"), TGOneConfigTheme.current.mutedText, size * 0.42f)
         }
     }
 }
@@ -389,7 +389,7 @@ internal fun SkipButton(glyph: MediaGlyph, tooltip: String, size: Dp, iconSize: 
         tooltip = tooltip.takeIf { enabled },
         tooltipPlacement = TooltipPlacement.AboveCenter,
         interactionSource = hoverState.interactionSource,
-        shape = OneConfigTheme.shape(if (size > 28.dp) 10.dp else 8.dp),
+        shape = TGOneConfigTheme.shape(if (size > 28.dp) 10.dp else 8.dp),
         frameSize = size,
         focusRing = false,
     ) { tint ->
@@ -403,11 +403,11 @@ internal fun PlayButton(playing: Boolean, active: Boolean, tone: MediaTone, size
     val interaction = hoverState.interactionSource
     val hovered = hoverState.hovered
     val lit = hovered && enabled
-    val disabledAlpha = OneConfigTheme.current.disabledAlpha
+    val disabledAlpha = TGOneConfigTheme.current.disabledAlpha
     TooltipChildHover(lit)
-    val base =if (active) vivid(tone.accent, OneConfigTheme.accent) else SocialTextPrimary.copy(alpha = 0.08f)
+    val base =if (active) vivid(tone.accent, TGOneConfigTheme.accent) else SocialTextPrimary.copy(alpha = 0.08f)
     val fill = if (lit && active) lerp(base, Color.White, 0.16f) else base
-    val ink = if (active) inkOn(fill) else OneConfigTheme.current.mutedText
+    val ink = if (active) inkOn(fill) else TGOneConfigTheme.current.mutedText
     val label = if (playing) "Pause" else "Play"
     TooltipBox(label.takeIf { enabled }, placement = TooltipPlacement.AboveCenter) {
         Box(
@@ -419,9 +419,9 @@ internal fun PlayButton(playing: Boolean, active: Boolean, tone: MediaTone, size
                     scaleX = scale
                     scaleY = scale
                 }
-                .background(fill, OneConfigTheme.current.circleShape)
+                .background(fill, TGOneConfigTheme.current.circleShape)
                 .hoverable(interaction)
-                .then(if (enabled) Modifier.oneConfigClickable(label, PauseEvergreenMedia::toggle, indication = false, interactionSource = interaction, focusRing = false) else Modifier),
+                .then(if (enabled) Modifier.tgOneConfigClickable(label, PauseEvergreenMedia::toggle, indication = false, interactionSource = interaction, focusRing = false) else Modifier),
             contentAlignment = Alignment.Center,
         ) {
             Glyph(if (playing) MediaGlyph.PAUSE else MediaGlyph.PLAY, ink, iconSize)

@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.screens.world
 
@@ -22,7 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.Divider
@@ -30,7 +30,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.SearchField
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TextField
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.lobbyshell.DrillRow
 import org.tg.tgpolyplus.client.gui.lobbyshell.PanelHint
 import org.tg.tgpolyplus.client.gui.lobbyshell.PanelPageColumn
@@ -112,7 +112,7 @@ fun CreateWorldContent(draft: WorldDraft, step: Int, invalidRules: MutableMap<St
 
 @Composable
 private fun CreateFooter(draft: WorldDraft, step: Int, count: Int, go: (Int) -> Unit, blocked: String?) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         TextButton("Cancel", draft::cancel, style = ControlStyle.Ghost, size = ControlSize.Large)
         TextButton("Use vanilla screen", draft::useVanilla, style = ControlStyle.Ghost, size = ControlSize.Large)
@@ -134,7 +134,7 @@ private fun CreateFooter(draft: WorldDraft, step: Int, count: Int, go: (Int) -> 
 
 @Composable
 private fun WorldStep(draft: WorldDraft, onNext: () -> Unit) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Row(
         Modifier.fillMaxWidth().card(WorldKit.CardRadius).padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -329,8 +329,8 @@ private fun GameRulesBlock(draft: WorldDraft, invalidRules: MutableMap<String, S
             Text(
                 "Not a valid number: ${broken.joinToString { it.label }}",
                 Modifier.padding(start = 4.dp),
-                color = OneConfigTheme.current.error,
-                style = OneConfigTheme.current.typography.small,
+                color = TGOneConfigTheme.current.error,
+                style = TGOneConfigTheme.current.typography.small,
             )
         }
         if (shown.isEmpty()) PanelHint("No game rules match that search.")
@@ -339,8 +339,8 @@ private fun GameRulesBlock(draft: WorldDraft, invalidRules: MutableMap<String, S
                 Text(
                     category,
                     Modifier.padding(start = 4.dp, top = 6.dp),
-                    color = OneConfigTheme.current.textColorSecondary,
-                    style = OneConfigTheme.current.typography.smallMedium,
+                    color = TGOneConfigTheme.current.textColorSecondary,
+                    style = TGOneConfigTheme.current.typography.smallMedium,
                 )
                 Column(Modifier.fillMaxWidth().card(WorldKit.CardRadius).padding(4.dp)) {
                     list.forEach { rule ->
@@ -358,7 +358,7 @@ private fun GameRulesBlock(draft: WorldDraft, invalidRules: MutableMap<String, S
 
 @Composable
 private fun NumberRuleRow(rule: WorldRule, value: String, valid: Boolean, onChange: (String) -> Unit) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),

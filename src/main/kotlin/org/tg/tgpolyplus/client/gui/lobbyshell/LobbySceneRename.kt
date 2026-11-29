@@ -1,10 +1,10 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.DialogButtonLayout
 import org.tg.tgoneconfig.api.ui.v1.components.TextPromptDialog
 import org.tg.tgpolyplus.client.gui.SOCIAL_ASSETS

@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.gamesocial
 
@@ -40,13 +40,13 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.multiplayer.ServerData
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.keybind.TextInputFocus
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.IconButton
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.Divider
 import org.tg.tgpolyplus.client.TGPolyPlusPartyConfig
@@ -395,7 +395,7 @@ private fun DetailPane(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 PanelTitle("Blocked", Modifier.weight(1f))
-                IconButton(icon = LobbyIcons.CLOSE, contentDescription = "Close", onClick = { window.blockedOpen = false }, modifier = Modifier.size(34.dp), tint = OneConfigTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
+                IconButton(icon = LobbyIcons.CLOSE, contentDescription = "Close", onClick = { window.blockedOpen = false }, modifier = Modifier.size(34.dp), tint = TGOneConfigTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
             }
             Divider()
             BlockedList(state, snapshot, Modifier.fillMaxWidth().weight(1f))
@@ -410,7 +410,7 @@ private fun DetailPane(
             offlineReason = "Reconnecting".takeIf { reconnecting },
             actions = { group -> HeaderAction(window, state, snapshot, detail.thread, group) },
             trailing = {
-                if (!layout.singlePane) IconButton(icon = LobbyIcons.CLOSE, contentDescription = "Close chat", onClick = { SocialChatLink.close() }, modifier = Modifier.size(34.dp), tint = OneConfigTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
+                if (!layout.singlePane) IconButton(icon = LobbyIcons.CLOSE, contentDescription = "Close chat", onClick = { SocialChatLink.close() }, modifier = Modifier.size(34.dp), tint = TGOneConfigTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
             },
         )
         else -> OverviewPane(WindowHost, state, snapshot, invites, window::showVoice, modifier)

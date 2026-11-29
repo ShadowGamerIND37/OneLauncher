@@ -1,8 +1,8 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.hoverable
@@ -43,11 +43,11 @@ import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.SurfaceKind
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.liquidGlass
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.components.themedSurface
 import org.tg.tgoneconfig.api.ui.v1.components.popupSurface
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.PanelSurface
 import org.tg.tgpolyplus.client.gui.SOCIAL_ASSETS
 import org.tg.tgpolyplus.client.gui.SocialBorderColor
@@ -129,7 +129,7 @@ private fun Modifier.sceneGlass(shape: Shape, active: Boolean, floating: Boolean
 
 @Composable
 internal fun Modifier.panel(radius: Dp = 20.dp): Modifier {
-    val shape = OneConfigTheme.shape(radius)
+    val shape = TGOneConfigTheme.shape(radius)
     val glass = liquidGlassTheme
     return this
         .sceneGlass(shape, !glass, floating = false)
@@ -141,7 +141,7 @@ internal fun Modifier.panel(radius: Dp = 20.dp): Modifier {
 
 @Composable
 internal fun Modifier.sceneBlur(shape: Shape, floating: Boolean = true): Modifier {
-    val active = !liquidGlassTheme && OneConfigTheme.current.translucentSurfaces && LocalRootSize.current != Size.Zero
+    val active = !liquidGlassTheme && TGOneConfigTheme.current.translucentSurfaces && LocalRootSize.current != Size.Zero
     return sceneGlass(shape, active, floating)
 }
 
@@ -153,14 +153,14 @@ internal fun Modifier.sceneFrost(shape: Shape, floating: Boolean = true): Modifi
 }
 
 @Composable
-internal fun Modifier.sceneFrost(radius: Dp, floating: Boolean = true): Modifier = sceneFrost(OneConfigTheme.shape(radius), floating)
+internal fun Modifier.sceneFrost(radius: Dp, floating: Boolean = true): Modifier = sceneFrost(TGOneConfigTheme.shape(radius), floating)
 
 @Composable
 internal fun Modifier.popup(shape: Shape = SocialWindowShape): Modifier = sceneBlur(shape).popupSurface(shape, blur = false)
 
 @Composable
 internal fun Modifier.card(radius: Dp = 16.dp, selected: Boolean = false): Modifier =
-    themedSurface(SurfaceKind.Card, OneConfigTheme.shape(radius), selected)
+    themedSurface(SurfaceKind.Card, TGOneConfigTheme.shape(radius), selected)
 
 @Composable
 internal fun lobbyHover(name: String?): Modifier {
@@ -186,7 +186,7 @@ internal fun LobbyIcon(name: String, tint: Color = SocialTextPrimary, size: Dp =
 }
 
 @Composable
-internal fun headShape(size: Dp): Shape = OneConfigTheme.shape(if (size >= 32.dp) 8.dp else 6.dp)
+internal fun headShape(size: Dp): Shape = TGOneConfigTheme.shape(if (size >= 32.dp) 8.dp else 6.dp)
 
 @Composable
 internal fun PlayButton(modifier: Modifier, label: String, sub: String?, onClick: () -> Unit) = PlayButton(modifier, label, sub, true, onClick)
@@ -194,15 +194,15 @@ internal fun PlayButton(modifier: Modifier, label: String, sub: String?, onClick
 @Composable
 internal fun PlayButton(modifier: Modifier, label: String, sub: String?, zoom: Boolean, onClick: () -> Unit) {
     val focus = lobbyHover(if (zoom) ClientPlatform.localPlayerName() else null)
-    val shape = OneConfigTheme.shape(PLAY_RADIUS)
+    val shape = TGOneConfigTheme.shape(PLAY_RADIUS)
     Column(
         modifier
             .then(focus)
             .height(LobbyLayout.PlayHeight)
             .then(if (liquidGlassTheme) Modifier.liquidGlass(shape, frosted = false) else Modifier)
             .clip(shape)
-            .background(OneConfigTheme.current.accentBrush, shape)
-            .oneConfigClickable(if (sub == null) label else "$label, $sub", onClick, shape = shape, recipe = ButtonDefaults.Lift),
+            .background(TGOneConfigTheme.current.accentBrush, shape)
+            .tgOneConfigClickable(if (sub == null) label else "$label, $sub", onClick, shape = shape, recipe = ButtonDefaults.Lift),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(1.dp, Alignment.CenterVertically),
     ) {
@@ -210,13 +210,13 @@ internal fun PlayButton(modifier: Modifier, label: String, sub: String?, zoom: B
         Text(
             label,
             color = ink,
-            style = OneConfigTheme.current.typography.body.copy(fontSize = 22.sp, fontWeight = FontWeight.Medium),
+            style = TGOneConfigTheme.current.typography.body.copy(fontSize = 22.sp, fontWeight = FontWeight.Medium),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             softWrap = false,
         )
         sub?.let {
-            Text(it, color = ink.copy(alpha = 0.8f), style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(it, color = ink.copy(alpha = 0.8f), style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
     }
 }

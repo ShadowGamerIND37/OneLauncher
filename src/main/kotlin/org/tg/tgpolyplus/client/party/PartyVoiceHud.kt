@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.party
 
@@ -30,7 +30,7 @@ import org.tg.tgoneconfig.api.config.v1.annotations.Switch
 import org.tg.tgoneconfig.api.hud.v1.Font
 import org.tg.tgoneconfig.api.hud.v1.Hud
 import org.tg.tgoneconfig.api.hud.v1.HudManager
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgpolyplus.client.gui.SOCIAL_ASSETS
 import org.tg.tgpolyplus.client.gui.lobbysocial.seedOf
 import org.tg.tgpolyplus.client.network.http.responses.LocationKind

@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
@@ -78,7 +78,7 @@ import net.minecraft.realms.RealmsBridge
 *///?}
 import org.polyfrost.compose.backend.asComposeImageBitmap
 import org.polyfrost.compose.render.PolyBitmap
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ButtonDefaults
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
@@ -88,15 +88,15 @@ import org.tg.tgoneconfig.api.ui.v1.components.IconButtonStyle
 import org.tg.tgoneconfig.api.ui.v1.components.NotificationsCenterPanel
 import org.tg.tgoneconfig.api.ui.v1.components.Placement
 import org.tg.tgoneconfig.api.ui.v1.components.ProvidePopupSounds
-import org.tg.tgoneconfig.api.ui.v1.components.Icon as OneConfigIcon
+import org.tg.tgoneconfig.api.ui.v1.components.Icon as TGOneConfigIcon
 import org.tg.tgoneconfig.api.ui.v1.components.PlayerHead
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
 import org.tg.tgoneconfig.api.ui.v1.components.rememberAnchoredPosition
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
-import org.tg.tgoneconfig.api.ui.v1.platform.OneConfigComposeScreen
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.platform.TGOneConfigComposeScreen
 import org.tg.tgpolyplus.client.TGPolyPlusMainMenuConfig
 import org.tg.tgpolyplus.client.TGPolyPlusRecentServers
 import org.tg.tgpolyplus.client.RecentServer
@@ -130,7 +130,7 @@ import net.minecraft.server.network.EventLoopGroupHolder
 *///?}
 
 class TGPolyPlusMainMenuScreen :
-    OneConfigComposeScreen(previous = null, renderMode = OneConfigComposeScreen.RenderMode.Continuous) {
+    TGOneConfigComposeScreen(previous = null, renderMode = TGOneConfigComposeScreen.RenderMode.Continuous) {
     private val openedAt = System.currentTimeMillis()
     private var menuGuiScale by mutableStateOf(mcGuiScale())
 
@@ -283,7 +283,7 @@ class TGPolyPlusMainMenuScreen :
                     /*mc.openScreen(OptionsScreen(this, mc.options))
                     *///?}
                 },
-                mods = { TGPolyPlusOneConfigIntegration.openMods() },
+                mods = { TGPolyPlusTGOneConfigIntegration.openMods() },
                 fullscreen = ::toggleFullscreen,
                 quit = { if (System.currentTimeMillis() - openedAt >= QUIT_COOLDOWN_MILLIS) mc.stop() },
                 connect = { server -> connectTo(mc, server) },
@@ -456,7 +456,7 @@ private const val COLUMN_INSET = (BASE_HEIGHT - FULL_SIDE_COLUMN_HEIGHT) / 2f
 
 @Composable
 private fun Icon(path: String, color: Color, modifier: Modifier) =
-    OneConfigIcon(name = path, contentDescription = null, modifier = modifier, tint = color)
+    TGOneConfigIcon(name = path, contentDescription = null, modifier = modifier, tint = color)
 
 @Composable
 private fun CenterColumn(modifier: Modifier, actions: MenuActions) {
@@ -464,8 +464,8 @@ private fun CenterColumn(modifier: Modifier, actions: MenuActions) {
         MainLogo()
         Spacer(Modifier.height(16.dp))
         Box(contentAlignment = Alignment.Center) {
-            Text("TG", modifier = Modifier.offset(y = 3.dp), color = OneConfigTheme.current.onMediaShadow.copy(alpha = WORDMARK_SHADOW_ALPHA), style = OneConfigTheme.current.typography.body.copy(fontSize = 42.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.5.sp, fontFamily = Outfit), textAlign = TextAlign.Center)
-            Text("TG", color = OneConfigTheme.current.onMedia, style = OneConfigTheme.current.typography.body.copy(fontSize = 42.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.5.sp, fontFamily = Outfit), textAlign = TextAlign.Center)
+            Text("TG", modifier = Modifier.offset(y = 3.dp), color = TGOneConfigTheme.current.onMediaShadow.copy(alpha = WORDMARK_SHADOW_ALPHA), style = TGOneConfigTheme.current.typography.body.copy(fontSize = 42.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.5.sp, fontFamily = Outfit), textAlign = TextAlign.Center)
+            Text("TG", color = TGOneConfigTheme.current.onMedia, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 42.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.5.sp, fontFamily = Outfit), textAlign = TextAlign.Center)
         }
         Spacer(Modifier.height(48.dp))
         Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -485,8 +485,8 @@ private fun CenterColumn(modifier: Modifier, actions: MenuActions) {
 @Composable
 private fun MainLogo() {
     Box(Modifier.size(96.dp), contentAlignment = Alignment.Center) {
-        Icon(ASSETS + "logo.svg", OneConfigTheme.current.onMediaShadow.copy(alpha = WORDMARK_SHADOW_ALPHA), Modifier.size(96.dp).offset(y = 3.dp))
-        Icon(ASSETS + "logo.svg", OneConfigTheme.current.onMedia, Modifier.size(96.dp))
+        Icon(ASSETS + "logo.svg", TGOneConfigTheme.current.onMediaShadow.copy(alpha = WORDMARK_SHADOW_ALPHA), Modifier.size(96.dp).offset(y = 3.dp))
+        Icon(ASSETS + "logo.svg", TGOneConfigTheme.current.onMedia, Modifier.size(96.dp))
     }
 }
 
@@ -649,12 +649,12 @@ private fun FeaturedServerCard(modifier: Modifier, pingTick: Int, actions: MenuA
     Column(
         modifier = modifier
             .width(300.dp)
-            .menuFrost(OneConfigTheme.current.modCardShape, MenuCardRadius, OneConfigTheme.current.modCardBackground, false)
+            .menuFrost(TGOneConfigTheme.current.modCardShape, MenuCardRadius, TGOneConfigTheme.current.modCardBackground, false)
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("SPONSORED", color = SocialTextSecondary, style = OneConfigTheme.current.typography.caption.copy(fontWeight = FontWeight.Medium, letterSpacing = 0.8.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text("SPONSORED", color = SocialTextSecondary, style = TGOneConfigTheme.current.typography.caption.copy(fontWeight = FontWeight.Medium, letterSpacing = 0.8.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             Spacer(Modifier.weight(1f))
             if (MainMenuFeaturedServer.isDismissible(server)) {
                 DismissButton { MainMenuFeaturedServer.dismiss(server) }
@@ -663,8 +663,8 @@ private fun FeaturedServerCard(modifier: Modifier, pingTick: Int, actions: MenuA
         Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             CardThumbnail(catalogIcon ?: favicon)
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(campaign.title, style = OneConfigTheme.current.typography.body.copy(fontSize = 16.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                Text(campaign.description, color = SocialTextSecondary, style = OneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Normal), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(campaign.title, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 16.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(campaign.description, color = SocialTextSecondary, style = TGOneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Normal), maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
         CallToActionButton(campaign.ctaLabel) { actions.connect(data) }
@@ -673,7 +673,7 @@ private fun FeaturedServerCard(modifier: Modifier, pingTick: Int, actions: MenuA
 
 @Composable
 private fun CardThumbnail(image: ImageBitmap?) {
-    val modifier = Modifier.size(42.dp).clip(OneConfigTheme.shape(6.dp))
+    val modifier = Modifier.size(42.dp).clip(TGOneConfigTheme.shape(6.dp))
     if (image != null) {
         Image(
             image,
@@ -695,7 +695,7 @@ private fun DismissButton(onClick: () -> Unit) {
         style = ControlStyle.Ghost,
         size = ControlSize.Compact,
         trailing = { Icon(ASSETS + "x-close.svg", ButtonDefaults.contentColor(ControlStyle.Ghost), Modifier.size(11.dp)) },
-        labelStyle = OneConfigTheme.current.typography.caption,
+        labelStyle = TGOneConfigTheme.current.typography.caption,
     )
 }
 
@@ -714,13 +714,13 @@ private fun Footer(modifier: Modifier, screen: Screen, edgeX: (Float) -> Dp, edg
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Icon(ASSETS + "footer-logo.svg", OneConfigTheme.current.onMedia, Modifier.size(25.dp))
-            FooterBrandText(platformLabel(), secondary = OneConfigTheme.current.onMedia.copy(alpha = FOOTER_MUTED_ALPHA))
+            Icon(ASSETS + "footer-logo.svg", TGOneConfigTheme.current.onMedia, Modifier.size(25.dp))
+            FooterBrandText(platformLabel(), secondary = TGOneConfigTheme.current.onMedia.copy(alpha = FOOTER_MUTED_ALPHA))
         }
         CopyrightText(
             screen,
             fontSize = 13.sp,
-            color = OneConfigTheme.current.onMedia.copy(alpha = FOOTER_MUTED_ALPHA),
+            color = TGOneConfigTheme.current.onMedia.copy(alpha = FOOTER_MUTED_ALPHA),
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(end = edgeX(24f), bottom = edgeY(18f)),
@@ -783,20 +783,20 @@ private fun ServerRow(
         modifier = Modifier
             .fillMaxWidth()
             .height(64.dp)
-            .menuListRow(OneConfigTheme.current.buttonShape, OneConfigTheme.current.modCardBackground, "$title, $subtitle", hover.interactionSource, hover.hovered, onClick)
+            .menuListRow(TGOneConfigTheme.current.buttonShape, TGOneConfigTheme.current.modCardBackground, "$title, $subtitle", hover.interactionSource, hover.hovered, onClick)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        val iconModifier = Modifier.size(42.dp).clip(OneConfigTheme.shape(6.dp))
+        val iconModifier = Modifier.size(42.dp).clip(TGOneConfigTheme.shape(6.dp))
         if (favicon != null) {
             Image(favicon, contentDescription = null, modifier = iconModifier, contentScale = ContentScale.Crop)
         } else {
             RasterImage(fallbackPng, iconModifier, contentScale = ContentScale.Crop)
         }
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = OneConfigTheme.current.typography.body.copy(fontSize = 16.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-            Text(subtitle, color = SocialTextSecondary, style = OneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Normal), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(title, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 16.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(subtitle, color = SocialTextSecondary, style = TGOneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Normal), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
         Icon(ASSETS + "chevron-right.svg", chevronTint, Modifier.size(20.dp))
     }
@@ -805,7 +805,7 @@ private fun ServerRow(
 @Composable
 private fun AccountPill(name: String, onClick: () -> Unit) {
     val localId = runCatching { Minecraft.getInstance().user.profileId }.getOrNull()
-    val headShape = OneConfigTheme.current.checkBoxShape
+    val headShape = TGOneConfigTheme.current.checkBoxShape
     val hover = rememberHoverState()
     val ink = ButtonDefaults.contentColor(ControlStyle.Secondary)
     val chevronTint by animateColorAsState(if (hover.hovered) ink else MenuMutedIcon, menuFade())
@@ -841,7 +841,7 @@ private fun MenuIconButton(
     tooltipPlacement: TooltipPlacement = TooltipPlacement.BelowEnd,
     onClick: () -> Unit = {},
 ) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val source = remember { MutableInteractionSource() }
     val hovered by source.collectIsHoveredAsState()
     val dangerTint by animateColorAsState(if (danger && hovered) SocialDangerText else theme.textColor, menuFade())

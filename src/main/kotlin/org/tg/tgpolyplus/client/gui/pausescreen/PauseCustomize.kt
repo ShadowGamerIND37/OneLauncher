@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.pausescreen
 
@@ -29,7 +29,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.tg.tgoneconfig.api.config.v1.Property
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.notFocusable
 import org.tg.tgoneconfig.api.ui.v1.components.ScrollContainer
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
@@ -41,9 +41,9 @@ import org.tg.tgoneconfig.api.ui.v1.components.Switch
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.popupMaxHeight
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusPauseConfig
 import org.tg.tgpolyplus.client.gui.widgets.ShellWidgetRegistry
 import org.tg.tgpolyplus.client.gui.widgets.WidgetListEditor
@@ -106,14 +106,14 @@ internal fun CustomizeButton(screen: TGLauncherPauseScreen, modifier: Modifier =
 
 @Composable
 internal fun BoxScope.CustomizeDismiss(screen: TGLauncherPauseScreen) {
-    Box(Modifier.matchParentSize().notFocusable().oneConfigClickable(null, screen::closeCustomize, indication = false, pointerIcon = null))
+    Box(Modifier.matchParentSize().notFocusable().tgOneConfigClickable(null, screen::closeCustomize, indication = false, pointerIcon = null))
 }
 
 @Composable
 internal fun PauseCustomizePanel(screen: TGLauncherPauseScreen, modifier: Modifier = Modifier) {
     val close = screen::closeCustomize
     EscapeCloses(close)
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val sections = remember { pauseOptionSections() }
     val initialStyle = remember { TGPolyPlusPauseConfig.pauseScreenStyle }
     var pickedStyle by remember { mutableStateOf<PauseScreenStyle?>(null) }
@@ -245,7 +245,7 @@ private fun ConfigOptionRow(prop: Property<*>) {
 
 @Composable
 private fun OptionLine(prop: Property<*>, title: String, tooltip: String?, indent: Dp, enabled: Boolean = true) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val disabledAlpha = theme.disabledAlpha
     Row(
         Modifier
@@ -276,12 +276,12 @@ private fun OptionControl(prop: Property<*>, title: String, enabled: Boolean) {
         choices != null -> ChoicePicker(prop, title, choices, enabled)
         isSwitch(prop) -> OptionSwitch(prop, title, enabled)
         else -> {
-            val disabledAlpha = OneConfigTheme.current.disabledAlpha
+            val disabledAlpha = TGOneConfigTheme.current.disabledAlpha
             Text(
                 text = rememberValue(prop).value?.toString().orEmpty(),
                 modifier = Modifier.graphicsLayer { alpha = if (enabled) 1f else disabledAlpha },
-                color = OneConfigTheme.current.textColorSecondary,
-                style = OneConfigTheme.current.typography.small,
+                color = TGOneConfigTheme.current.textColorSecondary,
+                style = TGOneConfigTheme.current.typography.small,
             )
         }
     }

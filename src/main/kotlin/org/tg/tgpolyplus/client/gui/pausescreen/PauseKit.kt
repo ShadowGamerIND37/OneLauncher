@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.pausescreen
 
@@ -59,7 +59,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.A11y
 import org.tg.tgoneconfig.api.ui.v1.a11y.notFocusable
 import org.tg.tgoneconfig.api.ui.v1.components.MenuCustomItem
@@ -75,11 +75,11 @@ import org.tg.tgoneconfig.api.ui.v1.components.ToastDefaults
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
 import org.tg.tgoneconfig.api.ui.v1.components.liquidGlass
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberAnchoredPosition
 import org.tg.tgoneconfig.api.ui.v1.components.popupMaxHeight
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SocialDangerText
 import org.tg.tgpolyplus.client.gui.SocialSuccessColor
 import org.tg.tgpolyplus.client.gui.trackScreenFocus
@@ -198,12 +198,12 @@ internal fun PauseRoot(screen: TGLauncherPauseScreen) {
 private fun BoxScope.Curtain() {
     val frame by rememberFrame()
     val shade = if (frame == 0L) 0f else PauseStage.curtain
-    if (shade > 0f) Box(Modifier.matchParentSize().background(OneConfigTheme.current.pageBackground.copy(alpha = shade)))
+    if (shade > 0f) Box(Modifier.matchParentSize().background(TGOneConfigTheme.current.pageBackground.copy(alpha = shade)))
 }
 
 @Composable
 internal fun Modifier.pauseGlass(radius: Dp = 20.dp): Modifier {
-    val shape = OneConfigTheme.shape(radius)
+    val shape = TGOneConfigTheme.shape(radius)
     val surface = PanelSurface
     val glass = liquidGlassTheme
     return this
@@ -214,25 +214,25 @@ internal fun Modifier.pauseGlass(radius: Dp = 20.dp): Modifier {
 
 @Composable
 internal fun PauseStateLine(state: PauseState) {
-    val dot = if (state.paused) OneConfigTheme.current.mutedText else SocialSuccessColor
+    val dot = if (state.paused) TGOneConfigTheme.current.mutedText else SocialSuccessColor
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         if (state.paused) {
             Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 repeat(2) { Box(Modifier.width(2.dp).height(10.dp).background(dot)) }
             }
         } else {
-            Box(Modifier.size(8.dp).background(dot, OneConfigTheme.current.circleShape))
+            Box(Modifier.size(8.dp).background(dot, TGOneConfigTheme.current.circleShape))
         }
         Text(
             state.label,
-            color = if (state.paused) OneConfigTheme.current.mutedText else SocialTextPrimary,
-            style = OneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium),
+            color = if (state.paused) TGOneConfigTheme.current.mutedText else SocialTextPrimary,
+            style = TGOneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             softWrap = false,
         )
         state.detail?.let {
-            Text(it, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(it, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
     }
 }
@@ -277,7 +277,7 @@ internal fun MenuRow(
     val hovered = hover.hovered
     val dangerInk = if (danger) SocialDangerText else null
     val ink = dangerInk ?: SocialTextPrimary
-    val disabledAlpha = OneConfigTheme.current.disabledAlpha
+    val disabledAlpha = TGOneConfigTheme.current.disabledAlpha
     TooltipBox(tooltip, placement = TooltipPlacement.AboveCenter, maxWidth = 320.dp, delayMillis = 0) {
         Row(
             Modifier
@@ -288,7 +288,7 @@ internal fun MenuRow(
                 .rowFrame(false, hovered && enabled)
                 .graphicsLayer { alpha = if (enabled) 1f else disabledAlpha }
                 .hoverable(interaction)
-                .oneConfigClickable(label, onClick, enabled = enabled, indication = false, interactionSource = interaction)
+                .tgOneConfigClickable(label, onClick, enabled = enabled, indication = false, interactionSource = interaction)
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -298,13 +298,13 @@ internal fun MenuRow(
                 label,
                 Modifier.weight(1f),
                 ink,
-                OneConfigTheme.current.typography.body.copy(fontSize = size, fontWeight = FontWeight.Medium),
+                TGOneConfigTheme.current.typography.body.copy(fontSize = size, fontWeight = FontWeight.Medium),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 softWrap = false,
             )
             detail?.let {
-                Text(it, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(it, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             }
         }
     }
@@ -479,7 +479,7 @@ private fun uncapturedHint(count: Int): String? = when (count) {
 
 @Composable
 internal fun BoxScope.MoreDismiss(screen: TGLauncherPauseScreen) {
-    Box(Modifier.matchParentSize().notFocusable().oneConfigClickable(null, { screen.moreOpen = false }, indication = false, pointerIcon = null))
+    Box(Modifier.matchParentSize().notFocusable().tgOneConfigClickable(null, { screen.moreOpen = false }, indication = false, pointerIcon = null))
 }
 
 internal val POPUP_EDGE = 20.dp
@@ -504,9 +504,9 @@ internal fun CardRow(
             modifier
                 .fillMaxWidth()
                 .height(CARD_ROW)
-                .rowFrame(false, lit, OneConfigTheme.shape(10.dp))
+                .rowFrame(false, lit, TGOneConfigTheme.shape(10.dp))
                 .hoverable(interaction)
-                .then(if (onClick != null) Modifier.oneConfigClickable(label, onClick, indication = false, interactionSource = interaction, focusRing = false) else Modifier)
+                .then(if (onClick != null) Modifier.tgOneConfigClickable(label, onClick, indication = false, interactionSource = interaction, focusRing = false) else Modifier)
                 .padding(horizontal = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -529,7 +529,7 @@ internal fun TabularLabel(
         text,
         modifier,
         color,
-        OneConfigTheme.typography.body.copy(fontSize = size, fontWeight = weight, fontFeatureSettings = "tnum"),
+        TGOneConfigTheme.typography.body.copy(fontSize = size, fontWeight = weight, fontFeatureSettings = "tnum"),
         maxLines = 1,
         overflow = TextOverflow.Clip,
         softWrap = false,

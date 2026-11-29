@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
@@ -12,10 +12,10 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.Icon
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigUITheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigUITheme
 import org.tg.tgoneconfig.api.ui.v1.theme.ThemeStyle
 import org.tg.tgoneconfig.internal.ui.themes.CatppuccinFrappe
 import org.tg.tgoneconfig.internal.ui.themes.CatppuccinLatte
@@ -29,23 +29,23 @@ import org.tg.tgoneconfig.internal.ui.themes.palette
 private const val LIGHT_SUFFIX = " Light"
 private const val DARK_SUFFIX = " Dark"
 
-internal val OneConfigUITheme.isLightTheme: Boolean
+internal val TGOneConfigUITheme.isLightTheme: Boolean
     get() = isLight
 
-internal val OneConfigUITheme.isMinecraftStyle: Boolean
+internal val TGOneConfigUITheme.isMinecraftStyle: Boolean
     get() = style == ThemeStyle.Pixel
 
-internal val OneConfigUITheme.isGlassStyle: Boolean
+internal val TGOneConfigUITheme.isGlassStyle: Boolean
     get() = style == ThemeStyle.Glass
 
-private val OneConfigUITheme.family: String
+private val TGOneConfigUITheme.family: String
     get() = (this as? UITheme)?.palette?.group ?: name.removeSuffix(LIGHT_SUFFIX).removeSuffix(DARK_SUFFIX)
 
-private val familyThemes: List<OneConfigUITheme> by lazy {
-    OneConfigTheme.builtIn() + listOf(CatppuccinLatte, CatppuccinMocha, CatppuccinMacchiato, CatppuccinFrappe, NordDark, NordLight)
+private val familyThemes: List<TGOneConfigUITheme> by lazy {
+    TGOneConfigTheme.builtIn() + listOf(CatppuccinLatte, CatppuccinMocha, CatppuccinMacchiato, CatppuccinFrappe, NordDark, NordLight)
 }
 
-internal fun OneConfigUITheme.familyVariant(light: Boolean): OneConfigUITheme? {
+internal fun TGOneConfigUITheme.familyVariant(light: Boolean): TGOneConfigUITheme? {
     if (isLightTheme == light) return this
     val family = family
     return familyThemes.firstOrNull { it.family == family && it.isLightTheme == light }
@@ -53,9 +53,9 @@ internal fun OneConfigUITheme.familyVariant(light: Boolean): OneConfigUITheme? {
 
 internal val isMinecraftTheme: Boolean
     @Composable
-    get() = OneConfigTheme.current.isMinecraftStyle
+    get() = TGOneConfigTheme.current.isMinecraftStyle
 
-// pixel versions of TG PolyPlus icons, by file name: OneConfig's where it has one, else TG PolyPlus's own
+// pixel versions of TG PolyPlus icons, by file name: TG OneConfig's where it has one, else TG PolyPlus's own
 private val TGPolyPlusPixelIcons = mapOf(
     "user-01" to "user-01",
     "log-in-04" to "log-in-04",
@@ -108,7 +108,7 @@ internal fun registerTGPolyPlusPixelIcons() {
         for ((name, pixel) in MinecraftIcons) icons["$directory$name.svg"] = pixel
         for ((name, pixel) in TGPolyPlusPixelIcons) icons["$directory$name.svg"] = "assets/tgpolyplus/mainmenu/minecraft/$pixel.svg"
     }
-    OneConfigTheme.registerPixelIcons(icons)
+    TGOneConfigTheme.registerPixelIcons(icons)
 }
 
 @Composable
@@ -123,10 +123,10 @@ internal fun ppShapeOf(
     bottomEnd: Dp = 0.dp,
     bottomStart: Dp = 0.dp,
 ): Shape {
-    val start = OneConfigTheme.shape(topStart) as? CornerBasedShape
-    val end = OneConfigTheme.shape(topEnd) as? CornerBasedShape
-    val endBottom = OneConfigTheme.shape(bottomEnd) as? CornerBasedShape
-    val startBottom = OneConfigTheme.shape(bottomStart) as? CornerBasedShape
+    val start = TGOneConfigTheme.shape(topStart) as? CornerBasedShape
+    val end = TGOneConfigTheme.shape(topEnd) as? CornerBasedShape
+    val endBottom = TGOneConfigTheme.shape(bottomEnd) as? CornerBasedShape
+    val startBottom = TGOneConfigTheme.shape(bottomStart) as? CornerBasedShape
     if (start == null || end == null || endBottom == null || startBottom == null) return RectangleShape
     return RoundedCornerShape(start.topStart, end.topEnd, endBottom.bottomEnd, startBottom.bottomStart)
 }

@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.wardrobe
 
@@ -53,14 +53,14 @@ import androidx.compose.ui.window.PopupProperties
 import java.awt.Color as AwtColor
 import kotlin.math.ceil
 import kotlin.math.roundToInt
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.EscapeCloses
 import org.tg.tgoneconfig.api.ui.v1.components.Placement
 import org.tg.tgoneconfig.api.ui.v1.components.Text
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberAnchoredPosition
 import org.tg.tgoneconfig.api.ui.v1.keybind.trackTextInputFocus
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.lobbyshell.sceneFrost
 
 @Composable
@@ -87,13 +87,13 @@ internal fun AuraSwatchRow(
         }
         val isCustom = selectedColor != null && selectedColor !in AURA_PRESETS
         AuraDot(
-            color = if (isCustom) Color(selectedColor!!) else OneConfigTheme.current.componentBackground,
+            color = if (isCustom) Color(selectedColor!!) else TGOneConfigTheme.current.componentBackground,
             isSelected = isCustom || customOpen,
             label = "Custom aura colour",
             onClick = onToggleCustom,
         ) {
             if (!isCustom) {
-                Text("+", color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.body.copy(fontSize = 11.sp))
+                Text("+", color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 11.sp))
             }
         }
     }
@@ -107,11 +107,11 @@ private fun AuraDot(
     onClick: () -> Unit,
     content: @Composable () -> Unit = {},
 ) {
-    val shape = OneConfigTheme.shape(6.dp)
+    val shape = TGOneConfigTheme.shape(6.dp)
     Box(
         modifier = Modifier.size(18.dp)
             .clip(shape)
-            .oneConfigClickable(label, onClick, selected = isSelected, shape = shape, indication = false, sound = null),
+            .tgOneConfigClickable(label, onClick, selected = isSelected, shape = shape, indication = false, sound = null),
         contentAlignment = Alignment.Center,
     ) {
         Checkerboard(Modifier.fillMaxSize())
@@ -119,7 +119,7 @@ private fun AuraDot(
         Box(
             Modifier.fillMaxSize().border(
                 width = if (isSelected) 2.dp else 1.dp,
-                color = if (isSelected) OneConfigTheme.accent else OneConfigTheme.current.borderColor,
+                color = if (isSelected) TGOneConfigTheme.accent else TGOneConfigTheme.current.borderColor,
                 shape = shape,
             ),
         )
@@ -279,10 +279,10 @@ private fun AuraCustomPopover(
     val brightness = state.brightness
     val alpha = state.alpha
     val current = hsbToColor(hue, saturation, brightness)
-    val theme = OneConfigTheme.current
-    val paneShape = OneConfigTheme.shape(16.dp)
-    val barShape = OneConfigTheme.shape(6.dp)
-    val handleShape = OneConfigTheme.shape(5.dp)
+    val theme = TGOneConfigTheme.current
+    val paneShape = TGOneConfigTheme.shape(16.dp)
+    val barShape = TGOneConfigTheme.shape(6.dp)
+    val handleShape = TGOneConfigTheme.shape(5.dp)
 
     Column(
         modifier = modifier.width(190.dp)

@@ -1,8 +1,8 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbysocial
 
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.hoverable
@@ -20,8 +20,8 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.tg.tgoneconfig.api.ui.v1.a11y.A11yRole
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SocialFieldShape
 import org.tg.tgpolyplus.client.gui.lobbyshell.lobbyHover
 import org.tg.tgpolyplus.client.gui.lobbyshell.panel
@@ -96,15 +96,15 @@ internal fun Modifier.socialSelectableRow(
     val hovered by source.collectIsHoveredAsState()
     val filled = socialRowFilled(selected)
     val edge = when {
-        selected && !filled -> OneConfigTheme.accent
-        hovered && !selected -> OneConfigTheme.current.borderColor
+        selected && !filled -> TGOneConfigTheme.accent
+        hovered && !selected -> TGOneConfigTheme.current.borderColor
         else -> Color.Transparent
     }
     clip(outline)
-        .background(if (filled) OneConfigTheme.accent else Color.Transparent)
+        .background(if (filled) TGOneConfigTheme.accent else Color.Transparent)
         .border(1.dp, edge, outline)
         .hoverable(source)
-        .oneConfigClickable(label, onClick, A11yRole.Option, selected = selected, shape = outline, indication = false, interactionSource = source)
+        .tgOneConfigClickable(label, onClick, A11yRole.Option, selected = selected, shape = outline, indication = false, interactionSource = source)
 }
 
 @Composable

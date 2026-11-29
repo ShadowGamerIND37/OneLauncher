@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.screens.settings
 
@@ -25,12 +25,12 @@ import net.minecraft.client.gui.screens.Screen
 //?} else {
 /*import net.minecraft.client.gui.screen.Screen
 *///?}
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.EmptyState
 import org.tg.tgoneconfig.api.ui.v1.components.ScrollContainer
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.selectableRow
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.ThemedIcon
 
 private const val RESULT_LIMIT = 80
@@ -145,7 +145,7 @@ internal fun SettingsSearchResults(hits: List<SettingsHit>, open: (SettingsHit) 
 
 @Composable
 private fun SearchResultRow(hit: SettingsHit, onClick: () -> Unit) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Row(
         Modifier
             .fillMaxWidth()

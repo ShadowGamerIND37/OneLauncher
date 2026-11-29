@@ -1,9 +1,9 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbysocial
 
 import androidx.compose.ui.text.style.TextOverflow
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,7 +28,7 @@ import org.tg.tgpolyplus.client.gui.SocialEmojiText
 import org.tg.tgpolyplus.client.gui.formatCooldown
 import org.tg.tgpolyplus.client.gui.rememberCooldownRemaining
 import org.tg.tgpolyplus.client.social.SpecialChatRepository
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 
 internal const val CHAT_LINES = 5
 private const val CHIP_TITLE_LENGTH = 12
@@ -71,7 +71,7 @@ internal fun cooldownReason(conversationId: Int): String? {
 internal fun ChatLines(lines: List<ChatLine>, modifier: Modifier) {
     Box(modifier.clipToBounds(), contentAlignment = Alignment.BottomStart) {
         if (lines.isEmpty()) {
-            Text("No messages yet", color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text("No messages yet", color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             return@Box
         }
         Column(
@@ -87,8 +87,8 @@ internal fun ChatLines(lines: List<ChatLine>, modifier: Modifier) {
 private fun ChatLineRow(line: ChatLine) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Row {
-            Text(line.name, modifier = Modifier.widthIn(max = ChatNameWidth), style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-            Text(":", color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(line.name, modifier = Modifier.widthIn(max = ChatNameWidth), style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(":", color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
         SocialEmojiText(line.text, 14.sp, Modifier.weight(1f))
     }

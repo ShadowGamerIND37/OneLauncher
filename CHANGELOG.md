@@ -58,11 +58,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.3.0] - 2026-11-21
 
 ### Added
-- A switch to hide the TG Launcher section from the OneConfig sidebar. Those settings stay in the Mods tab and Minecraft's options
+- A switch to hide the TG Launcher section from the TG OneConfig sidebar. Those settings stay in the Mods tab and Minecraft's options
 
 ### Changed
-- Updated to OneConfig 1.9.0, which needs PolyCompose installed
-- Scrolling in TG Launcher's menus moves the same distance as in OneConfig
+- Updated to TG OneConfig 1.9.0, which needs PolyCompose installed
+- Scrolling in TG Launcher's menus moves the same distance as in TG OneConfig
 - The menu music and startup sound are 5 dB louder
 - Minecraft's Reduce FPS setting switches from AFK to Minimized, so it no longer caps your FPS while you're away from the keyboard
 - Socials messages show the time the way your system clock does, in the lobby and in game
@@ -100,7 +100,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Renamed the Keyboard tab in Controls to Keybinds
 - The tab bar in Settings shows a scrollbar when the tabs don't fit
 - The FOV slider is back on 1.8.9 when Argentum is installed
-- TG Launcher's settings pages are now in the OneConfig sidebar, and the vanilla Options screen has a button that opens them
+- TG Launcher's settings pages are now in the TG OneConfig sidebar, and the vanilla Options screen has a button that opens them
 - Custom screens now tell you where to switch back to the vanilla screen
 - Direct connect, Refresh and the other server actions on the Multiplayer screen are now buttons in the header instead of a menu
 - Added a Social menu size setting, and the Social menu is smaller by default
@@ -108,7 +108,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added a switch to turn off the Classic pause screen's opening animation
 - Pause screen widgets can now sit in the top right or bottom left on the Classic and Compact styles
 - Classic now comes before Vanilla in the pause style list
-- Press OneConfig's keybind in the lobby (Right Shift by default) to open OneConfig
+- Press TG OneConfig's keybind in the lobby (Right Shift by default) to open TG OneConfig
 - The Socials keybind now defaults to Shift + `
 - Server resource packs now show a loading screen while they load instead of freezing the game
 - Fixed the pack screen getting stuck after pressing Original Pack Screen in Packed Packs
@@ -137,18 +137,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.1.1] - 2026-11-18
 
-- Added generic names for mods in the OneConfig mod list, such as Motion Blur for PolyBlur and Toggle Sprint for PolySprint
+- Added generic names for mods in the TG OneConfig mod list, such as Motion Blur for PolyBlur and Toggle Sprint for PolySprint
 - Vignette Tweaks now starts disabled on new installs
 
 ## [2.1.0] - 2026-11-17
 
-Requires OneConfig 1.8.0.
+Requires TG OneConfig 1.8.0.
 
 The settings, resource packs, Create World, Edit World, connecting, loading and Realms screens use the lobby's style now. You can switch each one back to vanilla in settings or during onboarding.
 
 ### New screens
 - Video settings has tabs for Sodium, Iris and Argentum, and Sodium add-ons can add their own pages.
-- Controls shows a map of your keyboard, and OneConfig shortcuts can use key combos like Ctrl+K.
+- Controls shows a map of your keyboard, and TG OneConfig shortcuts can use key combos like Ctrl+K.
 - Resource packs can be sorted into folders, dragged around and saved as profiles. Packed Packs works with it.
 
 ### Lobby
@@ -162,7 +162,7 @@ The settings, resource packs, Create World, Edit World, connecting, loading and 
 ### Pause screen
 - Added a Classic style. It has the TG Launcher look with vanilla's button layout, and a row for Social, Wardrobe, Host, Mods and More below it.
 - You can pick a separate style for when the game pauses because you clicked out of the window.
-- Mods opens OneConfig, and Mod Menu is under More.
+- Mods opens TG OneConfig, and Mod Menu is under More.
 - "Classic pause menu" under More is renamed to "Vanilla pause menu".
 - Spotlight can keep panning the camera after its animation ends.
 
@@ -188,7 +188,7 @@ The settings, resource packs, Create World, Edit World, connecting, loading and 
 - Fixed widgets moving when you toggle one.
 - Fixed sign-ins being retried after Mojang rejected them.
 - Fixed sent friend requests showing under "Waiting on you".
-- Fixed startup sounds with OneConfig's external sounds.
+- Fixed startup sounds with TG OneConfig's external sounds.
 
 ## [2.0.11] - 2026-11-15
 
@@ -229,13 +229,13 @@ The settings, resource packs, Create World, Edit World, connecting, loading and 
 - Add a separate lobby music volume, also in the scene picker
 - Add an option to mute the lobby music while the game is in the background
 - Bring back the main menu panorama option
-- Scale the lobby and main menu with OneConfig's UI scale
+- Scale the lobby and main menu with TG OneConfig's UI scale
 - Hide conversations and block players from any social menu
 - Click the copyright text to open the credits
 - Click the lobby's social prompt to open Social
 - Open the pause screen's More menu next to its button
 - Wrap Tab focus around in the menus and let keyboards reach the pause More menu
-- Apply the onboarding's reduced motion setting to OneConfig right away
+- Apply the onboarding's reduced motion setting to TG OneConfig right away
 - Stop showing the server's address on the pause screen
 - Show direct joins by their hostname instead of "Minecraft Server", and never show raw IPs
 - Keep custom and palette themes when switching between light and dark
@@ -341,7 +341,7 @@ The settings, resource packs, Create World, Edit World, connecting, loading and 
 
 ### Polydium changes
 - Fixed a crash on the Vulkan backend with mods that rely on OpenGL keeping the previous transforms bound, such as Teamviewer (Hoplite)
-- Fixed a crash when opening the OneConfig menu on the Vulkan backend ("Cannot wait on a fence for the current submit")
+- Fixed a crash when opening the TG OneConfig menu on the Vulkan backend ("Cannot wait on a fence for the current submit")
 
 ## [1.4.3] - 2026-11-03
 
@@ -418,7 +418,7 @@ The settings, resource packs, Create World, Edit World, connecting, loading and 
 
 ## [1.3.12] - 2026-10-23
 
-- Fixed the game failing to start because Poly+ required an unreleased version of OneConfig
+- Fixed the game failing to start because Poly+ required an unreleased version of TG OneConfig
 
 Polydium changes:
 - Lowered Vulkan requirements, allowing it to run on more hardware (mirrors 26.4-snapshot.1)
@@ -539,7 +539,7 @@ Polydium changes:
 
 ## [1.2.49] - 2026-10-03
 
-- Fixed the onboarding screen and OneConfig menus breaking with OneConfig 1.2.14
+- Fixed the onboarding screen and TG OneConfig menus breaking with TG OneConfig 1.2.14
 
 ## [1.2.48] - 2026-10-02
 
@@ -712,7 +712,7 @@ Polydium changes:
 
 ## [1.2.20] - 2026-09-10
 
-- Fix accidentally overwriting OneConfig theme
+- Fix accidentally overwriting TG OneConfig theme
 
 ## [1.2.19] - 2026-09-10
 
@@ -881,7 +881,7 @@ Polydium changes:
 
 ## [1.1.15] - 2026-08-02
 
-- Added compatibility with OneConfig 1.0.14
+- Added compatibility with TG OneConfig 1.0.14
 
 ## [1.1.14] - 2026-08-01
 

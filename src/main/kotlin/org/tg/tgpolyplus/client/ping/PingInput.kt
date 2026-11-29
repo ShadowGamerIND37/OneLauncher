@@ -9,7 +9,7 @@ import org.tg.tgoneconfig.api.event.v1.events.MouseInputEvent
 import org.tg.tgoneconfig.api.event.v1.events.TickEvent
 import org.tg.tgoneconfig.api.event.v1.events.WindowFocusEvent
 import org.tg.tgoneconfig.api.ui.v1.keybind.KeyModifiers
-import org.tg.tgoneconfig.api.ui.v1.keybind.OneConfigKeybind
+import org.tg.tgoneconfig.api.ui.v1.keybind.TGOneConfigKeybind
 import org.tg.tgoneconfig.api.ui.v1.keybind.TextInputFocus
 import org.tg.tgpolyplus.client.TGPolyPlusConfig
 import org.tg.tgpolyplus.client.TGPolyPlusPartyConfig
@@ -161,7 +161,7 @@ object PingInput {
         return true
     }
 
-    private fun sharesPickInput(bind: OneConfigKeybind): Boolean {
+    private fun sharesPickInput(bind: TGOneConfigKeybind): Boolean {
         if (!bind.isBound) return false
         //? if > 1.8.9 {
         val key = InputConstants.getKey(Minecraft.getInstance().options.keyPickItem.saveString())

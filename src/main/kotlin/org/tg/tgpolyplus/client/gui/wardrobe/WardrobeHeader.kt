@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.wardrobe
 
@@ -21,7 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ScrollContainer
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.IconButton
@@ -31,9 +31,9 @@ import org.tg.tgoneconfig.api.ui.v1.components.TabRow
 import org.tg.tgoneconfig.api.ui.v1.components.TabStyle
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 
 @Composable
@@ -53,7 +53,7 @@ internal fun WardrobeHeader(
     onRefresh: () -> Unit,
     onCart: () -> Unit,
 ) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth().height(33.dp),
@@ -82,7 +82,7 @@ internal fun WardrobeHeader(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             if (showingHistory) {
-                Text("Purchase history", modifier = Modifier.weight(1f), color = theme.textColor, style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium))
+                Text("Purchase history", modifier = Modifier.weight(1f), color = theme.textColor, style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium))
             } else {
                 val anchorScroll = rememberScrollState()
                 ScrollContainer(anchorScroll, Modifier.weight(1f), orientation = Orientation.Horizontal, scrollbar = false) {
@@ -124,14 +124,14 @@ internal fun WardrobeHeader(
 @Composable
 private fun AnchorChip(label: String, active: Boolean, onClick: () -> Unit) {
     val hover = rememberHoverState()
-    val theme = OneConfigTheme.current
-    val shape = OneConfigTheme.shape(6.dp)
+    val theme = TGOneConfigTheme.current
+    val shape = TGOneConfigTheme.shape(6.dp)
     Box(
         modifier = Modifier.height(26.dp)
             .clip(shape)
             .background(if (active) theme.chipBackground else Color.Transparent)
             .hoverable(hover.interactionSource)
-            .oneConfigClickable(label, onClick, selected = active, shape = shape, indication = false, sound = null, interactionSource = hover.interactionSource)
+            .tgOneConfigClickable(label, onClick, selected = active, shape = shape, indication = false, sound = null, interactionSource = hover.interactionSource)
             .padding(horizontal = 10.dp),
         contentAlignment = Alignment.Center,
     ) {

@@ -1,9 +1,9 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
-import org.tg.tgoneconfig.api.ui.v1.OneConfigPrefs
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.TGOneConfigPrefs
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.polyfrost.compose.minecraft.canvas.InlinePolyCanvas
 import androidx.compose.foundation.Canvas
@@ -30,7 +30,7 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import net.minecraft.client.Minecraft
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusLobbyConfig
 import org.tg.tgpolyplus.client.lobby.GlassRegistry
 import org.tg.tgpolyplus.client.lobby.LobbyGlass
@@ -139,14 +139,14 @@ private fun easedMenuMouse(): Offset {
 internal fun MenuBackdrop(modifier: Modifier, glass: MenuGlass) {
     var time by remember { mutableFloatStateOf(0f) }
     var origin by remember { mutableStateOf(Offset.Zero) }
-    val frosted = !OneConfigTheme.current.isMinecraftStyle
+    val frosted = !TGOneConfigTheme.current.isMinecraftStyle
     LaunchedEffect(Unit) {
         if (Motion.reduced) return@LaunchedEffect
         while (true) withFrameNanos { time = menuFxTime(it) }
     }
     Canvas(modifier.onGloballyPositioned { origin = it.positionInRoot() }) {
         val mouse = easedMenuMouse()
-        val frost = if (frosted && OneConfigPrefs.backgroundBlur) frostBounds(glass.panels.values, origin) else emptyList()
+        val frost = if (frosted && TGOneConfigPrefs.backgroundBlur) frostBounds(glass.panels.values, origin) else emptyList()
         drawMenuBackground(time, mouse, frost)
     }
 }

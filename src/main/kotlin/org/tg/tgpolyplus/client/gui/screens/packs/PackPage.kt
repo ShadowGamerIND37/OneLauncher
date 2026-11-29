@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.screens.packs
 
@@ -46,14 +46,14 @@ import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
 import org.tg.tgoneconfig.api.ui.v1.components.rememberReorderState
 import org.tg.tgoneconfig.api.ui.v1.components.reorderItem
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SOCIAL_ASSETS
 import org.tg.tgpolyplus.client.gui.ThemedIcon
 import org.tg.tgpolyplus.client.gui.lobbyshell.card
 import org.tg.tgpolyplus.client.gui.screens.settings.SettingsPageHeader
 import org.tg.tgpolyplus.client.gui.screens.world.ConfirmDialog
 import org.tg.tgpolyplus.client.gui.screens.world.DialogSpec
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 
 private val IconSize = 36.dp
 private val RowMinHeight = 52.dp

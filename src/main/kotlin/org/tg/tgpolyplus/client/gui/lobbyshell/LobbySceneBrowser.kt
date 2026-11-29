@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
@@ -28,7 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
@@ -43,7 +43,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.SectionHeader
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.ScrollContainer
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SOCIAL_ASSETS
 import org.tg.tgpolyplus.client.gui.ThemedIcon
 import org.tg.tgpolyplus.client.lobby.LobbyPacks
@@ -150,7 +150,7 @@ private fun RowScope.SelectionBar(state: SceneBrowserState, captures: List<Lobby
     Text(
         if (picked.isEmpty()) "None selected" else "${picked.size} selected",
         Modifier.weight(1f).padding(start = 4.dp),
-        style = OneConfigTheme.current.typography.label,
+        style = TGOneConfigTheme.current.typography.label,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         softWrap = false,
@@ -178,7 +178,7 @@ private fun RowScope.SelectionBar(state: SceneBrowserState, captures: List<Lobby
 @Composable
 private fun SceneViewMenu(state: SceneBrowserState, captures: List<LobbySceneEntry>, modifier: Modifier) {
     var open by remember { mutableStateOf(false) }
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val value = listOfNotNull(state.filter.label.takeIf { state.filter != SceneFilter.ALL }, state.sort.label).joinToString(", ")
     val chevron by Motion.animateFloatAsState(if (open) 180f else 0f, tween(SCENE_FADE_MILLIS))
     val filters = SceneFilter.entries.filter { it == SceneFilter.ALL || it == state.filter || captures.any(it::matches) }
@@ -223,7 +223,7 @@ private fun SceneList(state: SceneBrowserState, items: List<SceneItem>, canPick:
 private fun SceneListItem(state: SceneBrowserState, item: SceneItem, canPick: Boolean) {
     when (item) {
         SceneItem.Automatic -> SceneCard(state, null, canPick)
-        SceneItem.NoCaptures -> Box(Modifier.padding(horizontal = 4.dp)) { SceneNote("Good spots are saved here after you play your worlds.", OneConfigTheme.current.mutedText) }
+        SceneItem.NoCaptures -> Box(Modifier.padding(horizontal = 4.dp)) { SceneNote("Good spots are saved here after you play your worlds.", TGOneConfigTheme.current.mutedText) }
         is SceneItem.Header -> SectionHeader(item.title, Modifier.padding(start = 4.dp, top = 10.dp), rule = true)
         is SceneItem.Scene -> SceneCard(state, item.entry, canPick)
     }

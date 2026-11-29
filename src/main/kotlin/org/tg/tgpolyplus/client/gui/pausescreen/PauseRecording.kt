@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.pausescreen
 
@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import kotlinx.coroutines.delay
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.EscapeCloses
@@ -36,7 +36,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.IconButtonDefaults
 import org.tg.tgoneconfig.api.ui.v1.components.MenuAction
 import org.tg.tgoneconfig.api.ui.v1.components.MenuList
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SocialDangerText
 import org.tg.tgpolyplus.client.gui.SocialTextPrimary
 import org.tg.tgpolyplus.client.gui.widgets.WidgetScope
@@ -133,12 +133,12 @@ internal fun RecordingWidget(scope: WidgetScope) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(BLOCK_GAP),
             ) {
-                Box(Modifier.size(BLOCK_ICON).background(SocialDangerText.copy(alpha = ICON_WASH), OneConfigTheme.shape(BLOCK_ICON_RADIUS)), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(BLOCK_ICON).background(SocialDangerText.copy(alpha = ICON_WASH), TGOneConfigTheme.shape(BLOCK_ICON_RADIUS)), contentAlignment = Alignment.Center) {
                     RecordingDot(view.paused)
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     RecordingTime(view)
-                    Text(view.provider.name, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                    Text(view.provider.name, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 }
                 LiveControls(scope::closeHost, view, recording.refresh, LIVE_CONTROL)
             }
@@ -154,18 +154,18 @@ internal fun BlockLayout(
     detail: String,
     trailing: (@Composable () -> Unit)? = null,
 ) {
-    val muted = OneConfigTheme.current.mutedText
+    val muted = TGOneConfigTheme.current.mutedText
     Row(
         Modifier.fillMaxWidth().padding(horizontal = WIDGET_INSET),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(BLOCK_GAP),
     ) {
-        Box(Modifier.size(BLOCK_ICON).background(SocialTextPrimary.copy(alpha = ICON_WASH), OneConfigTheme.shape(BLOCK_ICON_RADIUS)), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(BLOCK_ICON).background(SocialTextPrimary.copy(alpha = ICON_WASH), TGOneConfigTheme.shape(BLOCK_ICON_RADIUS)), contentAlignment = Alignment.Center) {
             PauseGlyph(icon, if (lit) SocialTextPrimary else muted, BLOCK_GLYPH)
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = OneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-            Text(detail, color = muted, style = OneConfigTheme.current.typography.small, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(title, style = TGOneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(detail, color = muted, style = TGOneConfigTheme.current.typography.small, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         trailing?.invoke()
     }
@@ -174,10 +174,10 @@ internal fun BlockLayout(
 @Composable
 private fun StartPill() {
     Box(
-        Modifier.height(START_PILL).background(OneConfigTheme.accent, OneConfigTheme.current.shapes.pill).padding(horizontal = 12.dp),
+        Modifier.height(START_PILL).background(TGOneConfigTheme.accent, TGOneConfigTheme.current.shapes.pill).padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text("Start", color = OneConfigTheme.current.accentTextColor, style = OneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, softWrap = false)
+        Text("Start", color = TGOneConfigTheme.current.accentTextColor, style = TGOneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, softWrap = false)
     }
 }
 
@@ -210,10 +210,10 @@ private fun StartTool(
 
 @Composable
 private fun RecordingTime(live: LiveView) {
-    val ink = if (live.paused) OneConfigTheme.current.mutedText else SocialTextPrimary
+    val ink = if (live.paused) TGOneConfigTheme.current.mutedText else SocialTextPrimary
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         live.elapsedSeconds?.let { TabularLabel(elapsedText(it), TIME_TEXT, ink) }
-        Text(if (live.paused) "Paused" else "Recording", color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(if (live.paused) "Paused" else "Recording", color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }
 
@@ -265,7 +265,7 @@ private fun RecordingDot(paused: Boolean) {
         Modifier
             .size(8.dp)
             .graphicsLayer { alpha = if (paused) 0.5f else if (reduced) 1f else (0.7f + 0.3f * cos(frame / PULSE_NANOS * 2.0 * Math.PI)).toFloat() }
-            .background(dot, OneConfigTheme.current.circleShape),
+            .background(dot, TGOneConfigTheme.current.circleShape),
     )
 }
 

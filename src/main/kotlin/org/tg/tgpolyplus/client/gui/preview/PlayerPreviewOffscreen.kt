@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.preview
 
@@ -16,8 +16,8 @@ import org.polyfrost.compose.backend.PolyCanvas
 import org.polyfrost.compose.backend.RecordingCanvas
 import org.polyfrost.compose.backend.drawPoly
 import org.polyfrost.compose.render.RenderContext
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
-import org.tg.tgoneconfig.api.ui.v1.platform.isOneConfigComposeScreen
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.platform.isTGOneConfigComposeScreen
 import org.polyfrost.compose.minecraft.render.OffscreenTarget
 import org.polyfrost.compose.minecraft.render.TextureRenderer
 import org.tg.tgpolyplus.client.utils.ClientPlatform
@@ -87,7 +87,7 @@ object PlayerPreviewOffscreen {
         disposeReleased()
         if (entries.isEmpty()) return
         if (java.lang.Boolean.getBoolean("pp.preview.off")) return
-        val composeScreen = isOneConfigComposeScreen(ClientPlatform.currentScreen())
+        val composeScreen = isTGOneConfigComposeScreen(ClientPlatform.currentScreen())
         val now = System.nanoTime()
         for (e in entries) {
             val sinceDraw = now - e.lastDrawNanos

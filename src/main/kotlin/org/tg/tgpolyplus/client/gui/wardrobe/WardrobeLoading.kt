@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.wardrobe
 
@@ -15,12 +15,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.ProgressBar
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.cosmetics.CosmeticLoadProgress
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 
@@ -38,8 +38,8 @@ internal fun CosmeticsLoadingScreen(
     ) {
         Text(
             if (failed) "Couldn't load cosmetics" else "Loading cosmetics",
-            color = OneConfigTheme.current.textColor,
-            style = OneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium),
+            color = TGOneConfigTheme.current.textColor,
+            style = TGOneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium),
             textAlign = TextAlign.Center,
         )
         Text(
@@ -49,8 +49,8 @@ internal fun CosmeticsLoadingScreen(
                 else -> state.label
             },
             modifier = Modifier.width(360.dp),
-            color = OneConfigTheme.current.textColorSecondary,
-            style = OneConfigTheme.current.typography.small,
+            color = TGOneConfigTheme.current.textColorSecondary,
+            style = TGOneConfigTheme.current.typography.small,
             textAlign = TextAlign.Center,
         )
         if (failed) {

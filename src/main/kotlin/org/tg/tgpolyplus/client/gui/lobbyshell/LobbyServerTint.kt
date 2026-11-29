@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
@@ -11,8 +11,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import net.minecraft.client.multiplayer.ServerData
 import org.polyfrost.compose.render.PolyBitmap
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.CardSurface
 
 internal object LobbyServerTint {
@@ -81,7 +81,7 @@ internal object LobbyServerTint {
 internal fun rememberServerTint(data: ServerData): Color {
     val bytes = data.iconBytes
     val tint = remember(bytes) { bytes?.takeIf { it.isNotEmpty() }?.let(LobbyServerTint::of) }
-    return tint ?: OneConfigTheme.accent
+    return tint ?: TGOneConfigTheme.accent
 }
 
 @Composable

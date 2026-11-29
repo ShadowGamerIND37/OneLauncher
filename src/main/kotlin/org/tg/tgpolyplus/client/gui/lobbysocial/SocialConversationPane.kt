@@ -1,10 +1,10 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbysocial
 
 import androidx.compose.ui.text.style.TextOverflow
 import org.tg.tgpolyplus.client.gui.KitDangerColor
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -41,7 +41,7 @@ import org.tg.tgpolyplus.client.social.GroupsRepository
 import org.tg.tgpolyplus.client.social.SessionsRepository
 import org.tg.tgpolyplus.client.social.SpecialChatRepository
 import org.tg.tgoneconfig.api.ui.v1.components.Divider
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 
 private const val INVITE_PENDING = "pending"
 
@@ -108,7 +108,7 @@ private fun ConversationHeader(
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             PanelTitle(thread.title)
             val status = subtitle ?: thread.people.firstOrNull()?.takeIf { !thread.group && it.presenceKnown }?.status
-            status?.let { Text(it, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
+            status?.let { Text(it, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
         }
         actions(group)
         if (thread.group) {

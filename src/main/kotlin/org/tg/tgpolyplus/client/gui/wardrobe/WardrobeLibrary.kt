@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.wardrobe
 
@@ -40,7 +40,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import net.minecraft.resources.Identifier
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.api.TinyFdApi
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
@@ -54,7 +54,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TextField
 import org.tg.tgoneconfig.api.ui.v1.components.themedSurface
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusClient
 import org.tg.tgpolyplus.client.cosmetics.CosmeticAssetCache
 import org.tg.tgpolyplus.client.cosmetics.CosmeticCatalog
@@ -256,7 +256,7 @@ private fun DrawScope.drawSkinFront(skin: ImageBitmap, slim: Boolean) {
 internal fun OutfitSwitcher(onStatus: (String) -> Unit) {
     LaunchedEffect(Unit) { OutfitLibrary.refreshIfNeeded() }
     val state = OutfitLibrary.state
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val outfits = OutfitLibrary.outfits.favoritesFirst()
     val activeId = OutfitLibrary.activeOutfitId
     val busy = OutfitLibrary.busy
@@ -289,7 +289,7 @@ internal fun OutfitSwitcher(onStatus: (String) -> Unit) {
         IconButton("left-arrow", "Previous outfit", { cycle(-1) }, enabled = canCycle, style = IconButtonStyle.Framed, size = ControlSize.Compact, tooltip = null, sound = null)
         Box(
             modifier = Modifier.weight(1f).fillMaxHeight()
-                .themedSurface(SurfaceKind.Field, OneConfigTheme.shape(8.dp), glass = false)
+                .themedSurface(SurfaceKind.Field, TGOneConfigTheme.shape(8.dp), glass = false)
                 .padding(horizontal = 10.dp),
             contentAlignment = Alignment.Center,
         ) {
@@ -321,7 +321,7 @@ private enum class SkinSource(val label: String, val icon: String) {
 
 @Composable
 internal fun AddSkinPanel(onClose: () -> Unit, onStatus: (String) -> Unit, modifier: Modifier, framed: Boolean = true) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val sources = SkinSource.entries
     var source by remember { mutableStateOf(SkinSource.Username) }
     var username by remember { mutableStateOf("") }
@@ -404,7 +404,7 @@ internal fun AddSkinPanel(onClose: () -> Unit, onStatus: (String) -> Unit, modif
     }
 
     Column(
-        modifier = modifier.then(if (framed) Modifier.themedSurface(SurfaceKind.Card, OneConfigTheme.shape(16.dp)).padding(16.dp) else Modifier),
+        modifier = modifier.then(if (framed) Modifier.themedSurface(SurfaceKind.Card, TGOneConfigTheme.shape(16.dp)).padding(16.dp) else Modifier),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -433,7 +433,7 @@ internal fun AddSkinPanel(onClose: () -> Unit, onStatus: (String) -> Unit, modif
                     maxLength = MAX_USERNAME_LENGTH,
                     onSubmit = { submit() },
                 )
-                Text("Saves this player's current skin to your library without changing yours.", color = theme.textColorSecondary, style = OneConfigTheme.current.typography.small)
+                Text("Saves this player's current skin to your library without changing yours.", color = theme.textColorSecondary, style = TGOneConfigTheme.current.typography.small)
             }
             SkinSource.Url -> FieldGroup("Image URL") {
                 TextField(
@@ -446,7 +446,7 @@ internal fun AddSkinPanel(onClose: () -> Unit, onStatus: (String) -> Unit, modif
                     maxLength = MAX_URL_LENGTH,
                     onSubmit = { submit() },
                 )
-                Text("Link to a 64×64 or 64×32 PNG skin. Adding it also puts it on.", color = theme.textColorSecondary, style = OneConfigTheme.current.typography.small)
+                Text("Link to a 64×64 or 64×32 PNG skin. Adding it also puts it on.", color = theme.textColorSecondary, style = TGOneConfigTheme.current.typography.small)
             }
             SkinSource.File -> FieldGroup("Skin file") {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -458,7 +458,7 @@ internal fun AddSkinPanel(onClose: () -> Unit, onStatus: (String) -> Unit, modif
                         modifier = Modifier.weight(1f),
                     )
                 }
-                Text("A 64×64 or 64×32 PNG skin. Adding it also puts it on.", color = theme.textColorSecondary, style = OneConfigTheme.current.typography.small)
+                Text("A 64×64 or 64×32 PNG skin. Adding it also puts it on.", color = theme.textColorSecondary, style = TGOneConfigTheme.current.typography.small)
             }
         }
         if (source != SkinSource.Username) {
@@ -483,7 +483,7 @@ internal fun AddSkinPanel(onClose: () -> Unit, onStatus: (String) -> Unit, modif
                 )
             }
         }
-        message?.let { Text(it, color = theme.textColorSecondary, style = OneConfigTheme.current.typography.small) }
+        message?.let { Text(it, color = theme.textColorSecondary, style = TGOneConfigTheme.current.typography.small) }
         TextButton(
             if (working) "Adding..." else "Add skin",
             "plus",
@@ -499,7 +499,7 @@ internal fun AddSkinPanel(onClose: () -> Unit, onStatus: (String) -> Unit, modif
 @Composable
 private fun FieldGroup(label: String, content: @Composable () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(label, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small)
+        Text(label, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small)
         content()
     }
 }

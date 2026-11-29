@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
@@ -50,7 +50,7 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.Screen
 import org.polyfrost.compose.backend.asComposeImageBitmap
 import org.polyfrost.compose.render.PolyBitmap
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.A11yRole
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.BadgeTone
@@ -60,9 +60,9 @@ import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.StatusDot
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.lobbyshell.sceneFrost
 import org.tg.tgpolyplus.client.gui.lobbyshell.socialDotLabel
 import org.tg.tgpolyplus.client.TGPolyPlusConfig
@@ -110,13 +110,13 @@ internal const val ASSETS = "assets/tgpolyplus/mainmenu/"
 private const val ONBOARDING_ASSETS = "assets/tgpolyplus/onboarding/"
 
 internal val PanelBackground: Color
-    @Composable get() = OneConfigTheme.current.componentBackground
+    @Composable get() = TGOneConfigTheme.current.componentBackground
 private val ServerIconBackground: Color
     @Composable get() = SocialTextPrimary.copy(alpha = 0.2f)
 
 internal val PanelShape: Shape
     @Composable
-    get() = OneConfigTheme.shape(9.dp)
+    get() = TGOneConfigTheme.shape(9.dp)
 
 internal val Outfit: FontFamily by lazy {
     runCatching {
@@ -185,7 +185,7 @@ internal fun WardrobePill(modifier: Modifier) {
         "Wardrobe",
         ASSETS + "diamond-01.svg",
         modifier,
-        onClick = { TGPolyPlusOneConfigIntegration.openCosmetics() },
+        onClick = { TGPolyPlusTGOneConfigIntegration.openCosmetics() },
     )
 }
 
@@ -233,22 +233,22 @@ internal class ThemeToggle(val icon: String, val label: String, val toggle: () -
 
 @Composable
 internal fun themeToggle(): ThemeToggle? {
-    val light = (OneConfigTheme.active ?: OneConfigTheme.current).isLightTheme
+    val light = (TGOneConfigTheme.active ?: TGOneConfigTheme.current).isLightTheme
     val target = OnboardingFeatures.themeVariant(!light) ?: return null
     return ThemeToggle(
         icon = if (light) ONBOARDING_ASSETS + "sun.svg" else ASSETS + "moon-star.svg",
         label = if (light) "Switch to dark theme" else "Switch to light theme",
         toggle = {
             TGPolyPlusConfig.onboardingLightTheme = !light
-            OneConfigTheme.activate(target)
+            TGOneConfigTheme.activate(target)
             TGPolyPlusConfig.save()
         },
     )
 }
 
 @Composable
-internal fun FooterBrandText(platform: String, fontSize: TextUnit = 13.sp, primary: Color = OneConfigTheme.current.onMedia, secondary: Color = SocialTextSecondary) {
-    val bodyFont = OneConfigTheme.current.fontFamily
+internal fun FooterBrandText(platform: String, fontSize: TextUnit = 13.sp, primary: Color = TGOneConfigTheme.current.onMedia, secondary: Color = SocialTextSecondary) {
+    val bodyFont = TGOneConfigTheme.current.fontFamily
 
     BasicText(
         text = buildAnnotatedString {
@@ -283,14 +283,14 @@ internal fun CopyrightText(
     val hover = rememberHoverState()
     val link = Modifier
         .hoverable(hover.interactionSource)
-        .oneConfigClickable(COPYRIGHT_TEXT, { ClientPlatform.setScreen(CreditsAndAttributionScreen(screen)) }, role = A11yRole.Link, indication = false)
+        .tgOneConfigClickable(COPYRIGHT_TEXT, { ClientPlatform.setScreen(CreditsAndAttributionScreen(screen)) }, role = A11yRole.Link, indication = false)
         .pointerHoverIcon(PointerIcon.Hand)
     val underline = if (hover.hovered) TextDecoration.Underline else null
     //?} else {
     /*val link: Modifier = Modifier
     val underline: TextDecoration? = null
     *///?}
-    Text(COPYRIGHT_TEXT, modifier = modifier.then(link), color = color, style = OneConfigTheme.current.typography.body.copy(fontSize = fontSize, textDecoration = underline), maxLines = maxLines, softWrap = maxLines != 1, textAlign = textAlign)
+    Text(COPYRIGHT_TEXT, modifier = modifier.then(link), color = color, style = TGOneConfigTheme.current.typography.body.copy(fontSize = fontSize, textDecoration = underline), maxLines = maxLines, softWrap = maxLines != 1, textAlign = textAlign)
 }
 
 internal val MenuMutedIcon: Color
@@ -305,7 +305,7 @@ internal val MenuCardRadius = 16.dp
 
 @Composable
 internal fun Modifier.menuFrost(shape: Shape, radius: Dp, background: Color, hovered: Boolean): Modifier {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val border by animateColorAsState(if (hovered) theme.textColorSecondary else theme.borderColor, menuFade())
     return this
         .sceneFrost(shape)
@@ -325,7 +325,7 @@ internal fun Modifier.menuListRow(
 ): Modifier =
     menuFrost(shape, MenuButtonRadius, background, hovered)
         .hoverable(interaction)
-        .oneConfigClickable(label, onClick, shape = shape, indication = false, interactionSource = interaction)
+        .tgOneConfigClickable(label, onClick, shape = shape, indication = false, interactionSource = interaction)
 
 internal val MenuButtonLabel = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Medium)
 

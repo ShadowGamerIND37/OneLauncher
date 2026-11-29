@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
@@ -9,10 +9,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ConfirmDialog
 import org.tg.tgoneconfig.api.ui.v1.components.Text
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.ThemedIcon
 import org.tg.tgpolyplus.client.lobby.LobbyScene
 import org.tg.tgpolyplus.client.lobby.LobbySceneEntry
@@ -32,13 +32,13 @@ private val OLD_DATE: DateTimeFormatter = DateTimeFormatter.ofPattern("MMM yyyy"
 internal class SceneDeletion(val title: String, val text: String, val entries: List<LobbySceneEntry>)
 
 @Composable
-internal fun SceneNote(text: String, color: Color = OneConfigTheme.current.textColorSecondary) {
-    Text(text, Modifier, color, OneConfigTheme.current.typography.small)
+internal fun SceneNote(text: String, color: Color = TGOneConfigTheme.current.textColorSecondary) {
+    Text(text, Modifier, color, TGOneConfigTheme.current.typography.small)
 }
 
 @Composable
 internal fun FavouriteStar() {
-    ThemedIcon(STAR_FILLED, OneConfigTheme.accent, 12.dp)
+    ThemedIcon(STAR_FILLED, TGOneConfigTheme.accent, 12.dp)
 }
 
 @Composable

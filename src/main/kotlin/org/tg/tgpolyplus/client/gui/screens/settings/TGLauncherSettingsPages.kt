@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.screens.settings
 
@@ -27,15 +27,15 @@ import org.apache.logging.log4j.LogManager
 import org.tg.tgoneconfig.api.config.v1.ConfigManager
 import org.tg.tgoneconfig.api.config.v1.Property
 import org.tg.tgoneconfig.api.config.v1.Tree
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
-import org.tg.tgoneconfig.api.ui.v1.OneConfigUI
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.TGOneConfigUI
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.EmptyState
 import org.tg.tgoneconfig.api.ui.v1.components.SearchField
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
-import org.tg.tgoneconfig.api.ui.v1.page.OneConfigDestination
-import org.tg.tgoneconfig.api.ui.v1.page.OneConfigPages
+import org.tg.tgoneconfig.api.ui.v1.page.TGOneConfigDestination
+import org.tg.tgoneconfig.api.ui.v1.page.TGOneConfigPages
 import org.tg.tgoneconfig.internal.ui.api.ConfigRegistry
 import org.tg.tgoneconfig.internal.ui.components.localizedString
 import org.tg.tgoneconfig.internal.ui.screens.ConfigScreen
@@ -140,11 +140,11 @@ internal object TGLauncherSettingsPages : SettingsEntryProvider {
             "These settings are not loaded",
             Modifier.fillMaxSize(),
             icon = "settings",
-            text = "They may still be loading, or open in OneConfig instead.",
+            text = "They may still be loading, or open in TG OneConfig instead.",
             action = {
                 TextButton(
-                    "Open in OneConfig",
-                    { OneConfigUI.open(OneConfigDestination.ModConfig(OneConfigPages.modConfig(id))) },
+                    "Open in TG OneConfig",
+                    { TGOneConfigUI.open(TGOneConfigDestination.ModConfig(TGOneConfigPages.modConfig(id))) },
                     style = ControlStyle.Primary,
                     size = ControlSize.Large,
                 )

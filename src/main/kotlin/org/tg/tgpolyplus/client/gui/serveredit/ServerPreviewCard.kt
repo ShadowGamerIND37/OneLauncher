@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.serveredit
 
@@ -28,8 +28,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.minecraft.client.multiplayer.ServerData
 import org.tg.tgoneconfig.api.platform.v1.Platform
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SocialDangerText
 import org.tg.tgpolyplus.client.gui.CardSurface
 import org.tg.tgpolyplus.client.gui.SocialBorderColor
@@ -67,7 +67,7 @@ internal fun ServerPreviewCard(name: String, addressValid: Boolean, probe: Serve
     val data = probe.data
     val revision = probe.revision
     val status = previewStatus(data, addressValid)
-    val shape = OneConfigTheme.shape(16.dp)
+    val shape = TGOneConfigTheme.shape(16.dp)
     Box(modifier.clip(shape).background(CardSurface).border(1.dp, SocialBorderColor, shape)) {
         Column(Modifier.fillMaxSize()) {
             ServerBanner(data, revision, BannerHeight)
@@ -75,7 +75,7 @@ internal fun ServerPreviewCard(name: String, addressValid: Boolean, probe: Serve
                 Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = IconOverhang + 10.dp, bottom = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Text(name, style = OneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(name, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 MetaLine(data, status)
                 if (status == PreviewStatus.Online || status == PreviewStatus.Incompatible) MotdLines(data)
             }
@@ -90,7 +90,7 @@ internal fun ServerPreviewCard(name: String, addressValid: Boolean, probe: Serve
 
 @Composable
 private fun MetaLine(data: ServerData, status: PreviewStatus) {
-    val muted = OneConfigTheme.current.mutedText
+    val muted = TGOneConfigTheme.current.mutedText
     val text = when (status) {
         PreviewStatus.Idle -> AnnotatedString("Enter an address to check status")
         PreviewStatus.Checking -> AnnotatedString("Checking status...")
@@ -117,6 +117,6 @@ private fun PreviewText(text: AnnotatedString, color: Color, maxLines: Int) {
         text,
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
-        style = TextStyle(color = color, fontSize = 12.sp, fontFamily = OneConfigTheme.current.fontFamily),
+        style = TextStyle(color = color, fontSize = 12.sp, fontFamily = TGOneConfigTheme.current.fontFamily),
     )
 }

@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
@@ -16,9 +16,9 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigUITheme
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigUITheme
 import org.tg.tgoneconfig.api.ui.v1.theme.ThemeStyle
 import org.tg.tgoneconfig.internal.ui.shell.ShellController
 import org.tg.tgoneconfig.internal.ui.themes.LocalTheme
@@ -60,7 +60,7 @@ private fun legibleOn(color: Color, ink: Color, surface: Color): Color {
 
 @Composable
 private fun readableText(color: Color): Color {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     return legibleOn(color, theme.textColor, theme.popupBackground)
 }
 
@@ -80,7 +80,7 @@ private const val PANEL_BORDER_ANGLE_DEG = 20.0
 
 internal val SocialPanelBorderBrush: Brush
     @Composable get() {
-        val ink = OneConfigTheme.current.textColor
+        val ink = TGOneConfigTheme.current.textColor
         return remember(ink) { panelBorderBrush(ink) }
     }
 
@@ -104,55 +104,55 @@ private fun panelBorderBrush(ink: Color): Brush = object : ShaderBrush() {
 }
 
 internal val SocialTextPrimary: Color
-    @Composable get() = OneConfigTheme.current.textColor
+    @Composable get() = TGOneConfigTheme.current.textColor
 
 internal val SocialTextSecondary: Color
-    @Composable get() = OneConfigTheme.current.textColorSecondary
+    @Composable get() = TGOneConfigTheme.current.textColorSecondary
 
 internal val SocialBorderColor: Color
-    @Composable get() = OneConfigTheme.current.borderColor
+    @Composable get() = TGOneConfigTheme.current.borderColor
 
 internal val SocialWindowShape: Shape
     @Composable
-    get() = OneConfigTheme.current.backgroundShape
+    get() = TGOneConfigTheme.current.backgroundShape
 
-internal val OneConfigUITheme.translucentSurfaces: Boolean
+internal val TGOneConfigUITheme.translucentSurfaces: Boolean
     get() = popupBackground.alpha < 1f
 
 internal val liquidGlassTheme: Boolean
-    @Composable get() = OneConfigTheme.current.style == ThemeStyle.Glass
+    @Composable get() = TGOneConfigTheme.current.style == ThemeStyle.Glass
 
 private const val DEFAULT_PAGE_OPACITY = 88f
 private const val FULL_OPACITY = 100f
 
 @Composable
 private fun surfaceOpacity(color: Color, percent: Float, defaultPercent: Float): Color {
-    val alpha = if (OneConfigTheme.current.translucentSurfaces) color.alpha * percent / defaultPercent else percent / FULL_OPACITY
+    val alpha = if (TGOneConfigTheme.current.translucentSurfaces) color.alpha * percent / defaultPercent else percent / FULL_OPACITY
     return color.copy(alpha = alpha.coerceIn(0f, 1f))
 }
 
 internal val SocialWindowBackground: Color
-    @Composable get() = surfaceOpacity(OneConfigTheme.current.pageBackground, ShellController.shared.appearance.pageOpacity, DEFAULT_PAGE_OPACITY)
+    @Composable get() = surfaceOpacity(TGOneConfigTheme.current.pageBackground, ShellController.shared.appearance.pageOpacity, DEFAULT_PAGE_OPACITY)
 
 internal val SocialPanelShape: Shape
     @Composable
-    get() = OneConfigTheme.current.popupShape
+    get() = TGOneConfigTheme.current.popupShape
 
 internal val SocialPopupBackground: Color
-    @Composable get() = OneConfigTheme.current.popupBackground
+    @Composable get() = TGOneConfigTheme.current.popupBackground
 
 internal val SocialCardBackground: Color
-    @Composable get() = OneConfigTheme.current.modCardBackground
+    @Composable get() = TGOneConfigTheme.current.modCardBackground
 
 internal val SocialFieldShape: Shape
     @Composable
-    get() = OneConfigTheme.shapes.medium
+    get() = TGOneConfigTheme.shapes.medium
 
 internal val SocialControlBackground: Color
-    @Composable get() = OneConfigTheme.current.componentBackground
+    @Composable get() = TGOneConfigTheme.current.componentBackground
 
 internal val SocialHoverBorder: Color
-    @Composable get() = OneConfigTheme.current.textColorSecondary
+    @Composable get() = TGOneConfigTheme.current.textColorSecondary
 
 internal val Color.asSocialSelected: Color get() = copy(alpha = 0.22f)
 
@@ -161,7 +161,7 @@ private const val PANEL_ALPHA_FLOOR = 0.72f
 
 internal val PanelSurface: Color
     @Composable get() {
-        val theme = OneConfigTheme.current
+        val theme = TGOneConfigTheme.current
         val glass = theme.pageBackground
         return when {
             theme.style == ThemeStyle.Glass -> LocalTheme.current.surfaceOpacity(glass, ShellController.shared.appearance.pageOpacity, DEFAULT_PAGE_OPACITY)
@@ -172,4 +172,4 @@ internal val PanelSurface: Color
     }
 
 internal val CardSurface: Color
-    @Composable get() = OneConfigTheme.current.componentBackground.compositeOver(OneConfigTheme.current.popupBackground)
+    @Composable get() = TGOneConfigTheme.current.componentBackground.compositeOver(TGOneConfigTheme.current.popupBackground)

@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.widgets
 
@@ -48,7 +48,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.MenuAction
 import org.tg.tgoneconfig.api.ui.v1.components.MenuEntry
@@ -59,7 +59,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.UiSound
 import org.tg.tgoneconfig.api.ui.v1.components.contextMenu
 import org.tg.tgoneconfig.api.ui.v1.components.playUiSound
 import org.tg.tgoneconfig.api.ui.v1.components.withItemMoved
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.KitDangerColor
 import org.tg.tgpolyplus.client.gui.ThemedIcon
 import org.tg.tgpolyplus.client.gui.pausescreen.asset
@@ -277,10 +277,10 @@ private suspend fun AwaitPointerEventScope.awaitSlop(pointer: PointerId, origin:
 
 @Composable
 private fun Modifier.lift(list: ReorderList, id: String, radius: Dp): Modifier {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val elevation by animateDpAsState(if (list.lifted(id)) LIFT_ELEVATION else 0.dp)
     if (!theme.shadowEnabled || elevation <= 0.dp) return this
-    return shadow(elevation, OneConfigTheme.shape(radius), clip = false, ambientColor = theme.shadowColor, spotColor = theme.shadowColor)
+    return shadow(elevation, TGOneConfigTheme.shape(radius), clip = false, ambientColor = theme.shadowColor, spotColor = theme.shadowColor)
 }
 
 private fun widgetMenu(surface: WidgetSurface, id: String, shown: List<String>, scope: WidgetScope): List<MenuEntry> = buildList {
@@ -303,7 +303,7 @@ fun WidgetFrame(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    val shape = OneConfigTheme.shape(FRAME_RADIUS)
+    val shape = TGOneConfigTheme.shape(FRAME_RADIUS)
     Box(
         modifier
             .fillMaxWidth()
@@ -371,13 +371,13 @@ fun WidgetListEditor(surface: WidgetSurface, modifier: Modifier = Modifier) {
 
 @Composable
 private fun EditorRow(surface: WidgetSurface, widget: ShellWidget, checked: Boolean, list: ReorderList, modifier: Modifier) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val muted = theme.mutedText
     val lifted = list.lifted(widget.id)
     Row(
         modifier
             .lift(list, widget.id, EDITOR_RADIUS)
-            .then(if (lifted) Modifier.background(theme.componentBackground, OneConfigTheme.shape(EDITOR_RADIUS)) else Modifier)
+            .then(if (lifted) Modifier.background(theme.componentBackground, TGOneConfigTheme.shape(EDITOR_RADIUS)) else Modifier)
             .fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {

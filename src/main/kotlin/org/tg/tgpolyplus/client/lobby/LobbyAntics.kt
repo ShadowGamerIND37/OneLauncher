@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.lobby
 
@@ -9,7 +9,7 @@ import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.entity.Pose
 //? if = 1.8.9
 /*import net.minecraft.resource.Identifier*/
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgpolyplus.client.cosmetics.access.PlayerEmotesAccess
 import org.tg.tgpolyplus.client.utils.Easing

@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.screens.settings
 
@@ -41,7 +41,7 @@ import org.tg.tgpolyplus.client.gui.lobbyshell.DrillRow
 import org.tg.tgpolyplus.client.gui.lobbyshell.card
 import org.tg.tgpolyplus.compat.Mods
 //?}
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 
 //? if > 1.8.9 {
 private val SodiumTwoColumnWidth = 620.dp

@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.wardrobe
 
@@ -54,7 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.A11yRole
 import org.tg.tgoneconfig.api.ui.v1.components.ScrollContainer
 import org.tg.tgoneconfig.api.ui.v1.components.CardSelectionStyle
@@ -76,18 +76,18 @@ import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
 import org.tg.tgoneconfig.api.ui.v1.components.UiSound
-import org.tg.tgoneconfig.api.ui.v1.OneConfigUI
+import org.tg.tgoneconfig.api.ui.v1.TGOneConfigUI
 import org.tg.tgoneconfig.api.ui.v1.components.Icon
 import org.tg.tgoneconfig.api.ui.v1.components.cardSelection
 import org.tg.tgoneconfig.api.ui.v1.components.controlInteraction
 import org.tg.tgoneconfig.api.ui.v1.components.hiddenUntilHover
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.popupSurface
 import org.tg.tgoneconfig.api.ui.v1.components.rememberAnchoredPosition
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.components.selectableSwatch
 import org.tg.tgoneconfig.api.ui.v1.components.themedSurface
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.cosmetics.CosmeticEquipment
 import org.tg.tgpolyplus.client.cosmetics.CosmeticSwatches
 import org.tg.tgpolyplus.client.cosmetics.MojangCape
@@ -165,7 +165,7 @@ internal fun WardrobeGrid(
                     )
                     is WardrobeEntry.Group -> CapeGroupHeading(entry.title, entry.note, entry.forceToggle)
                     is WardrobeEntry.Note -> if (entry.id == CONSENT_NOTE_ID) ConsentNote(entry.text, onConsent) else CapeSectionNote(entry.text)
-                    is WardrobeEntry.Banner -> WardrobeBanner(entry.text, entry.action, onAction = { OneConfigUI.open("tgoneconfig:keybinds") })
+                    is WardrobeEntry.Banner -> WardrobeBanner(entry.text, entry.action, onAction = { TGOneConfigUI.open("tgoneconfig:keybinds") })
                     is WardrobeEntry.Owned -> {
                         val item = entry.item
                         val variantId = selectedVariantId(item, variantPicks)
@@ -213,7 +213,7 @@ internal fun WardrobeGrid(
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     PriceLabel(info)
                                     if (variants.size > 1) {
-                                        Text("${variants.size} bundled", color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.caption)
+                                        Text("${variants.size} bundled", color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.caption)
                                     }
                                 }
                             },
@@ -441,7 +441,7 @@ private fun cosmeticCountLabel(count: Int): String = when (count) {
 
 @Composable
 private fun CardDetailText(text: String) {
-    CardLabel(text, color = OneConfigTheme.current.textColorSecondary, fontSize = 12.sp, modifier = Modifier.fillMaxWidth())
+    CardLabel(text, color = TGOneConfigTheme.current.textColorSecondary, fontSize = 12.sp, modifier = Modifier.fillMaxWidth())
 }
 
 @Composable
@@ -462,11 +462,11 @@ private fun WardrobeCard(
     previewUrl: String? = null,
     thumbnail: @Composable (Modifier) -> Unit,
 ) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val hover = rememberHoverState()
     val hovered = hover.hovered
     var menuOpen by remember { mutableStateOf(false) }
-    val shape = OneConfigTheme.shape(12.dp)
+    val shape = TGOneConfigTheme.shape(12.dp)
     val highlight = theme.textColor.copy(alpha = theme.textColor.alpha * theme.hoverOverlayAlpha)
     Box(
         modifier = Modifier.fillMaxWidth()
@@ -481,11 +481,11 @@ private fun WardrobeCard(
                     ),
                 )
             }
-            .then(if (equipped) Modifier.border(1.dp, OneConfigTheme.accent, shape) else Modifier)
+            .then(if (equipped) Modifier.border(1.dp, TGOneConfigTheme.accent, shape) else Modifier)
             .hoverable(hover.interactionSource)
             .cardSelection(selected && !equipped, shape, CardOutline)
             .controlInteraction(hover.interactionSource, shape, if (equipped) NoHoverFill else OutlineOnHover, enabled, focusRing = false, pointerIcon = null)
-            .oneConfigClickable(
+            .tgOneConfigClickable(
                 name,
                 onClick,
                 role = A11yRole.Option,
@@ -501,7 +501,7 @@ private fun WardrobeCard(
             BoxWithConstraints(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 18.dp)) {
                 Box(
                     modifier = Modifier.fillMaxWidth().height(maxWidth)
-                        .themedSurface(SurfaceKind.Field, OneConfigTheme.shape(5.dp), glass = false),
+                        .themedSurface(SurfaceKind.Field, TGOneConfigTheme.shape(5.dp), glass = false),
                 ) {
                     val preview = rememberAnimatedPreview(previewUrl?.takeIf { hovered })
                     val animating = hovered && preview != null
@@ -509,7 +509,7 @@ private fun WardrobeCard(
                         thumbnail(Modifier.fillMaxSize())
                     }
                     if (animating && preview != null) {
-                        AnimatedPreviewImage(preview, Modifier.fillMaxSize().clip(OneConfigTheme.shape(5.dp)))
+                        AnimatedPreviewImage(preview, Modifier.fillMaxSize().clip(TGOneConfigTheme.shape(5.dp)))
                     }
                     if (previewUrl != null) AnimatedTag(Modifier.align(Alignment.TopStart).padding(4.dp))
                     if (hovered && variants.size > 1) {
@@ -594,7 +594,7 @@ private fun VariantSwatches(
 
 @Composable
 internal fun VariantSwatch(variant: CosmeticVariantUi, artId: Int, selected: Boolean, width: Dp, sound: UiSound?, onClick: () -> Unit) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val swatchVersion = CosmeticSwatches.version
     val art = remember(artId, swatchVersion) { CosmeticSwatches.get(artId) }
     val shape = theme.shapes.small
@@ -625,7 +625,7 @@ internal fun VariantSwatch(variant: CosmeticVariantUi, artId: Int, selected: Boo
 
 @Composable
 private fun CardStateLabel(action: CardAction) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val color = theme.textColor
     Column(Modifier.fillMaxWidth().background(theme.chipBackground)) {
         Divider()
@@ -642,7 +642,7 @@ private fun CardStateLabel(action: CardAction) {
 
 @Composable
 private fun RenamePopup(current: String, onSave: (String) -> Unit, onDismiss: () -> Unit) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     var value by remember { mutableStateOf(current) }
     val focusRequester = remember { FocusRequester() }
     val save: () -> Unit = {
@@ -700,7 +700,7 @@ private fun AnimatedTag(modifier: Modifier) {
     Text(
         "ANIMATED",
         modifier = modifier
-            .background(Color.Black.copy(alpha = 0.55f), OneConfigTheme.shape(4.dp))
+            .background(Color.Black.copy(alpha = 0.55f), TGOneConfigTheme.shape(4.dp))
             .padding(horizontal = 4.dp, vertical = 1.dp),
         color = Color.White,
         style = TextStyle(fontSize = 7.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.4.sp),
@@ -709,7 +709,7 @@ private fun AnimatedTag(modifier: Modifier) {
 
 @Composable
 private fun CardBadgeTab(badge: CardBadge, modifier: Modifier) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val favourite = badge.label.isEmpty()
     val color = when (badge.style) {
         CardBadgeStyle.New -> Color.White
@@ -724,7 +724,7 @@ private fun CardBadgeTab(badge: CardBadge, modifier: Modifier) {
                 when (badge.style) {
                     CardBadgeStyle.New -> CARD_SUCCESS
                     CardBadgeStyle.Sale -> CARD_NEUTRAL_CHIP
-                    CardBadgeStyle.Accent -> OneConfigTheme.accent
+                    CardBadgeStyle.Accent -> TGOneConfigTheme.accent
                 },
             )
             .padding(horizontal = 10.dp),
@@ -748,14 +748,14 @@ private val CARD_SALE_TEXT = Color(0xFF101114)
 
 @Composable
 internal fun WardrobeBanner(text: String, action: String, onAction: () -> Unit) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Row(
-        modifier = Modifier.fillMaxWidth().themedSurface(SurfaceKind.Card, OneConfigTheme.shape(16.dp)).padding(horizontal = 12.dp, vertical = 10.dp),
+        modifier = Modifier.fillMaxWidth().themedSurface(SurfaceKind.Card, TGOneConfigTheme.shape(16.dp)).padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Icon(name = "alert-circle", contentDescription = null, modifier = Modifier.size(16.dp), tint = theme.warning)
-        Text(text, modifier = Modifier.weight(1f), color = theme.textColor, style = OneConfigTheme.current.typography.small)
+        Text(text, modifier = Modifier.weight(1f), color = theme.textColor, style = TGOneConfigTheme.current.typography.small)
         TextButton(action, "keyboard", onAction, sound = null)
     }
 }
@@ -767,7 +767,7 @@ private fun LibraryIntro(note: String, action: String?, onAction: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(note, modifier = Modifier.weight(1f), color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.small)
+        Text(note, modifier = Modifier.weight(1f), color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.small)
         if (action != null) {
             TextButton(action, "plus", onAction, sound = null)
         }
@@ -784,16 +784,16 @@ private fun ConsentNote(text: String, onConsent: () -> Unit) {
         }
         return
     }
-    val shape = OneConfigTheme.shape(16.dp)
+    val shape = TGOneConfigTheme.shape(16.dp)
     Row(
         modifier = Modifier.fillMaxWidth().height(57.dp)
             .clip(shape)
-            .border(1.dp, OneConfigTheme.current.borderColor, shape)
+            .border(1.dp, TGOneConfigTheme.current.borderColor, shape)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(text, Modifier.weight(1f), color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.small)
+        Text(text, Modifier.weight(1f), color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.small)
         TextButton(text = "Turn on online services", onClick = { open = true }, modifier = Modifier, style = ControlStyle.Primary, size = ControlSize.Large)
     }
 }

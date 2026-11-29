@@ -19,7 +19,7 @@ public abstract class MixinServerGamePacketListenerImpl {
     @Inject(method = "onDisconnect", at = @At("HEAD"))
     private void tgpolyplus$alertHostOnTimeout(DisconnectionDetails details, CallbackInfo ci) {
         P2PPeerAlerts.onPlayerDisconnected(
-            ((ServerCommonPacketListenerAccessor) this).getPolyplusConnection().getRemoteAddress(),
+            ((ServerCommonPacketListenerAccessor) this).getTgpolyplusConnection().getRemoteAddress(),
             player.getName().getString(),
             details.reason()
         );

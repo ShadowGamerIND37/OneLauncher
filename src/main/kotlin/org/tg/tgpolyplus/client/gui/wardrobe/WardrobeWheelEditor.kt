@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.wardrobe
 
@@ -20,7 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.CardSelectionStyle
 import org.tg.tgoneconfig.api.ui.v1.components.ControlIndication
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
@@ -31,7 +31,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.components.selectableCard
 import org.tg.tgoneconfig.api.ui.v1.components.themedSurface
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.cosmetics.CosmeticCatalog
 import org.tg.tgpolyplus.client.emotes.EmoteWheels
 import org.tg.tgpolyplus.client.network.http.responses.CosmeticType
@@ -49,13 +49,13 @@ internal fun EmoteWheelEditor(
     modifier: Modifier,
     framed: Boolean = true,
 ) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val wheelIndex = EmoteWheels.activeIndex
     val wheelCount = EmoteWheels.wheelCount
     val slots = EmoteWheels.slots(wheelIndex)
 
     Column(
-        modifier = modifier.then(if (framed) Modifier.themedSurface(SurfaceKind.Card, OneConfigTheme.shape(16.dp)).padding(16.dp) else Modifier),
+        modifier = modifier.then(if (framed) Modifier.themedSurface(SurfaceKind.Card, TGOneConfigTheme.shape(16.dp)).padding(16.dp) else Modifier),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -76,7 +76,7 @@ internal fun EmoteWheelEditor(
                 "Wheel ${wheelIndex + 1} of $wheelCount",
                 modifier = Modifier.weight(1f),
                 color = theme.textColor,
-                style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium),
+                style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium),
                 textAlign = TextAlign.Center,
             )
             IconButton(
@@ -140,7 +140,7 @@ internal fun EmoteWheelEditor(
                 "Click an emote to put it in the selected slot."
             },
             color = theme.textColorSecondary,
-            style = OneConfigTheme.current.typography.small,
+            style = TGOneConfigTheme.current.typography.small,
         )
     }
 }
@@ -155,11 +155,11 @@ private fun WheelSlotCell(
     onClick: () -> Unit,
     onClear: () -> Unit,
 ) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val hover = rememberHoverState()
     val hovered = hover.hovered
     val name = emoteId?.let { CosmeticCatalog.getEmoteDefinition(it)?.name }
-    val shape = OneConfigTheme.shape(8.dp)
+    val shape = TGOneConfigTheme.shape(8.dp)
     Box(
         modifier = modifier
             .themedSurface(SurfaceKind.Field, shape, glass = false)
@@ -209,7 +209,7 @@ private fun WheelSlotCell(
                 "Empty",
                 modifier = Modifier.align(Alignment.Center),
                 color = theme.textColorSecondary,
-                style = OneConfigTheme.current.typography.body.copy(fontSize = 10.sp),
+                style = TGOneConfigTheme.current.typography.body.copy(fontSize = 10.sp),
             )
         }
     }

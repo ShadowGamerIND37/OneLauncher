@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
@@ -83,16 +83,16 @@ import org.polyfrost.compose.backend.drawPoly
 import org.polyfrost.compose.render.FilterQuality
 import org.polyfrost.compose.render.PolyBitmap
 import org.polyfrost.compose.render.PolyColor
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.A11y
 import org.tg.tgoneconfig.api.ui.v1.a11y.A11yRole
 import org.tg.tgoneconfig.api.ui.v1.a11y.Announce
 import org.tg.tgoneconfig.api.ui.v1.components.Icon
 import org.tg.tgoneconfig.api.ui.v1.components.Text
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigUITheme
-import org.tg.tgoneconfig.api.ui.v1.platform.OneConfigComposeScreen
-import org.tg.tgoneconfig.internal.ui.screens.ModCard as OneConfigModCard
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigUITheme
+import org.tg.tgoneconfig.api.ui.v1.platform.TGOneConfigComposeScreen
+import org.tg.tgoneconfig.internal.ui.screens.ModCard as TGOneConfigModCard
 import org.tg.tgpolyplus.client.TGPolyPlusConfig
 import org.tg.tgpolyplus.client.TGPolyPlusPauseConfig
 import org.tg.tgpolyplus.client.TGPolyPlusScreensConfig
@@ -141,7 +141,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.UiSound
 import org.tg.tgoneconfig.api.ui.v1.components.playUiSound
 import org.tg.tgoneconfig.api.ui.v1.components.cardSelection
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.selectableCard
 import org.tg.tgoneconfig.api.ui.v1.components.themedSurface
 import org.tg.tgoneconfig.api.ui.v1.theme.contrastAgainst
@@ -160,10 +160,10 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 *///?}
 
 class TGPolyPlusOnboardingScreen :
-    OneConfigComposeScreen(previous = null, renderMode = OneConfigComposeScreen.RenderMode.Continuous) {
+    TGOneConfigComposeScreen(previous = null, renderMode = TGOneConfigComposeScreen.RenderMode.Continuous) {
     private var firstFrameDrawn = false
 
-    // consuming Escape here rather than via shouldCloseOnEsc, since OneConfig hands unhandled keys straight to Screen on 1.8.9
+    // consuming Escape here rather than via shouldCloseOnEsc, since TG OneConfig hands unhandled keys straight to Screen on 1.8.9
     override fun handleKeyPressed(key: Int, modifiers: Int): Boolean =
         StartupAccessibility.handleKey(key, modifiers) || OnboardingKeyCapture.capture(key) || key == InputConstants.KEY_ESCAPE
 
@@ -272,9 +272,9 @@ internal fun OnboardingFlow(
     }
     var page by remember { mutableIntStateOf(0) }
     var legalDocument by remember { mutableStateOf<LegalDocument?>(null) }
-    var lightTheme by remember { mutableStateOf(OneConfigTheme.active?.isLightTheme ?: TGPolyPlusConfig.onboardingLightTheme) }
+    var lightTheme by remember { mutableStateOf(TGOneConfigTheme.active?.isLightTheme ?: TGPolyPlusConfig.onboardingLightTheme) }
     var uiStyle by remember {
-        mutableIntStateOf(OneConfigTheme.active?.let(OnboardingFeatures::uiStyleOf) ?: TGPolyPlusConfig.onboardingUiStyle)
+        mutableIntStateOf(TGOneConfigTheme.active?.let(OnboardingFeatures::uiStyleOf) ?: TGPolyPlusConfig.onboardingUiStyle)
     }
     var toggleSprint by remember { mutableStateOf(TGPolyPlusConfig.onboardingToggleSprint) }
     var watermark by remember { mutableStateOf(TGPolyPlusConfig.watermarkEnabled) }
@@ -783,7 +783,7 @@ private fun GuiScaleSection(y: Float, guiScale: Int, maxScale: Int, onGuiScale: 
 
 @Composable
 private fun ValueBadge(value: String, width: Dp, height: Dp, alignment: Alignment = Alignment.Center, dimmed: Boolean = false) {
-    val disabledAlpha = OneConfigTheme.current.disabledAlpha
+    val disabledAlpha = TGOneConfigTheme.current.disabledAlpha
     Box(
         Modifier.width(width).height(height).graphicsLayer { alpha = if (dimmed) disabledAlpha else 1f },
         contentAlignment = alignment,
@@ -819,7 +819,7 @@ private fun ModCardFrame(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(name = icon, contentDescription = null, tint = SocialTextPrimary, modifier = Modifier.size(22.dp))
-                Text(title, style = OneConfigTheme.current.typography.body.copy(fontSize = 17.sp, fontWeight = FontWeight.Medium), textAlign = TextAlign.Center)
+                Text(title, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 17.sp, fontWeight = FontWeight.Medium), textAlign = TextAlign.Center)
             }
             Spacer(Modifier.height(CARD_TITLE_GAP.dp))
             preview()
@@ -828,7 +828,7 @@ private fun ModCardFrame(
                 description,
                 modifier = Modifier.width(CARD_CONTENT_WIDTH.dp),
                 color = SocialTextSecondary,
-                style = OneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Light),
+                style = TGOneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Light),
                 textAlign = TextAlign.Start,
             )
             Spacer(Modifier.weight(1f))
@@ -846,12 +846,12 @@ private fun cardSpeech(label: String): String = LocalCardTitle.current.let { if 
 
 @Composable
 private fun CardLabel(label: String, dimmed: Boolean = false) {
-    val disabledAlpha = OneConfigTheme.current.disabledAlpha
+    val disabledAlpha = TGOneConfigTheme.current.disabledAlpha
     Text(
         label,
         modifier = Modifier.width(CARD_LABEL_WIDTH.dp).graphicsLayer { alpha = if (dimmed) disabledAlpha else 1f },
         color = SocialTextSecondary,
-        style = OneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Light),
+        style = TGOneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Light),
         textAlign = TextAlign.Start,
     )
 }
@@ -927,7 +927,7 @@ private fun SprintPage(toggleSprint: Boolean, onToggleSprint: (Boolean) -> Unit)
             SPRINT_TEXT,
             modifier = Modifier.width(460.dp),
             color = SocialTextSecondary,
-            style = OneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Light),
+            style = TGOneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Light),
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(24.dp))
@@ -950,26 +950,26 @@ private fun WatermarkPage(watermark: Boolean, onWatermark: (Boolean) -> Unit) {
             WATERMARK_TEXT,
             modifier = Modifier.width(460.dp),
             color = SocialTextSecondary,
-            style = OneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Light),
+            style = TGOneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Light),
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(24.dp))
-        val hudBackground = OneConfigTheme.current.onMediaShadow.copy(alpha = HUD_BACKGROUND_ALPHA)
-        val disabledAlpha = OneConfigTheme.current.disabledAlpha
+        val hudBackground = TGOneConfigTheme.current.onMediaShadow.copy(alpha = HUD_BACKGROUND_ALPHA)
+        val disabledAlpha = TGOneConfigTheme.current.disabledAlpha
         Row(
             Modifier
                 .size(WATERMARK_PREVIEW_WIDTH.dp, WATERMARK_PREVIEW_HEIGHT.dp)
-                .clip(OneConfigTheme.shape(HUD_RADIUS.dp))
+                .clip(TGOneConfigTheme.shape(HUD_RADIUS.dp))
                 .background(hudBackground)
                 .graphicsLayer { alpha = if (watermark) 1f else disabledAlpha },
             horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(name = MAIN_MENU_ASSETS + "logo.svg", contentDescription = null, tint = OneConfigTheme.accent, modifier = Modifier.size(WATERMARK_LOGO_SIZE.dp))
+            Icon(name = MAIN_MENU_ASSETS + "logo.svg", contentDescription = null, tint = TGOneConfigTheme.accent, modifier = Modifier.size(WATERMARK_LOGO_SIZE.dp))
             Icon(
                 name = BRAND_ASSETS + "tg.svg",
                 contentDescription = null,
-                tint = OneConfigTheme.accent,
+                tint = TGOneConfigTheme.accent,
                 modifier = Modifier.size(WATERMARK_WORDMARK_WIDTH.dp, WATERMARK_WORDMARK_HEIGHT.dp),
             )
         }
@@ -1072,7 +1072,7 @@ private fun ScreenRow(part: ScreenPart, ours: Boolean, onOurs: (Boolean) -> Unit
         Text(
             part.title,
             modifier = Modifier.width(SCREEN_TITLE_WIDTH.dp),
-            style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium),
+            style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium),
             maxLines = 1,
             softWrap = false,
         )
@@ -1080,7 +1080,7 @@ private fun ScreenRow(part: ScreenPart, ours: Boolean, onOurs: (Boolean) -> Unit
             part.description,
             modifier = Modifier.weight(1f),
             color = SocialTextSecondary,
-            style = OneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Light),
+            style = TGOneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Light),
             maxLines = 1,
         )
         Spacer(Modifier.width(12.dp))
@@ -1118,7 +1118,7 @@ private fun ModOrderPage(alphabetical: Boolean, onAlphabetical: (Boolean) -> Uni
             MOD_ORDER_TEXT,
             modifier = Modifier.width(460.dp),
             color = SocialTextSecondary,
-            style = OneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Light),
+            style = TGOneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Light),
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(24.dp))
@@ -1162,12 +1162,12 @@ private fun ModOrderCard(label: String, alphabetical: Boolean, selected: Boolean
             ) {
                 mods.chunked(MOD_ORDER_PREVIEW_COLUMNS).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(MOD_GRID_GAP.dp)) {
-                        row.forEach { OneConfigModCard(it, Modifier.width(MOD_GRID_CARD_WIDTH.dp)) }
+                        row.forEach { TGOneConfigModCard(it, Modifier.width(MOD_GRID_CARD_WIDTH.dp)) }
                     }
                 }
             }
             Spacer(Modifier.height(10.dp))
-            Text(label, style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), textAlign = TextAlign.Center)
+            Text(label, style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), textAlign = TextAlign.Center)
         }
         Box(Modifier.matchParentSize().selectableCard(selected, onClick, "$label order", style = SelectionDefaults.Card.copy(ringWidth = 0.dp, fillAlpha = 0f)))
     }
@@ -1393,7 +1393,7 @@ private fun CardStepper(label: String, text: String, onPrevious: () -> Unit, onN
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(MAIN_MENU_ASSETS + "chevron-left.svg", "$label: $text, previous", onPrevious, style = IconButtonStyle.Ghost, size = ControlSize.Compact, tooltip = null)
-            Text(text, modifier = Modifier.weight(1f), style = OneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), textAlign = TextAlign.Center)
+            Text(text, modifier = Modifier.weight(1f), style = TGOneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), textAlign = TextAlign.Center)
             IconButton(MAIN_MENU_ASSETS + "chevron-right.svg", "$label: $text, next", onNext, style = IconButtonStyle.Ghost, size = ControlSize.Compact, tooltip = null)
         }
     }
@@ -1420,14 +1420,14 @@ private fun SwatchRow(
 
 @Composable
 private fun Swatch(fill: Brush, label: String, selected: Boolean, onClick: () -> Unit) {
-    val shape = OneConfigTheme.shape(4.dp)
+    val shape = TGOneConfigTheme.shape(4.dp)
     Box(
         Modifier
             .size(SWATCH_SIZE.dp)
             .clip(shape)
             .background(fill)
-            .border(if (selected) 2.dp else SocialPanelBorderWidth, if (selected) SolidColor(OneConfigTheme.accent) else SocialPanelBorderBrush, shape)
-            .oneConfigClickable(label, onClick, A11yRole.Option, selected = selected, shape = shape, indication = false),
+            .border(if (selected) 2.dp else SocialPanelBorderWidth, if (selected) SolidColor(TGOneConfigTheme.accent) else SocialPanelBorderBrush, shape)
+            .tgOneConfigClickable(label, onClick, A11yRole.Option, selected = selected, shape = shape, indication = false),
     )
 }
 
@@ -1518,15 +1518,15 @@ private fun OptimizingPage(showPickManually: Boolean, onPickManually: () -> Unit
         verticalArrangement = Arrangement.Center,
     ) {
         val angle by Motion.animateInfiniteFloat(0f, 360f, infiniteRepeatable(tween(900, easing = LinearEasing)), "spin")
-        Icon(name = MAIN_MENU_ASSETS + "loading-02.svg", contentDescription = null, tint = OneConfigTheme.accent, modifier = Modifier.size(40.dp).rotate(angle))
+        Icon(name = MAIN_MENU_ASSETS + "loading-02.svg", contentDescription = null, tint = TGOneConfigTheme.accent, modifier = Modifier.size(40.dp).rotate(angle))
         Spacer(Modifier.height(18.dp))
-        Text("Checking your frame rate… (about 6 seconds)", modifier = Modifier.width(PANEL_WIDTH.dp), style = OneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), textAlign = TextAlign.Center)
+        Text("Checking your frame rate… (about 6 seconds)", modifier = Modifier.width(PANEL_WIDTH.dp), style = TGOneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), textAlign = TextAlign.Center)
         Spacer(Modifier.height(6.dp))
         Text(
             "Measuring your frame rate to pick the best motion blur settings.",
             modifier = Modifier.width(460.dp),
             color = SocialTextSecondary,
-            style = OneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Light),
+            style = TGOneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Light),
             textAlign = TextAlign.Center,
         )
         if (showPickManually) {
@@ -1565,7 +1565,7 @@ private fun MotionBlurPage(
             "Disabled",
             MAIN_MENU_ASSETS + "x-close.svg",
             "No motion blur at all. You get the most performance with this option.",
-            OneConfigTheme.current.success,
+            TGOneConfigTheme.current.success,
             300,
             blurMode == OnboardingFeatures.MOTION_BLUR_DISABLED,
             recommended == OnboardingFeatures.MOTION_BLUR_DISABLED,
@@ -1574,7 +1574,7 @@ private fun MotionBlurPage(
             "Performance",
             ONBOARDING_ASSETS + "zap.svg",
             "Motion blur with no hand blur option and less samples per frame for the motion blur.",
-            OneConfigTheme.current.warning,
+            TGOneConfigTheme.current.warning,
             225,
             blurMode == OnboardingFeatures.MOTION_BLUR_PERFORMANCE,
             recommended == OnboardingFeatures.MOTION_BLUR_PERFORMANCE,
@@ -1583,7 +1583,7 @@ private fun MotionBlurPage(
             "Quality",
             "assets/tgpolyplus/ico/stars.svg",
             "Best for 200+ FPS. Heaviest on performance.",
-            OneConfigTheme.current.error,
+            TGOneConfigTheme.current.error,
             200,
             blurMode == OnboardingFeatures.MOTION_BLUR_QUALITY,
             recommended == OnboardingFeatures.MOTION_BLUR_QUALITY,
@@ -1592,7 +1592,7 @@ private fun MotionBlurPage(
 
     val blurOff = blurMode != OnboardingFeatures.MOTION_BLUR_PERFORMANCE &&
         blurMode != OnboardingFeatures.MOTION_BLUR_QUALITY
-    val disabledAlpha = OneConfigTheme.current.disabledAlpha
+    val disabledAlpha = TGOneConfigTheme.current.disabledAlpha
     SectionHeader("Blur Strength", Modifier.offset(232.dp, BLUR_STRENGTH_LABEL_Y.dp).width(198.dp), eyebrow = false)
     BlurStrengthSlider(motionBlur, blurOff, onMotionBlur)
     MotionBlurPreview(
@@ -1646,15 +1646,15 @@ private fun MotionBlurModeCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(name = icon, contentDescription = null, tint = if (selected) OneConfigTheme.accent else SocialTextPrimary, modifier = Modifier.size(18.dp))
-                Text(title, style = OneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Medium), textAlign = TextAlign.Center)
+                Icon(name = icon, contentDescription = null, tint = if (selected) TGOneConfigTheme.accent else SocialTextPrimary, modifier = Modifier.size(18.dp))
+                Text(title, style = TGOneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Medium), textAlign = TextAlign.Center)
             }
             Spacer(Modifier.height(9.dp))
             Text(
                 description,
                 modifier = Modifier.width((MODE_CARD_WIDTH - 32f).dp).heightIn(min = MODE_CARD_DESC_HEIGHT.dp),
                 color = SocialTextSecondary,
-                style = OneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Light),
+                style = TGOneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Light),
                 textAlign = TextAlign.Start,
             )
             Spacer(Modifier.weight(1f))
@@ -1665,8 +1665,8 @@ private fun MotionBlurModeCard(
             Text(
                 "Recommended",
                 modifier = Modifier.align(Alignment.BottomCenter).padding(14.dp),
-                color = OneConfigTheme.accent.takeIf { it.contrastAgainst(OneConfigTheme.current.popupBackground) >= MIN_TEXT_CONTRAST } ?: SocialTextPrimary,
-                style = OneConfigTheme.current.typography.caption.copy(fontWeight = FontWeight.Medium),
+                color = TGOneConfigTheme.accent.takeIf { it.contrastAgainst(TGOneConfigTheme.current.popupBackground) >= MIN_TEXT_CONTRAST } ?: SocialTextPrimary,
+                style = TGOneConfigTheme.current.typography.caption.copy(fontWeight = FontWeight.Medium),
                 textAlign = TextAlign.Center,
             )
         }
@@ -1677,12 +1677,12 @@ private fun MotionBlurModeCard(
 private fun FpsHud(fps: Int, color: Color, modifier: Modifier = Modifier) {
     Row(
         modifier
-            .clip(OneConfigTheme.shape(HUD_RADIUS.dp))
-            .background(OneConfigTheme.current.onMediaShadow.copy(alpha = HUD_BACKGROUND_ALPHA))
+            .clip(TGOneConfigTheme.shape(HUD_RADIUS.dp))
+            .background(TGOneConfigTheme.current.onMediaShadow.copy(alpha = HUD_BACKGROUND_ALPHA))
             .padding(HUD_PADDING.dp),
     ) {
         val style = TextStyle(fontSize = HUD_TEXT_SIZE.sp, fontFamily = MinecraftFontFamily)
-        BasicText("FPS: ", style = style.copy(color = OneConfigTheme.current.onMedia))
+        BasicText("FPS: ", style = style.copy(color = TGOneConfigTheme.current.onMedia))
         BasicText(fps.toString(), style = style.copy(color = color))
     }
 }
@@ -1692,11 +1692,11 @@ private val MinecraftFontFamily = FontFamily(Font("assets/tgoneconfig/fonts/mine
 @Composable
 private fun DonePage() {
     Icon(name = ONBOARDING_ASSETS + "check-verified.svg", contentDescription = null, tint = SocialTextPrimary, modifier = Modifier.offset(374.75.dp, 157.dp).size(130.5.dp))
-    Text("All Done!", modifier = Modifier.offset(0.dp, 311.dp).width(PANEL_WIDTH.dp), style = OneConfigTheme.current.typography.body.copy(fontSize = 32.sp), textAlign = TextAlign.Center)
+    Text("All Done!", modifier = Modifier.offset(0.dp, 311.dp).width(PANEL_WIDTH.dp), style = TGOneConfigTheme.current.typography.body.copy(fontSize = 32.sp), textAlign = TextAlign.Center)
     Text(
         DONE_TEXT,
         modifier = Modifier.offset(225.dp, 382.dp).width(430.dp),
-        style = OneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Light),
+        style = TGOneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Light),
         textAlign = TextAlign.Center,
     )
 }
@@ -1704,8 +1704,8 @@ private fun DonePage() {
 @Composable
 private fun GuidePage(guide: ModGuide) {
     Header("Where to change this later", guide.feature)
-    Text(guide.route, modifier = Modifier.offset(GUIDE_MARGIN.dp, GUIDE_TEXT_Y.dp).width(GUIDE_WIDTH.dp), style = OneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Light))
-    Text(guide.options, modifier = Modifier.offset(GUIDE_MARGIN.dp, (GUIDE_TEXT_Y + 24f).dp).width(GUIDE_WIDTH.dp), color = SocialTextSecondary, style = OneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Light))
+    Text(guide.route, modifier = Modifier.offset(GUIDE_MARGIN.dp, GUIDE_TEXT_Y.dp).width(GUIDE_WIDTH.dp), style = TGOneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Light))
+    Text(guide.options, modifier = Modifier.offset(GUIDE_MARGIN.dp, (GUIDE_TEXT_Y + 24f).dp).width(GUIDE_WIDTH.dp), color = SocialTextSecondary, style = TGOneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Light))
     GuideShot(guide.path)
 }
 
@@ -1713,7 +1713,7 @@ private fun GuidePage(guide: ModGuide) {
 private fun GuideShot(path: String) {
     val shot = remember(path) { loadOnboardingImage(path) } ?: return
     val fit = minOf(GUIDE_WIDTH / shot.width, GUIDE_HEIGHT / shot.height)
-    val shape = OneConfigTheme.shape(6.dp)
+    val shape = TGOneConfigTheme.shape(6.dp)
     Box(
         Modifier.offset(0.dp, GUIDE_SHOT_Y.dp).width(PANEL_WIDTH.dp).height(GUIDE_HEIGHT.dp),
         contentAlignment = Alignment.TopCenter,
@@ -1734,8 +1734,8 @@ private fun GuideShot(path: String) {
 @Composable
 private fun Header(kicker: String, title: String) {
     val width = LocalPanelWidth.current
-    Text(kicker, modifier = Modifier.offset(0.dp, 35.dp).width(width.dp), style = OneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Normal), textAlign = TextAlign.Center)
-    Text(title, modifier = Modifier.offset(0.dp, 66.dp).width(width.dp), style = OneConfigTheme.current.typography.body.copy(fontSize = 32.sp), textAlign = TextAlign.Center)
+    Text(kicker, modifier = Modifier.offset(0.dp, 35.dp).width(width.dp), style = TGOneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Normal), textAlign = TextAlign.Center)
+    Text(title, modifier = Modifier.offset(0.dp, 66.dp).width(width.dp), style = TGOneConfigTheme.current.typography.body.copy(fontSize = 32.sp), textAlign = TextAlign.Center)
 }
 
 @Composable
@@ -1743,7 +1743,7 @@ private fun LockupHeader() {
     val width = LocalPanelWidth.current
     val ink = SocialTextPrimary.toArgb()
     SideEffect { StartupOverlay.cardInk = ink }
-    Text("Welcome to", modifier = Modifier.offset(0.dp, 28.dp).width(width.dp), style = OneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Normal), textAlign = TextAlign.Center)
+    Text("Welcome to", modifier = Modifier.offset(0.dp, 28.dp).width(width.dp), style = TGOneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Normal), textAlign = TextAlign.Center)
     Row(
         Modifier.offset(0.dp, 56.dp).width(width.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
@@ -1751,7 +1751,7 @@ private fun LockupHeader() {
     ) {
         Box(Modifier.onGloballyPositioned { StartupOverlay.cardMark = StartupOverlay.place(it) }) { LobbyIcon("logo", size = 36.dp) }
         Box(Modifier.onGloballyPositioned { StartupOverlay.cardWord = StartupOverlay.place(it) }) {
-            Text("TG", style = OneConfigTheme.current.typography.body.copy(fontSize = 28.sp, fontWeight = FontWeight.Bold, letterSpacing = 3.2.sp, fontFamily = Outfit), maxLines = 1, softWrap = false)
+            Text("TG", style = TGOneConfigTheme.current.typography.body.copy(fontSize = 28.sp, fontWeight = FontWeight.Bold, letterSpacing = 3.2.sp, fontFamily = Outfit), maxLines = 1, softWrap = false)
         }
     }
 }
@@ -1776,7 +1776,7 @@ private fun AccessibilityPage(onLeave: () -> Unit) {
             prompt,
             modifier = Modifier.offset(ACCESSIBILITY_MARGIN.dp, ACCESSIBILITY_TEXT_Y.dp).width(rowWidth.dp),
             color = SocialTextSecondary,
-            style = OneConfigTheme.current.typography.body,
+            style = TGOneConfigTheme.current.typography.body,
             textAlign = TextAlign.Center,
         )
     }
@@ -1827,7 +1827,7 @@ private fun StandardStartupLink(modifier: Modifier) {
         LinkText(
             StartupAccessibility.label(StartupAccessibility.Control.Standard),
             { StartupAccessibility.activate(StartupAccessibility.Control.Standard) },
-            style = OneConfigTheme.current.typography.body.copy(
+            style = TGOneConfigTheme.current.typography.body.copy(
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Light,
                 textDecoration = if (focused) TextDecoration.Underline else TextDecoration.None,
@@ -1851,7 +1851,7 @@ private fun ChoiceButton(
     blocked: String? = null,
     onClick: () -> Unit,
 ) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val chipped = option || chip
     val frame = modifier
         .width(width.dp)
@@ -1886,7 +1886,7 @@ private fun ChoiceButton(
 private class UiStyleOption(val style: Int, val label: String, val caption: String, val glass: Boolean)
 
 private val UiStyleOptions = listOf(
-    UiStyleOption(OnboardingFeatures.UI_STYLE_POLYFROSTED, "Polyfrosted", "Frosted panels, the OneConfig look", glass = false),
+    UiStyleOption(OnboardingFeatures.UI_STYLE_POLYFROSTED, "Polyfrosted", "Frosted panels, the TG OneConfig look", glass = false),
     UiStyleOption(OnboardingFeatures.UI_STYLE_POLYGLASS, "PolyGlass", "See-through glass over your game", glass = true),
     UiStyleOption(OnboardingFeatures.UI_STYLE_MINECRAFT, "Minecraft", "Blocky, like the vanilla menus", glass = false),
 )
@@ -1901,7 +1901,7 @@ private val StylePreviewBackdrop = Brush.verticalGradient(
 private val StylePreviewSheen = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.2f), Color.White.copy(alpha = 0.04f)))
 
 @Composable
-private fun StyleCard(option: UiStyleOption, theme: OneConfigUITheme, selected: Boolean, onClick: () -> Unit) {
+private fun StyleCard(option: UiStyleOption, theme: TGOneConfigUITheme, selected: Boolean, onClick: () -> Unit) {
     Column(
         Modifier.size(STYLE_CARD_WIDTH.dp, 155.dp)
             .themedSurface(SurfaceKind.Card)
@@ -1910,18 +1910,18 @@ private fun StyleCard(option: UiStyleOption, theme: OneConfigUITheme, selected: 
     ) {
         UiPreview(option, theme)
         Spacer(Modifier.height(7.dp))
-        Text(option.label, style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium, fontFamily = theme.fontFamily), maxLines = 1, softWrap = false)
+        Text(option.label, style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium, fontFamily = theme.fontFamily), maxLines = 1, softWrap = false)
         Spacer(Modifier.height(2.dp))
-        Text(option.caption, color = SocialTextSecondary, style = OneConfigTheme.current.typography.caption, maxLines = 2)
+        Text(option.caption, color = SocialTextSecondary, style = TGOneConfigTheme.current.typography.caption, maxLines = 2)
     }
 }
 
 @Composable
-private fun UiPreview(option: UiStyleOption, theme: OneConfigUITheme) {
-    val accent = OneConfigTheme.accent
+private fun UiPreview(option: UiStyleOption, theme: TGOneConfigUITheme) {
+    val accent = TGOneConfigTheme.accent
     val window = theme.shapes.medium
     val small = theme.shapes.small
-    Box(Modifier.size(STYLE_PREVIEW_WIDTH.dp, STYLE_PREVIEW_HEIGHT.dp).clip(OneConfigTheme.shape(4.dp)).background(StylePreviewBackdrop)) {
+    Box(Modifier.size(STYLE_PREVIEW_WIDTH.dp, STYLE_PREVIEW_HEIGHT.dp).clip(TGOneConfigTheme.shape(4.dp)).background(StylePreviewBackdrop)) {
         val windowModifier = Modifier.fillMaxSize().padding(8.dp, 7.dp).clip(window)
         Row(windowModifier.background(theme.pageBackground).border(1.dp, theme.borderColor, window)) {
             Column(
@@ -2010,7 +2010,7 @@ private fun BottomNavigation(
                 .size(HINT_WIDTH.dp, 32.dp),
             contentAlignment = Alignment.CenterEnd,
         ) {
-            Text(hint, color = SocialTextSecondary, style = OneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Light), textAlign = TextAlign.End)
+            Text(hint, color = SocialTextSecondary, style = TGOneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Light), textAlign = TextAlign.End)
         }
     }
     ChoiceButton(
@@ -2036,9 +2036,9 @@ private fun BottomNavigation(
         repeat(pageCount) { index ->
             Box(
                 Modifier.size(if (index == page) 12.dp else 10.dp)
-                    .clip(OneConfigTheme.shape(8.dp))
-                    .background(if (index == page) SocialTextPrimary.copy(alpha = 0.5f) else OneConfigTheme.current.componentBackground)
-                    .border(1.dp, SocialTextPrimary.copy(alpha = if (index == page) 0.8f else 0.4f), OneConfigTheme.shape(8.dp)),
+                    .clip(TGOneConfigTheme.shape(8.dp))
+                    .background(if (index == page) SocialTextPrimary.copy(alpha = 0.5f) else TGOneConfigTheme.current.componentBackground)
+                    .border(1.dp, SocialTextPrimary.copy(alpha = if (index == page) 0.8f else 0.4f), TGOneConfigTheme.shape(8.dp)),
             )
         }
     }
@@ -2048,7 +2048,7 @@ private fun BottomNavigation(
 private fun MotionBlurPreview(strength: Int, modifier: Modifier = Modifier) {
     val image = remember { loadOnboardingImage(ONBOARDING_ASSETS + "motion-test.png") }
     val motion = UnityMotionBlur.maxSmear(strength)
-    val shape = OneConfigTheme.shape(6.dp)
+    val shape = TGOneConfigTheme.shape(6.dp)
 
     Box(
         modifier
@@ -2092,7 +2092,7 @@ private fun PreviewFrame(
     height: Float = CARD_PREVIEW_HEIGHT,
     draw: DrawScope.() -> Unit,
 ) {
-    val shape = OneConfigTheme.shape(6.dp)
+    val shape = TGOneConfigTheme.shape(6.dp)
     Box(
         Modifier
             .size(width.dp, height.dp)
@@ -2158,7 +2158,7 @@ private fun DynamicLightsPreview(mode: Int) {
 @Composable
 private fun BoxScope.FpsBadge(tier: Pair<Int, Int>) {
     val (fps, level) = tier
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val color = when (level) {
         0 -> theme.success
         1 -> lerp(theme.success, theme.warning, FPS_MIDDLE_BLEND)
@@ -2170,11 +2170,11 @@ private fun BoxScope.FpsBadge(tier: Pair<Int, Int>) {
         modifier = Modifier
             .align(Alignment.TopEnd)
             .padding(8.dp)
-            .clip(OneConfigTheme.shape(4.dp))
+            .clip(TGOneConfigTheme.shape(4.dp))
             .background(theme.onMediaShadow)
             .padding(horizontal = 6.dp, vertical = 2.dp),
         color = color,
-        style = OneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium),
+        style = TGOneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium),
         textAlign = TextAlign.Center,
     )
 }
@@ -2354,21 +2354,21 @@ private fun TermsPage(
                 horizontalArrangement = Arrangement.spacedBy(5.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Agree to the", style = OneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Normal), textAlign = TextAlign.Center)
+                Text("Agree to the", style = TGOneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Normal), textAlign = TextAlign.Center)
                 TermsLink("Terms of Service") {
                     ClientPlatform.openUri(document?.resolvedTermsUrl ?: LegalDocuments.TERMS_URL)
                 }
-                Text("and", style = OneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Normal), textAlign = TextAlign.Center)
+                Text("and", style = TGOneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Normal), textAlign = TextAlign.Center)
                 TermsLink("Privacy Policy") {
                     ClientPlatform.openUri(document?.resolvedPrivacyUrl ?: LegalDocuments.PRIVACY_URL)
                 }
-                Text("to use online features.", style = OneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Normal), textAlign = TextAlign.Center)
+                Text("to use online features.", style = TGOneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Normal), textAlign = TextAlign.Center)
             }
             Text(
                 TERMS_NOTE,
                 modifier = Modifier.width((panelWidth - 80f).dp),
                 color = SocialTextSecondary,
-                style = OneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Light),
+                style = TGOneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Light),
                 textAlign = TextAlign.Center,
             )
         }
@@ -2380,7 +2380,7 @@ private fun TermsLink(label: String, onClick: () -> Unit) {
     LinkText(
         label,
         onClick,
-        style = OneConfigTheme.current.typography.body.copy(fontSize = 15.sp, fontWeight = FontWeight.Medium, textDecoration = TextDecoration.Underline),
+        style = TGOneConfigTheme.current.typography.body.copy(fontSize = 15.sp, fontWeight = FontWeight.Medium, textDecoration = TextDecoration.Underline),
     )
 }
 

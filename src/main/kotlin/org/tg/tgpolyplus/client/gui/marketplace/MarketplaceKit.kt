@@ -1,8 +1,8 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.marketplace
 
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,7 +38,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.Placement
 import org.tg.tgoneconfig.api.ui.v1.components.SearchField
 import org.tg.tgoneconfig.api.ui.v1.components.SelectionDefaults
 import org.tg.tgoneconfig.api.ui.v1.components.selectableRow
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.EscapeCloses
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
@@ -70,15 +70,15 @@ internal class RailEntry(val label: String, val count: Int, val active: Boolean,
 @Composable
 internal fun CategoryRail(entries: List<RailEntry>, modifier: Modifier) {
     Column(modifier.panel().padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text("BROWSE", Modifier.padding(start = 10.dp, bottom = 6.dp), style = OneConfigTheme.current.typography.caption.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-        if (entries.isEmpty()) Text("Nothing to browse", Modifier.padding(start = 10.dp), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text("BROWSE", Modifier.padding(start = 10.dp, bottom = 6.dp), style = TGOneConfigTheme.current.typography.caption.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        if (entries.isEmpty()) Text("Nothing to browse", Modifier.padding(start = 10.dp), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         entries.forEach { RailRow(it) }
     }
 }
 
 @Composable
 private fun RailRow(entry: RailEntry) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Row(
         Modifier
             .fillMaxWidth()
@@ -88,8 +88,8 @@ private fun RailRow(entry: RailEntry) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text(entry.label, Modifier.weight(1f), color = SelectionDefaults.itemContentColor(entry.active), style = OneConfigTheme.current.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-        Text(entry.count.toString(), color = SelectionDefaults.itemSecondaryColor(entry.active, rest = theme.mutedText), style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(entry.label, Modifier.weight(1f), color = SelectionDefaults.itemContentColor(entry.active), style = TGOneConfigTheme.current.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(entry.count.toString(), color = SelectionDefaults.itemSecondaryColor(entry.active, rest = theme.mutedText), style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }
 
@@ -221,9 +221,9 @@ private fun DetailCard(state: MarketplaceState, onWardrobe: () -> Unit) {
         when {
             item != null -> ItemDetail(state, item, onWardrobe)
             bundle != null -> BundleDetail(state, bundle)
-            else -> Text("Select a cosmetic to try it on your look.", modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, textAlign = TextAlign.Center)
+            else -> Text("Select a cosmetic to try it on your look.", modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, textAlign = TextAlign.Center)
         }
-        state.notice?.let { Text(it, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+        state.notice?.let { Text(it, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 2, overflow = TextOverflow.Ellipsis) }
     }
 }
 
@@ -231,8 +231,8 @@ private fun DetailCard(state: MarketplaceState, onWardrobe: () -> Unit) {
 private fun DetailHeading(name: String, detail: String, price: @Composable () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(name, style = OneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-            Text(detail, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(name, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(detail, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
         price()
     }
@@ -247,7 +247,7 @@ private fun ItemDetail(state: MarketplaceState, info: CosmeticStoreInfo, onWardr
     DetailHeading(info.name, info.type.displayName) {
         Row(verticalAlignment = Alignment.CenterVertically) { PriceLabel(info) }
     }
-    info.description?.takeIf { it.isNotBlank() }?.let { Text(it, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+    info.description?.takeIf { it.isNotBlank() }?.let { Text(it, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 2, overflow = TextOverflow.Ellipsis) }
     if (variants.size > 1) VariantRow(variants, variant) { state.pickVariant(info.id, it) }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         if (owned) {
@@ -274,7 +274,7 @@ private fun VariantRow(variants: List<CosmeticVariantUi>, selected: CosmeticVari
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             variants.forEach { VariantSwatch(it, it.id, it.id == selected.id, 16.dp, UiSound.Click) { onPick(it.id) } }
         }
-        Text(selected.name, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(selected.name, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }
 
@@ -284,10 +284,10 @@ private fun BundleDetail(state: MarketplaceState, bundle: MarketBundle) {
     DetailHeading(bundle.info.name, bundle.label) {
         Row(verticalAlignment = Alignment.CenterVertically) { PriceLabel(bundle.info.basePrice, bundle.info.finalPrice, bundle.info.discounted) }
     }
-    bundle.info.description?.takeIf { it.isNotBlank() }?.let { Text(it, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 2, overflow = TextOverflow.Ellipsis) }
-    Text(bundle.pieces.joinToString { it.info.name }, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+    bundle.info.description?.takeIf { it.isNotBlank() }?.let { Text(it, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+    Text(bundle.pieces.joinToString { it.info.name }, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
         TextButton(text = "Buy now", icon = BAG_ICON, onClick = { state.buyBundle(bundle.info) }, modifier = Modifier, style = ControlStyle.Primary, size = ControlSize.Large)
-        if (owned > 0) Text("You own $owned of ${bundle.pieces.size}", color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        if (owned > 0) Text("You own $owned of ${bundle.pieces.size}", color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }

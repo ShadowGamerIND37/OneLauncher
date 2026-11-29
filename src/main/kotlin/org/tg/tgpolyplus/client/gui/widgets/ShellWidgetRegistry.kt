@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.layout.layout
 import kotlinx.coroutines.delay
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.withItemMoved
 import org.tg.tgpolyplus.TGPolyPlusConstants
 import org.tg.tgpolyplus.api.pause.PauseWidget
@@ -159,7 +159,7 @@ object ShellWidgetRegistry {
         if (shown) add(s, id) else remove(s, id)
     }
 
-    @OptIn(ExperimentalOneConfigUiApi::class)
+    @OptIn(ExperimentalTGOneConfigUiApi::class)
     fun reorder(s: WidgetSurface, from: Int, to: Int) {
         ids(s).withItemMoved(from, to)?.let { reorderVisible(s, it) }
     }

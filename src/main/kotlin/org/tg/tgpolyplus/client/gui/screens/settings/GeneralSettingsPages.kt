@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.screens.settings
 
@@ -30,7 +30,7 @@ import net.minecraft.client.gui.screens.Screen
 /*import net.minecraft.client.gui.screen.Screen
 *///?}
 import kotlinx.coroutines.delay
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ScrollContainer
 import org.tg.tgoneconfig.api.ui.v1.components.SectionHeader
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox

@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.screens
 
@@ -8,8 +8,8 @@ import net.minecraft.client.gui.screens.Screen
 //?} else {
 /*import net.minecraft.client.gui.screen.Screen
 *///?}
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
-import org.tg.tgoneconfig.api.ui.v1.platform.OneConfigComposeScreen
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.platform.TGOneConfigComposeScreen
 import org.tg.tgpolyplus.client.gui.screens.world.WorldShellScreen
 import org.tg.tgpolyplus.client.lobby.LobbyScene
 import org.tg.tgpolyplus.client.utils.ClientPlatform
@@ -27,7 +27,7 @@ interface ScreenHost {
 abstract class ShellScreen(
     final override val shell: ScreenShell,
     val parent: Screen?,
-) : OneConfigComposeScreen(previous = parent), ScreenHost {
+) : TGOneConfigComposeScreen(previous = parent), ScreenHost {
     abstract val title: String
 
     open val chrome: Boolean get() = true

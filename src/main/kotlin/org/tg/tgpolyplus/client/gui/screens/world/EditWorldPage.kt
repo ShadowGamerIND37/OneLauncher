@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.screens.world
 
@@ -18,7 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.Badge
 import org.tg.tgoneconfig.api.ui.v1.components.BadgeTone
 import org.tg.tgoneconfig.api.ui.v1.components.Confirm
@@ -27,7 +27,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TextField
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SOCIAL_ASSETS
 import org.tg.tgpolyplus.client.gui.lobbyshell.PanelPageColumn
 import org.tg.tgpolyplus.client.gui.lobbyshell.card
@@ -125,7 +125,7 @@ private fun EditHeader(
     valid: Boolean,
     save: () -> Unit,
 ) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Row(
         Modifier.fillMaxWidth().card(WorldKit.CardRadius).padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,

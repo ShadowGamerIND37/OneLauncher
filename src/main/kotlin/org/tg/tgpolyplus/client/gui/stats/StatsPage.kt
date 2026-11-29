@@ -1,9 +1,9 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.stats
 
 import org.tg.tgoneconfig.api.platform.v1.Platform
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -41,7 +41,7 @@ import net.minecraft.client.resources.language.I18n
 import org.tg.tgoneconfig.api.ui.v1.components.Divider
 import org.tg.tgoneconfig.api.ui.v1.components.PanelHeader
 import org.tg.tgoneconfig.api.ui.v1.components.ProgressBar
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SOCIAL_ASSETS
 import org.tg.tgpolyplus.client.gui.SocialBorderColor
 import org.tg.tgpolyplus.client.gui.ThemedIcon
@@ -121,7 +121,7 @@ private fun PageHeader(onBack: () -> Unit) {
         "Stats",
         titleStyle = pageTitleStyle(),
         leading = { BackButton(onBack) },
-        actions = { Text("Saved only on this PC", color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
+        actions = { Text("Saved only on this PC", color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) },
         spacing = 8.dp,
     )
 }
@@ -144,8 +144,8 @@ private fun HeroSheet(report: StatsReport, onBack: () -> Unit, modifier: Modifie
 private fun TotalFigure(report: StatsReport, modifier: Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         SectionHeader("Total playtime", contentPadding = PaddingValues(0.dp))
-        Text(formatDuration(report.totalMillis), style = OneConfigTheme.current.typography.body.copy(fontSize = 64.sp, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-        Text(playSplit(report), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(formatDuration(report.totalMillis), style = TGOneConfigTheme.current.typography.body.copy(fontSize = 64.sp, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(playSplit(report), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }
 
@@ -159,8 +159,8 @@ private fun WeekFigure(report: StatsReport, modifier: Modifier) {
     val played = report.weekMillis > 0L
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         SectionHeader("This week", contentPadding = PaddingValues(0.dp))
-        if (played) Text(formatDuration(report.weekMillis), style = OneConfigTheme.current.typography.body.copy(fontSize = 36.sp, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-        Text(if (played) "Last 7 days" else "Counted from now on", color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        if (played) Text(formatDuration(report.weekMillis), style = TGOneConfigTheme.current.typography.body.copy(fontSize = 36.sp, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(if (played) "Last 7 days" else "Counted from now on", color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }
 
@@ -178,7 +178,7 @@ private fun WeekBars(days: List<DayPlay>, modifier: Modifier) {
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 DayBar(day, share)
-                Text(day.label, color = if (day.today) OneConfigTheme.current.textColor else OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(day.label, color = if (day.today) TGOneConfigTheme.current.textColor else TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             }
         }
     }
@@ -186,12 +186,12 @@ private fun WeekBars(days: List<DayPlay>, modifier: Modifier) {
 
 @Composable
 private fun DayBar(day: DayPlay, share: Float) {
-    val fill = if (day.today) OneConfigTheme.accent else OneConfigTheme.accent.copy(alpha = PAST_DAY_ALPHA)
+    val fill = if (day.today) TGOneConfigTheme.accent else TGOneConfigTheme.accent.copy(alpha = PAST_DAY_ALPHA)
     ProgressBar(
         share,
         Modifier.height(WeekBarHeight),
         tint = fill,
-        trackColor = OneConfigTheme.current.componentBackground.copy(alpha = TRACK_ALPHA),
+        trackColor = TGOneConfigTheme.current.componentBackground.copy(alpha = TRACK_ALPHA),
         thickness = DayBarWidth,
         orientation = Orientation.Vertical,
     )
@@ -213,8 +213,8 @@ private fun SupportingFigures(report: StatsReport) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(30.dp)) {
             figures.forEach { (value, label) ->
                 Row(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(value, style = OneConfigTheme.current.typography.body.copy(fontSize = 20.sp, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                    Text(label, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                    Text(value, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 20.sp, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                    Text(label, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 }
             }
         }
@@ -282,13 +282,13 @@ private fun ServerRows(lobby: LobbyShell, servers: List<RankedPlace>) {
 @Composable
 private fun WorldIcon(bytes: ByteArray?, size: Dp) {
     val icon = rememberFavicon(bytes)
-    val shape = OneConfigTheme.shape(8.dp)
-    val frame = Modifier.size(size).clip(shape).background(OneConfigTheme.current.componentBackground).border(1.dp, SocialBorderColor, shape)
+    val shape = TGOneConfigTheme.shape(8.dp)
+    val frame = Modifier.size(size).clip(shape).background(TGOneConfigTheme.current.componentBackground).border(1.dp, SocialBorderColor, shape)
     if (icon != null) {
         Image(icon, null, frame, contentScale = ContentScale.Crop, filterQuality = FilterQuality.None)
     } else {
         Box(frame, contentAlignment = Alignment.Center) {
-            ThemedIcon(SOCIAL_ASSETS + "minecraft-block.svg", OneConfigTheme.current.mutedText, size / 2)
+            ThemedIcon(SOCIAL_ASSETS + "minecraft-block.svg", TGOneConfigTheme.current.mutedText, size / 2)
         }
     }
 }
@@ -296,12 +296,12 @@ private fun WorldIcon(bytes: ByteArray?, size: Dp) {
 @Composable
 private fun RankRow(rank: Int, name: String, millis: Long, peak: Long, icon: @Composable () -> Unit) {
     Row(Modifier.fillMaxWidth().height(46.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Box(Modifier.width(20.dp), contentAlignment = Alignment.CenterEnd) { Text(rank.toString(), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
+        Box(Modifier.width(20.dp), contentAlignment = Alignment.CenterEnd) { Text(rank.toString(), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
         icon()
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(name, Modifier.weight(1f), style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                Text(formatDuration(millis), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(name, Modifier.weight(1f), style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(formatDuration(millis), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             }
             ShareBar((millis.toFloat() / peak.coerceAtLeast(1L)).coerceIn(MIN_SHARE, 1f))
         }
@@ -353,9 +353,9 @@ private fun totalRows(report: StatsReport): List<TotalRow> {
 private fun TotalLine(row: TotalRow) {
     Row(Modifier.fillMaxWidth().height(44.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-            Text(row.label, style = OneConfigTheme.current.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-            row.detail?.let { Text(it, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
+            Text(row.label, style = TGOneConfigTheme.current.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            row.detail?.let { Text(it, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
         }
-        Text(row.value, style = OneConfigTheme.current.typography.body.copy(fontSize = 17.sp, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(row.value, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 17.sp, fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }

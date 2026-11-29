@@ -1,8 +1,8 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.KeyValueRow
@@ -14,7 +14,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.TabRow
 import org.tg.tgoneconfig.api.ui.v1.components.TabStyle
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.contextMenu
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -31,7 +31,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -135,9 +135,9 @@ internal fun LastPlayedStrip(
             .fillMaxWidth()
             .height(StripHeight)
             .cardFrame(selected, hover.hovered)
-            .then(wash ?: Modifier.background(Brush.horizontalGradient(listOf(OneConfigTheme.accent.copy(alpha = STRIP_WASH_ALPHA), Color.Transparent))))
+            .then(wash ?: Modifier.background(Brush.horizontalGradient(listOf(TGOneConfigTheme.accent.copy(alpha = STRIP_WASH_ALPHA), Color.Transparent))))
             .contextMenu(entries = menu)
-            .oneConfigClickable("$tag, $name", onClick, selected = selected.takeIf { it }, shape = OneConfigTheme.shape(16.dp), interactionSource = hover.interactionSource)
+            .tgOneConfigClickable("$tag, $name", onClick, selected = selected.takeIf { it }, shape = TGOneConfigTheme.shape(16.dp), interactionSource = hover.interactionSource)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -149,7 +149,7 @@ internal fun LastPlayedStrip(
                     Badge(tag.uppercase(), tone = BadgeTone.Accent, style = BadgeStyle.Solid)
                     tags()
                 }
-                Text(name, Modifier.weight(1f, fill = false), style = OneConfigTheme.current.typography.heading, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(name, Modifier.weight(1f, fill = false), style = TGOneConfigTheme.current.typography.heading, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             }
             detail()
         }

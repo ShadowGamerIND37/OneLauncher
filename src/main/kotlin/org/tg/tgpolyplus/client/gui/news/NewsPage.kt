@@ -1,9 +1,9 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.news
 
 import androidx.compose.foundation.lazy.rememberLazyListState
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.PanelHeader
@@ -46,7 +46,7 @@ import org.tg.tgpolyplus.client.gui.lobbyshell.PageScrim
 import org.tg.tgpolyplus.client.gui.lobbyshell.pageTitleStyle
 import org.tg.tgpolyplus.client.gui.lobbyshell.panel
 import org.tg.tgpolyplus.client.gui.lobbyshell.relativeDayText
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgoneconfig.api.ui.v1.components.ScrollContainer
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 
@@ -107,11 +107,11 @@ private fun NewsStatus(modifier: Modifier) {
 @Composable
 private fun FeaturePanel(post: NewsPost, modifier: Modifier) {
     Column(modifier.panel()) {
-        NewsCover(post, Modifier.fillMaxWidth().weight(1f).padding(start = 12.dp, top = 12.dp, end = 12.dp).clip(OneConfigTheme.shape(14.dp)), FeatureCoverHeight)
+        NewsCover(post, Modifier.fillMaxWidth().weight(1f).padding(start = 12.dp, top = 12.dp, end = 12.dp).clip(TGOneConfigTheme.shape(14.dp)), FeatureCoverHeight)
         Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             NewsKicker(listOfNotNull(if (post === NewsFeed.posts.firstOrNull()) "LATEST" else null, relativeDayText(post.published)?.uppercase()).joinToString("  ·  "), false)
-            Text(post.title, style = OneConfigTheme.current.typography.body.copy(fontSize = 28.sp, fontWeight = FontWeight.Medium), maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (post.summary.isNotEmpty()) Text(post.summary, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Normal), maxLines = 3, overflow = TextOverflow.Ellipsis)
+            Text(post.title, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 28.sp, fontWeight = FontWeight.Medium), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (post.summary.isNotEmpty()) Text(post.summary, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Normal), maxLines = 3, overflow = TextOverflow.Ellipsis)
             Box(Modifier.padding(top = 6.dp)) {
                 TextButton(text = "Read on the blog", icon = LINK_ICON, onClick = { NewsFeed.open(post) }, style = ControlStyle.Primary, size = ControlSize.Large)
             }
@@ -139,15 +139,15 @@ private fun PostRow(post: NewsPost, selected: Boolean, onClick: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
-            .selectableRow(selected, onClick, post.title, OneConfigTheme.shape(12.dp))
+            .selectableRow(selected, onClick, post.title, TGOneConfigTheme.shape(12.dp))
             .padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        NewsCover(post, Modifier.size(ThumbWidth, ThumbHeight).clip(OneConfigTheme.shape(8.dp)), ThumbHeight)
+        NewsCover(post, Modifier.size(ThumbWidth, ThumbHeight).clip(TGOneConfigTheme.shape(8.dp)), ThumbHeight)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(post.title, color = SelectionDefaults.itemContentColor(selected), style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 2, overflow = TextOverflow.Ellipsis)
-            relativeDayText(post.published)?.let { Text(it, color = SelectionDefaults.itemSecondaryColor(selected, rest = OneConfigTheme.current.mutedText), style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
+            Text(post.title, color = SelectionDefaults.itemContentColor(selected), style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            relativeDayText(post.published)?.let { Text(it, color = SelectionDefaults.itemSecondaryColor(selected, rest = TGOneConfigTheme.current.mutedText), style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
         }
     }
 }

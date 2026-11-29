@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.pausescreen
 
@@ -38,14 +38,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import net.minecraft.client.Minecraft
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.BadgeTone
 import org.tg.tgoneconfig.api.ui.v1.components.ButtonDefaults
 import org.tg.tgoneconfig.api.ui.v1.components.Divider
 import org.tg.tgoneconfig.api.ui.v1.components.StatusDot
 import org.tg.tgoneconfig.api.ui.v1.components.KeyCap
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusPauseConfig
 import org.tg.tgpolyplus.client.gui.SocialTextPrimary
 import org.tg.tgpolyplus.client.gui.lobbyshell.InviteButton
@@ -91,7 +91,7 @@ internal fun BoxScope.QuickDockScreen(screen: TGLauncherPauseScreen, narrow: Boo
     val party by PartyRepository.party.collectAsState()
     val groups by GroupsRepository.groups.collectAsState()
     val invites by PartyRepository.incomingInvites.collectAsState()
-    Box(Modifier.fillMaxSize().notFocusable().oneConfigClickable(null, { if (screen.moreOpen) screen.moreOpen = false else screen.resume() }, indication = false, pointerIcon = null))
+    Box(Modifier.fillMaxSize().notFocusable().tgOneConfigClickable(null, { if (screen.moreOpen) screen.moreOpen = false else screen.resume() }, indication = false, pointerIcon = null))
     Column(
         Modifier
             .align(Alignment.BottomCenter)
@@ -114,7 +114,7 @@ internal fun BoxScope.QuickDockScreen(screen: TGLauncherPauseScreen, narrow: Boo
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             KeyCap("Esc")
-            Text("or click anywhere to resume", color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text("or click anywhere to resume", color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             Divider(Modifier.height(14.dp), vertical = true)
             PauseStateLine(state)
         }
@@ -215,8 +215,8 @@ private fun DockRule() {
 
 @Composable
 private fun DockResume(screen: TGLauncherPauseScreen, where: String, narrow: Boolean) {
-    val shape = OneConfigTheme.shape(12.dp)
-    val ink = OneConfigTheme.current.accentTextColor
+    val shape = TGOneConfigTheme.shape(12.dp)
+    val ink = TGOneConfigTheme.current.accentTextColor
     Column(
         Modifier
             .padding(horizontal = 4.dp)
@@ -224,13 +224,13 @@ private fun DockResume(screen: TGLauncherPauseScreen, where: String, narrow: Boo
             .height(56.dp)
             .onGloballyPositioned { screen.resumeBounds = it.boundsInRoot() }
             .clip(shape)
-            .background(OneConfigTheme.accent)
-            .oneConfigClickable("Resume", screen::resume, shape = shape, recipe = ButtonDefaults.Lift),
+            .background(TGOneConfigTheme.accent)
+            .tgOneConfigClickable("Resume", screen::resume, shape = shape, recipe = ButtonDefaults.Lift),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(1.dp, Alignment.CenterVertically),
     ) {
-        Text("Resume", color = ink, style = OneConfigTheme.current.typography.title.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-        Text(where, color = ink.copy(alpha = 0.8f), style = OneConfigTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text("Resume", color = ink, style = TGOneConfigTheme.current.typography.title.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(where, color = ink.copy(alpha = 0.8f), style = TGOneConfigTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }
 
@@ -266,19 +266,19 @@ private fun DockTile(
     val interaction = hoverState.interactionSource
     val hovered = hoverState.hovered
     val live = enabled && onClick != null
-    val disabledAlpha = OneConfigTheme.current.disabledAlpha
+    val disabledAlpha = TGOneConfigTheme.current.disabledAlpha
     Box(
         Modifier
             .then(if (width != null) Modifier.width(width) else Modifier.widthIn(min = DOCK_ITEM_WIDTH))
             .height(DOCK_ITEM_HEIGHT)
-            .rowFrame(false, hovered && live, OneConfigTheme.shape(12.dp))
+            .rowFrame(false, hovered && live, TGOneConfigTheme.shape(12.dp))
             .graphicsLayer { alpha = if (enabled) 1f else disabledAlpha }
             .hoverable(interaction)
-            .then(if (live && onClick != null) Modifier.oneConfigClickable(label, onClick, indication = false, interactionSource = interaction) else Modifier),
+            .then(if (live && onClick != null) Modifier.tgOneConfigClickable(label, onClick, indication = false, interactionSource = interaction) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
         content(hovered)
-        if (active) Box(Modifier.align(Alignment.BottomCenter).width(18.dp).height(2.dp).background(OneConfigTheme.accent))
+        if (active) Box(Modifier.align(Alignment.BottomCenter).width(18.dp).height(2.dp).background(TGOneConfigTheme.accent))
     }
 }
 
@@ -286,6 +286,6 @@ private fun DockTile(
 private fun DockGlyphLabel(label: String, highlighted: Boolean, glyph: @Composable () -> Unit) {
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) {
         glyph()
-        Text(label, color = if (highlighted) SocialTextPrimary else OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(label, color = if (highlighted) SocialTextPrimary else TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }

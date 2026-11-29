@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.IntSize
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.Screen
 import org.apache.logging.log4j.LogManager
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.polyfrost.compose.minecraft.canvas.InlinePolyCanvas
 import org.polyfrost.compose.backend.PolyCanvas
 import org.polyfrost.compose.backend.asComposeImageBitmap
@@ -228,7 +228,7 @@ object PauseMenuPanel {
 
     private fun openHostWorld(from: Screen) = SocialOverlay.openHostCurrentWorld(from)
 
-    private fun openSettings() = TGPolyPlusOneConfigIntegration.openSettings()
+    private fun openSettings() = TGPolyPlusTGOneConfigIntegration.openSettings()
 
     private val layouts = WeakHashMap<Screen, Layout>()
     private val icons = WeakHashMap<Screen, List<ButtonIcon>>()

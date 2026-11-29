@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
@@ -19,7 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ScrollContainer
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
@@ -33,7 +33,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TextField
 import org.tg.tgoneconfig.api.ui.v1.components.selectableRow
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.network.http.responses.Friend
 import org.tg.tgpolyplus.client.social.PlayerNamesRepository
 
@@ -89,9 +89,9 @@ internal fun CreateGroupDialog(friends: List<Friend>, onCreate: (name: String, m
                         ) {
                             SocialAvatar(friend.player, 26.dp)
                             val ink = SelectionDefaults.itemContentColor(checked)
-                            Text(displayName, modifier = Modifier.weight(1f), color = ink, style = OneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Normal))
+                            Text(displayName, modifier = Modifier.weight(1f), color = ink, style = TGOneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Normal))
                             if (checked) {
-                                ThemedIcon(SOCIAL_ASSETS + "check.svg", if (SelectionDefaults.itemStyle == ItemSelectionStyle.Accent) ink else OneConfigTheme.accent, 16.dp)
+                                ThemedIcon(SOCIAL_ASSETS + "check.svg", if (SelectionDefaults.itemStyle == ItemSelectionStyle.Accent) ink else TGOneConfigTheme.accent, 16.dp)
                             }
                         }
                     }

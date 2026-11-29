@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
@@ -13,9 +13,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.PlayerHead
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import java.util.UUID
 
 @Composable
@@ -26,7 +26,7 @@ internal fun SocialAvatar(playerId: String, size: Dp, modifier: Modifier = Modif
         size = size,
         modifier = modifier,
         name = if (uuid == null) playerId else null,
-        shape = OneConfigTheme.shape(size / 4),
+        shape = TGOneConfigTheme.shape(size / 4),
         contentDescription = null,
     )
 }
@@ -44,7 +44,7 @@ private fun parsePlayerUuid(id: String): UUID? {
 
 @Composable
 internal fun SocialGroupAvatar(memberIds: List<String>, size: Dp, modifier: Modifier = Modifier, ringColor: Color = SocialCardBackground, grid: Boolean = false) {
-    val shape = OneConfigTheme.shape(size / 4)
+    val shape = TGOneConfigTheme.shape(size / 4)
     val shown = memberIds.take(4)
 
     if (shown.size <= 1) {

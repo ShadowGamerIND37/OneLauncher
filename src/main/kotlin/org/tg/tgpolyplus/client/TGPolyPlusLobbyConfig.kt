@@ -6,7 +6,7 @@ import org.tg.tgoneconfig.api.config.v1.annotations.Dropdown
 import org.tg.tgoneconfig.api.config.v1.annotations.Include
 import org.tg.tgoneconfig.api.config.v1.annotations.Slider
 import org.tg.tgoneconfig.api.config.v1.annotations.Switch
-import org.tg.tgoneconfig.internal.OneConfigConfig
+import org.tg.tgoneconfig.internal.TGOneConfigConfig
 import org.tg.tgpolyplus.TGPolyPlusConstants
 import org.tg.tgpolyplus.client.gui.widgets.WidgetMigration
 import org.tg.tgpolyplus.client.lobby.LobbyCaptureFrequency
@@ -83,7 +83,7 @@ object TGPolyPlusLobbyConfig : Config(
     @JvmStatic
     @Switch(
         title = "Mute Lobby Music",
-        description = "Silence the lobby music and OneConfig's ambience without changing your track or volume.",
+        description = "Silence the lobby music and TG OneConfig's ambience without changing your track or volume.",
     )
     var lobbyMusicMuted = false
 
@@ -97,7 +97,7 @@ object TGPolyPlusLobbyConfig : Config(
     @JvmStatic
     @Switch(
         title = "Mute During Media",
-        description = "Fade out the lobby music and OneConfig's ambience while music or a video plays on your computer.",
+        description = "Fade out the lobby music and TG OneConfig's ambience while music or a video plays on your computer.",
     )
     var muteAmbienceDuringMedia = true
 
@@ -172,8 +172,8 @@ object TGPolyPlusLobbyConfig : Config(
     }
 
     fun inheritMusicVolume() {
-        if (lobbyMusicVolumeInherited || OneConfigConfig.INSTANCE?.getTree() == null) return
-        lobbyMusicVolume = if (OneConfigConfig.enableUIAmbience) OneConfigConfig.uiAmbienceVolume.coerceIn(0f, 100f) else 0f
+        if (lobbyMusicVolumeInherited || TGOneConfigConfig.INSTANCE?.getTree() == null) return
+        lobbyMusicVolume = if (TGOneConfigConfig.enableUIAmbience) TGOneConfigConfig.uiAmbienceVolume.coerceIn(0f, 100f) else 0f
         lobbyMusicVolumeInherited = true
         save()
     }

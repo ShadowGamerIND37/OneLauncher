@@ -9,10 +9,10 @@ import net.minecraft.client.gui.screens.Screen
 import net.fabricmc.loader.api.FabricLoader
 import org.tg.tgoneconfig.api.config.v1.ConfigManager
 import org.tg.tgoneconfig.api.config.v1.Tree
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
-import org.tg.tgoneconfig.api.ui.v1.OneConfigUI
-import org.tg.tgoneconfig.api.ui.v1.page.OneConfigDestination
-import org.tg.tgoneconfig.api.ui.v1.page.OneConfigPages
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.TGOneConfigUI
+import org.tg.tgoneconfig.api.ui.v1.page.TGOneConfigDestination
+import org.tg.tgoneconfig.api.ui.v1.page.TGOneConfigPages
 import org.tg.tgpolyplus.TGPolyPlusConstants
 import org.tg.tgpolyplus.client.gui.SOCIAL_ASSETS
 import org.tg.tgpolyplus.client.gui.screens.packs.PackSettingsPages
@@ -157,7 +157,7 @@ internal object SettingsPages {
     }
 }
 
-@OptIn(ExperimentalOneConfigUiApi::class)
+@OptIn(ExperimentalTGOneConfigUiApi::class)
 internal object TGLauncherConfigs {
     private const val MAIN = TGPolyPlusConstants.ID + ".json"
     private const val PREFIX = TGPolyPlusConstants.ID + "-"
@@ -188,7 +188,7 @@ internal object TGLauncherConfigs {
         return tree.getMetadata<Any?>("hidden").let { it == null || it == false }
     }
 
-    private fun open(id: String) = OneConfigUI.open(OneConfigDestination.ModConfig(OneConfigPages.modConfig(id)))
+    private fun open(id: String) = TGOneConfigUI.open(TGOneConfigDestination.ModConfig(TGOneConfigPages.modConfig(id)))
 
     private fun label(tree: Tree): String {
         if (tree.id == MAIN) return "General"

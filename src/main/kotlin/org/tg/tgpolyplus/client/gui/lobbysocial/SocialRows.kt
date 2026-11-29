@@ -1,9 +1,9 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbysocial
 
 import androidx.compose.ui.text.style.TextOverflow
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,7 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.tg.tgoneconfig.api.ui.v1.components.Text
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.IconButton
@@ -67,7 +67,7 @@ internal fun ReplyFilterButton(filter: SpecialChatResponses.Filter, scanning: Bo
         onClick = onClick,
         modifier = Modifier.size(34.dp),
         selected = active,
-        tint = if (active) OneConfigTheme.current.accentTextColor else SocialTextPrimary,
+        tint = if (active) TGOneConfigTheme.current.accentTextColor else SocialTextPrimary,
         tooltipPlacement = TooltipPlacement.BelowStart,
     )
 }
@@ -96,7 +96,7 @@ internal fun ThreadList(state: SocialPageState, list: SocialListState, snapshot:
         FillWhenEmpty(paging)
         if (LocalSocialLook.current.narrowLists) {
             Box(modifier, contentAlignment = Alignment.Center) {
-                Text(list.emptyTitle(snapshot), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.body)
+                Text(list.emptyTitle(snapshot), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.body)
             }
         } else {
             EmptyState(list.emptyTitle(snapshot), modifier)
@@ -113,14 +113,14 @@ internal fun ThreadList(state: SocialPageState, list: SocialListState, snapshot:
 @Composable
 internal fun ThreadRow(thread: SocialThread, selected: Boolean, menu: () -> List<MenuAction> = { emptyList() }, onClick: () -> Unit) {
     val narrow = LocalSocialLook.current.narrowLists
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val inkDot = socialRowFilled(selected)
     val ink = SelectionDefaults.itemContentColor(inkDot, ItemSelectionStyle.Accent)
     val muted = SelectionDefaults.itemSecondaryColor(inkDot, ItemSelectionStyle.Accent, theme.mutedText)
     val dot: @Composable () -> Unit = {
         if (thread.unread) {
             val base = Modifier.size(8.dp).clip(theme.circleShape)
-            Box(if (inkDot) base.background(ink) else base.background(OneConfigTheme.accent))
+            Box(if (inkDot) base.background(ink) else base.background(TGOneConfigTheme.accent))
         }
     }
     Row(
@@ -136,8 +136,8 @@ internal fun ThreadRow(thread: SocialThread, selected: Boolean, menu: () -> List
         ThreadFace(thread, 38.dp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(thread.title, modifier = Modifier.weight(1f), color = ink, style = OneConfigTheme.current.typography.body.copy(fontSize = if (narrow) 16.sp else 14.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                threadTime(thread)?.let { Text(it, color = muted, style = OneConfigTheme.current.typography.body.copy(fontSize = if (narrow) 12.sp else 11.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
+                Text(thread.title, modifier = Modifier.weight(1f), color = ink, style = TGOneConfigTheme.current.typography.body.copy(fontSize = if (narrow) 16.sp else 14.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                threadTime(thread)?.let { Text(it, color = muted, style = TGOneConfigTheme.current.typography.body.copy(fontSize = if (narrow) 12.sp else 11.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
                 if (!narrow) dot()
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -177,7 +177,7 @@ internal fun RosterRow(state: SocialPageState, person: SocialPerson) {
     val hover = rememberHoverState()
     val selected = state.selected == person.id
     val narrow = LocalSocialLook.current.narrowLists
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Row(
         socialHover(person.name)
             .fillMaxWidth()
@@ -195,13 +195,13 @@ internal fun RosterRow(state: SocialPageState, person: SocialPerson) {
         if (narrow) {
             PersonHead(person, 38.dp)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(person.name, color = nameInk, style = OneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                Text(person.status, color = muted, style = OneConfigTheme.current.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(person.name, color = nameInk, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(person.status, color = muted, style = TGOneConfigTheme.current.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             }
         } else {
             PersonHead(person, 32.dp)
-            Text(person.name, modifier = Modifier.width(NameColumn), color = nameInk, style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-            Text(person.status, modifier = Modifier.weight(1f), color = muted, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(person.name, modifier = Modifier.width(NameColumn), color = nameInk, style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(person.status, modifier = Modifier.weight(1f), color = muted, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
         if (hover.hovered || selected) RowActions(state, person, SelectionDefaults.itemContentColor(filled, ItemSelectionStyle.Accent))
     }
@@ -236,8 +236,8 @@ internal fun RequestList(state: SocialPageState, snapshot: SocialSnapshot, modif
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 PersonHead(request.person, 32.dp)
-                Text(request.person.name, modifier = Modifier.width(NameColumn), style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                Text(if (request.incoming) "Wants to be friends" else "Request sent", modifier = Modifier.weight(1f), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(request.person.name, modifier = Modifier.width(NameColumn), style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(if (request.incoming) "Wants to be friends" else "Request sent", modifier = Modifier.weight(1f), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 RequestActions(state, request)
             }
         }
@@ -283,7 +283,7 @@ internal fun BlockedList(state: SocialPageState, snapshot: SocialSnapshot, modif
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 PersonHead(person, 32.dp)
-                Text(person.name, modifier = Modifier.weight(1f), style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(person.name, modifier = Modifier.weight(1f), style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 blockedMenuItems(state, person).forEach { TextButton(text = it.label, onClick = it.onClick, modifier = Modifier, size = ControlSize.Large) }
             }
         }
@@ -299,8 +299,8 @@ internal fun InboxLine(item: InboxItem) {
     ) {
         PersonHead(item.person, 32.dp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(item.title, style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-            Text(item.detail, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(item.title, style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(item.detail, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
         item.acceptLabel?.let { label ->
             IconButton(
@@ -312,6 +312,6 @@ internal fun InboxLine(item: InboxItem) {
                 tooltipPlacement = TooltipPlacement.BelowStart,
             )
         }
-        IconButton(icon = LobbyIcons.CLOSE, contentDescription = item.dismissLabel, onClick = item.dismiss, modifier = Modifier.size(34.dp), tint = OneConfigTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
+        IconButton(icon = LobbyIcons.CLOSE, contentDescription = item.dismissLabel, onClick = item.dismiss, modifier = Modifier.size(34.dp), tint = TGOneConfigTheme.current.textColor, tooltipPlacement = TooltipPlacement.BelowStart)
     }
 }

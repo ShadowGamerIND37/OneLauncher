@@ -1,10 +1,10 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
 import org.tg.tgpolyplus.client.gui.SocialDangerText
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgoneconfig.api.ui.v1.components.ScrollContainer
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
@@ -28,12 +28,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import net.minecraft.client.multiplayer.ServerData
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.MenuList
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.contextMenu
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.reorderAutoScroll
 import org.tg.tgoneconfig.api.ui.v1.components.reorderContainer
 import org.tg.tgoneconfig.api.ui.v1.components.reorderOverlay
@@ -139,14 +139,14 @@ internal fun ServerRow(lobby: LobbyShell, entry: ServerEntry, canReorder: Boolea
             .height(RowHeight)
             .contextMenu { serverMenuItems(lobby, entry, canReorder, vertical = true, onDelete = onDelete, folders = true) }
             .hoverable(hover.interactionSource)
-            .oneConfigClickable(
+            .tgOneConfigClickable(
                 "${data.shownName}, ${serverPlayers(data)}",
                 {
                     doubleClick()
                     lobby.select(data)
                 },
                 selected = selected.takeIf { it },
-                shape = OneConfigTheme.shape(16.dp),
+                shape = TGOneConfigTheme.shape(16.dp),
             )
             .then(drag)
             .cardFrame(selected, hover.hovered)
@@ -158,16 +158,16 @@ internal fun ServerRow(lobby: LobbyShell, entry: ServerEntry, canReorder: Boolea
         ServerIcon(data, revision, RowIcon)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(data.shownName, Modifier.weight(1f, fill = false), style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(data.shownName, Modifier.weight(1f, fill = false), style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 if (servers.isPinned(data)) PinnedMark()
                 if (data.state() == ServerData.State.INCOMPATIBLE) DangerTag("Incompatible".uppercase())
             }
             MotdText(entry, revision)
         }
         PlayerSampleTooltip(data, Modifier.width(PlayersWidth)) {
-            Text(serverPlayers(data), color = if (failed) SocialDangerText else OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(serverPlayers(data), color = if (failed) SocialDangerText else TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
-        Text(serverPing(data), Modifier.width(PingWidth), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(serverPing(data), Modifier.width(PingWidth), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         TextButton(text = "Join", onClick = { lobby.join(data) }, size = ControlSize.Large, style = ControlStyle.Primary)
         ServerMoreMenu(lobby, entry, canReorder, onDelete)
     }
@@ -201,7 +201,7 @@ internal fun GroupedServerList(lobby: LobbyShell, slots: List<ServerSlot>, canMo
 @Composable
 internal fun FolderHeader(servers: LobbyServers, slot: FolderSlot, modifier: Modifier = Modifier) {
     val hover = rememberHoverState()
-    val shape = OneConfigTheme.shape(12.dp)
+    val shape = TGOneConfigTheme.shape(12.dp)
     val count = if (slot.count == 1) "1 server" else "${slot.count} servers"
     Row(
         modifier
@@ -209,7 +209,7 @@ internal fun FolderHeader(servers: LobbyServers, slot: FolderSlot, modifier: Mod
             .height(FolderHeaderHeight)
             .contextMenu { folderMenuItems(servers, slot) }
             .hoverable(hover.interactionSource)
-            .oneConfigClickable(
+            .tgOneConfigClickable(
                 "${slot.folder}, $count, ${if (slot.collapsed) "collapsed" else "expanded"}",
                 { servers.toggleFolder(slot.folder) },
                 shape = shape,
@@ -219,11 +219,11 @@ internal fun FolderHeader(servers: LobbyServers, slot: FolderSlot, modifier: Mod
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        LobbyIcon(CHEVRON, OneConfigTheme.current.mutedText, 16.dp, Modifier.rotate(if (slot.collapsed) 0f else 90f))
+        LobbyIcon(CHEVRON, TGOneConfigTheme.current.mutedText, 16.dp, Modifier.rotate(if (slot.collapsed) 0f else 90f))
         ThemedIcon(FOLDER_ICON, SocialTextPrimary, 18.dp)
         Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(slot.folder, Modifier.weight(1f, fill = false), style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-            Text(slot.count.toString(), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, softWrap = false)
+            Text(slot.folder, Modifier.weight(1f, fill = false), style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(slot.count.toString(), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, softWrap = false)
         }
         NavPopupButton(LobbyIcons.MORE, "Folder options", gap = MORE_MENU_GAP) { close ->
             LobbyUserTheme { MenuList(folderMenuItems(servers, slot), close) }
@@ -237,14 +237,14 @@ internal fun GroupHeader(slot: GroupSlot, modifier: Modifier = Modifier) {
         modifier
             .fillMaxWidth()
             .height(FolderHeaderHeight)
-            .rowFrame(false, false, OneConfigTheme.shape(12.dp))
+            .rowFrame(false, false, TGOneConfigTheme.shape(12.dp))
             .padding(start = GroupHeaderInset, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         ThemedIcon(SERVERS_GROUP_ICON, SocialTextPrimary, 18.dp)
-        Text(slot.label, style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, softWrap = false)
-        Text(slot.count.toString(), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, softWrap = false)
+        Text(slot.label, style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, softWrap = false)
+        Text(slot.count.toString(), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, softWrap = false)
     }
 }
 
@@ -259,7 +259,7 @@ private val GroupHeaderInset = 36.dp
 @Composable
 internal fun RealmsHeader(lobby: LobbyShell, count: Int, modifier: Modifier = Modifier) {
     val hover = rememberHoverState()
-    val shape = OneConfigTheme.shape(12.dp)
+    val shape = TGOneConfigTheme.shape(12.dp)
     val collapsed = LobbyRealms.collapsed
     val invites = LobbyRealms.invites
     val problem = LobbyRealms.problem
@@ -272,25 +272,25 @@ internal fun RealmsHeader(lobby: LobbyShell, count: Int, modifier: Modifier = Mo
                 .height(FolderHeaderHeight)
                 .contextMenu { realmsGroupMenuItems(lobby) }
                 .hoverable(hover.interactionSource)
-                .oneConfigClickable("Realms, $realms, ${if (collapsed) "collapsed" else "expanded"}", LobbyRealms::toggleCollapsed, shape = shape)
+                .tgOneConfigClickable("Realms, $realms, ${if (collapsed) "collapsed" else "expanded"}", LobbyRealms::toggleCollapsed, shape = shape)
                 .rowFrame(false, hover.hovered, shape)
                 .padding(start = 10.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            LobbyIcon(CHEVRON, OneConfigTheme.current.mutedText, 16.dp, Modifier.rotate(if (collapsed) 0f else 90f))
+            LobbyIcon(CHEVRON, TGOneConfigTheme.current.mutedText, 16.dp, Modifier.rotate(if (collapsed) 0f else 90f))
             ThemedIcon(REALM_ICON, SocialTextPrimary, 18.dp)
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Realms", style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, softWrap = false)
-                Text(count.toString(), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, softWrap = false)
+                Text("Realms", style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, softWrap = false)
+                Text(count.toString(), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, softWrap = false)
                 if (invites > 0) {
                     val label = if (invites == 1) "1 invite" else "$invites invites"
-                    Badge(label, Modifier.height(18.dp).oneConfigClickable("Open $label", lobby::openRealms), tone = BadgeTone.Accent)
+                    Badge(label, Modifier.height(18.dp).tgOneConfigClickable("Open $label", lobby::openRealms), tone = BadgeTone.Accent)
                 }
                 when {
                     !inlineStatus -> Unit
-                    problem != null -> Text(problem, Modifier.weight(1f, fill = false), color = SocialDangerText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                    LobbyRealms.loading -> Text("Refreshing...", Modifier.weight(1f, fill = false), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                    problem != null -> Text(problem, Modifier.weight(1f, fill = false), color = SocialDangerText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                    LobbyRealms.loading -> Text("Refreshing...", Modifier.weight(1f, fill = false), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 }
             }
             NavPopupButton(LobbyIcons.MORE, "Realms options", gap = MORE_MENU_GAP) { close ->
@@ -312,14 +312,14 @@ internal fun RealmRow(lobby: LobbyShell, realm: RealmEntry, modifier: Modifier =
             .height(RowHeight)
             .contextMenu { realmMenuItems(lobby, realm) }
             .hoverable(hover.interactionSource)
-            .oneConfigClickable(
+            .tgOneConfigClickable(
                 "${realm.name}, ${realm.status}",
                 {
                     doubleClick()
                     lobby.select(realm)
                 },
                 selected = selected.takeIf { it },
-                shape = OneConfigTheme.shape(16.dp),
+                shape = TGOneConfigTheme.shape(16.dp),
             )
             .cardFrame(selected, hover.hovered)
             .padding(horizontal = 10.dp),
@@ -329,21 +329,21 @@ internal fun RealmRow(lobby: LobbyShell, realm: RealmEntry, modifier: Modifier =
         RealmHead(realm, RowIcon)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(realm.name, Modifier.weight(1f, fill = false), style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(realm.name, Modifier.weight(1f, fill = false), style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 if (lobby.servers.isRealmPinned(realm.id)) PinnedMark()
                 RealmStatusBadge(realm)
             }
             val warning = realm.warning
             Text(
                 warning ?: realm.motd,
-                color = if (warning != null) SocialDangerText else OneConfigTheme.current.mutedText,
-                style = OneConfigTheme.current.typography.small,
+                color = if (warning != null) SocialDangerText else TGOneConfigTheme.current.mutedText,
+                style = TGOneConfigTheme.current.typography.small,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 softWrap = false,
             )
         }
-        Text(realm.detail, Modifier.width(PlayersWidth + PingWidth), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(realm.detail, Modifier.width(PlayersWidth + PingWidth), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         TextButton(text = if (realm.joinable) "Join" else "Open", onClick = { lobby.playRealm(realm) }, size = ControlSize.Large, style = ControlStyle.Primary)
         RealmMoreMenu(lobby, realm)
     }
@@ -361,8 +361,8 @@ internal fun SectionLabel(label: String, modifier: Modifier = Modifier) {
     Text(
         label,
         modifier.fillMaxWidth().padding(start = 10.dp, top = 6.dp),
-        color = OneConfigTheme.current.mutedText,
-        style = OneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium),
+        color = TGOneConfigTheme.current.mutedText,
+        style = TGOneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         softWrap = false,
@@ -391,7 +391,7 @@ internal fun PlayerSampleTooltip(data: ServerData, modifier: Modifier = Modifier
 
 @Composable
 private fun PlayerSampleBody(title: String?, sample: PlayerSample?) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val style = theme.typography.labelRegular
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         if (title != null) Text(title, color = theme.textColor, style = style.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
@@ -670,10 +670,10 @@ private suspend fun AwaitPointerEventScope.awaitDragSlop(pointer: PointerId, ori
 
 @Composable
 private fun Modifier.slotLift(drag: SlotDrag, key: String): Modifier {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val elevation by animateDpAsState(if (drag.dragging == key) SlotLiftElevation else 0.dp)
     if (!theme.shadowEnabled || elevation <= 0.dp) return this
-    return shadow(elevation, OneConfigTheme.shape(16.dp), clip = false, ambientColor = theme.shadowColor, spotColor = theme.shadowColor)
+    return shadow(elevation, TGOneConfigTheme.shape(16.dp), clip = false, ambientColor = theme.shadowColor, spotColor = theme.shadowColor)
 }
 
 @Composable
@@ -730,7 +730,7 @@ internal fun DraggableServerSlots(
                         }
                         is FolderSlot -> {
                             val target = drag.dropFolder == slot.folder
-                            FolderHeader(servers, slot, if (target) id.border(2.dp, OneConfigTheme.accent, OneConfigTheme.shape(12.dp)) else id)
+                            FolderHeader(servers, slot, if (target) id.border(2.dp, TGOneConfigTheme.accent, TGOneConfigTheme.shape(12.dp)) else id)
                         }
                         is SectionSlot -> SectionLabel(slot.label, id)
                         is GroupSlot -> GroupHeader(slot, id)

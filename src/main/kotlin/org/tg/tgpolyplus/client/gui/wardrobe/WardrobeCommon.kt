@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.wardrobe
 
@@ -12,11 +12,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
 import org.tg.tgoneconfig.api.ui.v1.components.Text
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 
 @Composable
 internal fun CardLabel(
@@ -31,7 +31,7 @@ internal fun CardLabel(
         Text(
             text,
             color = color,
-            style = OneConfigTheme.current.typography.body.copy(fontSize = fontSize, fontWeight = fontWeight),
+            style = TGOneConfigTheme.current.typography.body.copy(fontSize = fontSize, fontWeight = fontWeight),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             softWrap = true,

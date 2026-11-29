@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.pausescreen
 
@@ -22,9 +22,9 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupPositionProvider
 import net.minecraft.client.gui.screens.Screen
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgpolyplus.TGPolyPlusConstants
 import org.tg.tgpolyplus.client.gui.SocialTextPrimary
@@ -89,7 +89,7 @@ internal fun WidgetFace(
             .height(height)
             .background(if (lit) SocialTextPrimary.copy(alpha = WIDGET_HOVER_ALPHA) else Color.Transparent)
             .hoverable(interaction)
-            .then(if (onClick != null) Modifier.oneConfigClickable(label, onClick, indication = false, interactionSource = interaction, focusRing = false) else Modifier),
+            .then(if (onClick != null) Modifier.tgOneConfigClickable(label, onClick, indication = false, interactionSource = interaction, focusRing = false) else Modifier),
         contentAlignment = Alignment.CenterStart,
     ) {
         content(lit)

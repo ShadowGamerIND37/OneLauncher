@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.features
 
@@ -14,9 +14,9 @@ import net.minecraft.client.Minecraft
 import org.apache.logging.log4j.LogManager
 import org.tg.tgoneconfig.api.event.v1.eventHandler
 import org.tg.tgoneconfig.api.event.v1.events.TickEvent
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigUITheme
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigUITheme
 import org.tg.tgpolyplus.client.TGPolyPlusConfig
 import org.tg.tgpolyplus.client.gui.familyVariant
 import org.tg.tgpolyplus.client.gui.isGlassStyle
@@ -381,28 +381,28 @@ object OnboardingFeatures {
         *///?}
     }.getOrDefault(4).coerceAtLeast(1)
 
-    fun uiStyleOf(theme: OneConfigUITheme?): Int = when {
+    fun uiStyleOf(theme: TGOneConfigUITheme?): Int = when {
         theme == null -> UI_STYLE_POLYFROSTED
         theme.isMinecraftStyle -> UI_STYLE_MINECRAFT
         theme.isGlassStyle -> UI_STYLE_POLYGLASS
         else -> UI_STYLE_POLYFROSTED
     }
 
-    fun uiStyleTheme(style: Int, light: Boolean): OneConfigUITheme = when (style) {
-        UI_STYLE_MINECRAFT -> if (light) OneConfigTheme.MINECRAFT_LIGHT else OneConfigTheme.MINECRAFT_DARK
-        UI_STYLE_POLYGLASS -> if (light) OneConfigTheme.GLASS_LIGHT else OneConfigTheme.GLASS_DARK
-        else -> if (light) OneConfigTheme.POLYFROSTED_LIGHT else OneConfigTheme.POLYFROSTED_DARK
+    fun uiStyleTheme(style: Int, light: Boolean): TGOneConfigUITheme = when (style) {
+        UI_STYLE_MINECRAFT -> if (light) TGOneConfigTheme.MINECRAFT_LIGHT else TGOneConfigTheme.MINECRAFT_DARK
+        UI_STYLE_POLYGLASS -> if (light) TGOneConfigTheme.GLASS_LIGHT else TGOneConfigTheme.GLASS_DARK
+        else -> if (light) TGOneConfigTheme.POLYFROSTED_LIGHT else TGOneConfigTheme.POLYFROSTED_DARK
     }
 
     fun applyTheme(light: Boolean, style: Int) {
-        val active = OneConfigTheme.active
+        val active = TGOneConfigTheme.active
         if (active != null && uiStyleOf(active) == style && active.isLightTheme == light) return
         val sameFamily = active?.takeIf { uiStyleOf(it) == style }?.familyVariant(light)
-        OneConfigTheme.activate(sameFamily ?: uiStyleTheme(style, light))
+        TGOneConfigTheme.activate(sameFamily ?: uiStyleTheme(style, light))
     }
 
-    fun themeVariant(light: Boolean): OneConfigUITheme? {
-        val active = OneConfigTheme.active ?: return uiStyleTheme(UI_STYLE_POLYFROSTED, light)
+    fun themeVariant(light: Boolean): TGOneConfigUITheme? {
+        val active = TGOneConfigTheme.active ?: return uiStyleTheme(UI_STYLE_POLYFROSTED, light)
         return active.familyVariant(light)
     }
 

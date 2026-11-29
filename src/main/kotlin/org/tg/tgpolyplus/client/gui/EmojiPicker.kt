@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
@@ -36,7 +36,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.ControlDefaults
 import org.tg.tgoneconfig.api.ui.v1.components.EscapeCloses
@@ -44,11 +44,11 @@ import org.tg.tgoneconfig.api.ui.v1.components.Placement
 import org.tg.tgoneconfig.api.ui.v1.components.SearchField
 import org.tg.tgoneconfig.api.ui.v1.components.SectionHeader
 import org.tg.tgoneconfig.api.ui.v1.components.Text
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberAnchoredPosition
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.components.ScrollContainer
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.emoji.EmojiRecents
 import org.tg.tgpolyplus.client.emoji.EmojiRegistry
 import org.tg.tgpolyplus.client.gui.lobbyshell.popup
@@ -63,9 +63,9 @@ internal fun EmojiPickerButton(enabled: Boolean = true, onPick: (String) -> Unit
     if (!EmojiRegistry.enabled() || EmojiAtlas.bitmap == null) return
 
     var open by remember { mutableStateOf(false) }
-    val background by Motion.animateColorAsState(if (open) OneConfigTheme.accent.asSocialSelected else Color.Transparent)
+    val background by Motion.animateColorAsState(if (open) TGOneConfigTheme.accent.asSocialSelected else Color.Transparent)
     val buttonGlyph = remember { EmojiRegistry.resolve("smile") }
-    val disabledAlpha = OneConfigTheme.current.disabledAlpha
+    val disabledAlpha = TGOneConfigTheme.current.disabledAlpha
 
     Box {
         Box(
@@ -74,13 +74,13 @@ internal fun EmojiPickerButton(enabled: Boolean = true, onPick: (String) -> Unit
                 .graphicsLayer { alpha = if (enabled) 1f else disabledAlpha }
                 .clip(SocialFieldShape)
                 .background(background)
-                .oneConfigClickable("Emoji picker", { open = !open }, enabled = enabled, shape = SocialFieldShape, recipe = ControlDefaults.Media),
+                .tgOneConfigClickable("Emoji picker", { open = !open }, enabled = enabled, shape = SocialFieldShape, recipe = ControlDefaults.Media),
             contentAlignment = Alignment.Center,
         ) {
             if (buttonGlyph != null) {
                 EmojiGlyph(buttonGlyph, Modifier.size(18.dp))
             } else {
-                ThemedIcon(SOCIAL_ASSETS + "stars.svg", if (open) OneConfigTheme.accent else SocialTextSecondary, 16.dp)
+                ThemedIcon(SOCIAL_ASSETS + "stars.svg", if (open) TGOneConfigTheme.accent else SocialTextSecondary, 16.dp)
             }
         }
         if (open) {
@@ -129,7 +129,7 @@ private fun EmojiPickerPanel(onPick: (String) -> Unit) {
 
         if (results.isEmpty() && recents.isEmpty()) {
             Box(Modifier.fillMaxWidth().height(PickerGridHeight), contentAlignment = Alignment.Center) {
-                Text("No emoji match \"$query\"", color = SocialTextSecondary, style = OneConfigTheme.current.typography.small)
+                Text("No emoji match \"$query\"", color = SocialTextSecondary, style = TGOneConfigTheme.current.typography.small)
             }
         } else {
             val grid = rememberLazyGridState()
@@ -164,9 +164,9 @@ private fun EmojiPickerPanel(onPick: (String) -> Unit) {
             val preview = hovered
             if (preview != null) {
                 EmojiGlyph(preview.glyph, Modifier.size(16.dp))
-                Text(":${preview.alias}:", color = SocialTextSecondary, style = OneConfigTheme.current.typography.small, maxLines = 1, softWrap = false)
+                Text(":${preview.alias}:", color = SocialTextSecondary, style = TGOneConfigTheme.current.typography.small, maxLines = 1, softWrap = false)
             } else {
-                Text("Pick an emoji", color = SocialTextSecondary, style = OneConfigTheme.current.typography.small, maxLines = 1, softWrap = false)
+                Text("Pick an emoji", color = SocialTextSecondary, style = TGOneConfigTheme.current.typography.small, maxLines = 1, softWrap = false)
             }
         }
     }
@@ -185,7 +185,7 @@ private fun EmojiCell(
             .aspectRatio(1f)
             .clip(SocialFieldShape)
             .hoverable(hover.interactionSource)
-            .oneConfigClickable(":${entry.alias}:", onClick, shape = SocialFieldShape, recipe = ControlDefaults.Media),
+            .tgOneConfigClickable(":${entry.alias}:", onClick, shape = SocialFieldShape, recipe = ControlDefaults.Media),
         contentAlignment = Alignment.Center,
     ) {
         EmojiGlyph(entry.glyph, Modifier.fillMaxSize().padding(4.dp))

@@ -34,7 +34,7 @@ object VanillaMenuButton {
     }
 
     private fun optionsButton(screenWidth: Int): Button =
-        Button.builder(TGPolyPlusBadge.badgeIcon) { TGPolyPlusOneConfigIntegration.openTGLauncherSettings() }
+        Button.builder(TGPolyPlusBadge.badgeIcon) { TGPolyPlusTGOneConfigIntegration.openTGLauncherSettings() }
             .tooltip(Tooltip.create(Component.translatableWithFallback("tgpolyplus.options.tg launcher", "TG Launcher settings")))
             .bounds(screenWidth - SIZE - MARGIN, MARGIN, SIZE, SIZE)
             .build()
@@ -70,7 +70,7 @@ object VanillaMenuButton {
     @JvmStatic
     fun onLegacyOptionsButton(id: Int): Boolean {
         if (id != LEGACY_OPTIONS_BUTTON_ID) return false
-        TGPolyPlusOneConfigIntegration.openTGLauncherSettings()
+        TGPolyPlusTGOneConfigIntegration.openTGLauncherSettings()
         return true
     }
     *///?}

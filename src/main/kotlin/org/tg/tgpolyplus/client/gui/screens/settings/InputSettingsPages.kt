@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.screens.settings
 
@@ -31,7 +31,7 @@ import net.minecraft.client.gui.screens.Screen
 /*import net.minecraft.client.gui.screen.Screen
 *///?}
 import kotlinx.coroutines.delay
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.Badge
 import org.tg.tgoneconfig.api.ui.v1.components.BadgeTone
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
@@ -44,7 +44,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.selectableRow
 import org.tg.tgoneconfig.api.ui.v1.components.SelectionDefaults
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.lobbyshell.card
 
 private val TwoColumnWidth = 620.dp
@@ -155,7 +155,7 @@ private fun AccessibilityPage(parent: () -> Screen?) {
 
 @Composable
 private fun LanguagePage() {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val refresh = rememberRefresh()
     var revision by remember { mutableIntStateOf(0) }
     val current = remember(refresh, revision) { InputSettingsPlatform.currentLanguage() }

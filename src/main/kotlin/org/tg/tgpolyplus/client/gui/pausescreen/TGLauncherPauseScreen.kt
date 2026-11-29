@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.pausescreen
 
@@ -11,14 +11,14 @@ import androidx.compose.ui.geometry.Rect
 import com.mojang.blaze3d.platform.InputConstants
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.Screen
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.polyfrost.compose.host.BackStack
 import org.tg.tgoneconfig.api.ui.v1.components.ProvidePopupSounds
-import org.tg.tgoneconfig.api.ui.v1.OneConfigUI
-import org.tg.tgoneconfig.api.ui.v1.platform.OneConfigComposeScreen
+import org.tg.tgoneconfig.api.ui.v1.TGOneConfigUI
+import org.tg.tgoneconfig.api.ui.v1.platform.TGOneConfigComposeScreen
 import org.tg.tgpolyplus.compat.replay.ReplayProviders
 import org.tg.tgpolyplus.client.TGPolyPlusPauseConfig
-import org.tg.tgpolyplus.client.gui.TGPolyPlusOneConfigIntegration
+import org.tg.tgpolyplus.client.gui.TGPolyPlusTGOneConfigIntegration
 import org.tg.tgpolyplus.client.gui.screens.worldoptions.WorldOptions
 import org.tg.tgpolyplus.client.gui.screens.worldoptions.WorldOptionsPlatform
 import org.tg.tgpolyplus.client.social.SocialOverlay
@@ -52,7 +52,7 @@ class TGLauncherPauseScreen(
     private val style: PauseScreenStyle,
     customizing: Boolean = false,
     internal val fromVanilla: Boolean = false,
-) : OneConfigComposeScreen(previous = null, renderMode = OneConfigComposeScreen.RenderMode.Continuous) {
+) : TGOneConfigComposeScreen(previous = null, renderMode = TGOneConfigComposeScreen.RenderMode.Continuous) {
     internal val capture = PauseCapture(vanilla)
     internal val stepBack = style == PauseScreenStyle.STEP_BACK || style == PauseScreenStyle.STEP_BACK_FLAT
     internal val classic = style == PauseScreenStyle.CLASSIC
@@ -247,12 +247,12 @@ class TGLauncherPauseScreen(
 
     internal fun openSettings() {
         PauseRouter.holdPause()
-        TGPolyPlusOneConfigIntegration.openSettings()
+        TGPolyPlusTGOneConfigIntegration.openSettings()
     }
 
     internal fun openMods() {
         PauseRouter.holdPause()
-        TGPolyPlusOneConfigIntegration.openMods()
+        TGPolyPlusTGOneConfigIntegration.openMods()
     }
 
     internal val online: Boolean get() = PrivacyConsent.allowsOnlineServices()
@@ -287,7 +287,7 @@ object PauseRouter {
     }
 
     @JvmStatic
-    fun holdsPause(): Boolean = holding && OneConfigUI.isOneConfigScreen(ClientPlatform.currentScreen())
+    fun holdsPause(): Boolean = holding && TGOneConfigUI.isTGOneConfigScreen(ClientPlatform.currentScreen())
 
     fun openCustomize(from: Screen) {
         val pause = from as? PauseScreen ?: return
@@ -303,7 +303,7 @@ object PauseRouter {
         wardrobeReturn = from as? PauseScreen
         wardrobePlayer = PausePlatform.player()
         wardrobeAsShown = asShown
-        TGPolyPlusOneConfigIntegration.openCosmetics()
+        TGPolyPlusTGOneConfigIntegration.openCosmetics()
     }
 
     private fun takeWardrobeReturn(): Screen? {
@@ -313,7 +313,7 @@ object PauseRouter {
         wardrobeReturn = null
         wardrobePlayer = null
         wardrobeAsShown = false
-        if (!OneConfigUI.isOneConfigScreen(ClientPlatform.currentScreen())) return null
+        if (!TGOneConfigUI.isTGOneConfigScreen(ClientPlatform.currentScreen())) return null
         if (player == null || PausePlatform.player() !== player) return null
         if (asShown) classic = vanilla
         val next = replace(vanilla)

@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.gamesocial
 
@@ -27,9 +27,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.Text
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.CompactStatusPicker
 import org.tg.tgpolyplus.client.gui.SOCIAL_ASSETS
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
@@ -171,9 +171,9 @@ internal fun SelfHeader(
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Inset)) {
         PersonHead(self, 40.dp)
         Column(Modifier.weight(1f).padding(start = 2.dp)) {
-            Text(name, style = OneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(name, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             if (reconnecting) {
-                Text("Reconnecting", color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text("Reconnecting", color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             } else {
                 CompactStatusPicker()
             }
@@ -185,7 +185,7 @@ internal fun SelfHeader(
             contentDescription = "Close",
             onClick = onClose,
             modifier = Modifier.size(34.dp),
-            tint = OneConfigTheme.current.textColor,
+            tint = TGOneConfigTheme.current.textColor,
             tooltipPlacement = TooltipPlacement.BelowStart,
         )
     }
@@ -215,7 +215,7 @@ private fun PinnedChip(
     onClick: (() -> Unit)? = null,
     face: @Composable () -> Unit,
 ) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Row(
         modifier
             .height(ChipHeight)
@@ -229,11 +229,11 @@ private fun PinnedChip(
     ) {
         face()
         val filled = socialRowFilled(selected)
-        Text(title, color = SelectionDefaults.itemContentColor(filled, ItemSelectionStyle.Accent), style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-        detail?.let { Text(it, modifier = Modifier.weight(1f), color = SelectionDefaults.itemSecondaryColor(filled, ItemSelectionStyle.Accent, theme.mutedText), style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
+        Text(title, color = SelectionDefaults.itemContentColor(filled, ItemSelectionStyle.Accent), style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        detail?.let { Text(it, modifier = Modifier.weight(1f), color = SelectionDefaults.itemSecondaryColor(filled, ItemSelectionStyle.Accent, theme.mutedText), style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
         if (unread) {
             val dot = Modifier.size(Inset).clip(theme.circleShape)
-            Box(if (filled) dot.background(SelectionDefaults.itemContentColor(true, ItemSelectionStyle.Accent)) else dot.background(OneConfigTheme.accent))
+            Box(if (filled) dot.background(SelectionDefaults.itemContentColor(true, ItemSelectionStyle.Accent)) else dot.background(TGOneConfigTheme.accent))
         }
     }
 }
@@ -260,7 +260,7 @@ private fun PartyChip(window: SocialWindowState, snapshot: SocialSnapshot, modif
             onClick = { if (party == null) picking = !picking else window.showParty() },
             face = {
                 if (party == null) {
-                    ThemedIcon(SOCIAL_ASSETS + "users-01.svg", OneConfigTheme.current.mutedText, 16.dp)
+                    ThemedIcon(SOCIAL_ASSETS + "users-01.svg", TGOneConfigTheme.current.mutedText, 16.dp)
                 } else {
                     SocialGroupAvatar(party.members.map { it.player }, ChipFace, ringColor = Color.Transparent, grid = true)
                 }
@@ -291,7 +291,7 @@ private fun WorldChip(window: SocialWindowState, snapshot: SocialSnapshot, modif
         modifier = modifier,
         selected = window.view == WindowView.World,
         onClick = { window.showWorld() },
-        face = { ThemedIcon(SOCIAL_ASSETS + "globe-01.svg", OneConfigTheme.current.mutedText, 16.dp) },
+        face = { ThemedIcon(SOCIAL_ASSETS + "globe-01.svg", TGOneConfigTheme.current.mutedText, 16.dp) },
     )
 }
 

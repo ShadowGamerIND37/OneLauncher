@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.widgets
 
@@ -28,11 +28,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ProgressBar
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.pausescreen.Artwork
 import org.tg.tgpolyplus.client.gui.pausescreen.MENU_HINT
 import org.tg.tgpolyplus.client.gui.pausescreen.MediaGlyph
@@ -90,9 +90,9 @@ object MediaCardWidget : ShellWidget {
 private fun MediaCard(reduced: Boolean) {
     val track = rememberMediaTrack()
     val tone = rememberTone(track)
-    val accent = vivid(tone.accent, OneConfigTheme.accent)
+    val accent = vivid(tone.accent, TGOneConfigTheme.accent)
     val hover = rememberHoverState()
-    val shape = OneConfigTheme.shape(CARD_RADIUS)
+    val shape = TGOneConfigTheme.shape(CARD_RADIUS)
     MediaMenuHinted(MENU_HINT, Modifier.fillMaxWidth().height(WidgetSize.CARD.height)) {
         Box(Modifier.fillMaxSize().clip(shape).hoverable(hover.interactionSource).learnsMenu()) {
             PanelWash(tone)
@@ -102,8 +102,8 @@ private fun MediaCard(reduced: Boolean) {
                     Spacer(Modifier.width(INNER_GAP))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                         if (track == null) {
-                            Text("Nothing playing", color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.body.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                            Text("Play something in another app", color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.body.copy(fontSize = 12.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            Text("Nothing playing", color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                            Text("Play something in another app", color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 12.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                         } else {
                             Title(track.displayTitle, 14.sp, hover.hovered && !reduced)
                             MetaLine(track, accent, reduced)
@@ -127,7 +127,7 @@ private fun MediaCard(reduced: Boolean) {
 private fun MetaLine(track: PauseMediaTrack, accent: Color, reduced: Boolean) {
     val meta = listOf(track.artist.trim(), track.playerName).filter { it.isNotBlank() }.distinct().joinToString(META_SEPARATOR)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        if (meta.isNotEmpty()) Text(meta, Modifier.weight(1f, fill = false), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.body.copy(fontSize = 12.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        if (meta.isNotEmpty()) Text(meta, Modifier.weight(1f, fill = false), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 12.sp), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         if (track.playing) Equalizer(accent, reduced)
     }
 }
@@ -144,7 +144,7 @@ private fun Equalizer(color: Color, reduced: Boolean) {
 
 @Composable
 private fun Progress(track: PauseMediaTrack?, accent: Color, modifier: Modifier) {
-    val muted = OneConfigTheme.current.mutedText
+    val muted = TGOneConfigTheme.current.mutedText
     if (track == null) {
         Row(modifier, verticalAlignment = Alignment.CenterVertically) {
             TabularLabel(mediaClock(0L), 10.sp, muted, FontWeight.Normal)

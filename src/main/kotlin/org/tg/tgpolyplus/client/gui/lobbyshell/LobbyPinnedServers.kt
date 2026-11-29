@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
@@ -48,7 +48,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.MenuAction
 import org.tg.tgoneconfig.api.ui.v1.components.Text
@@ -56,11 +56,11 @@ import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
 import org.tg.tgoneconfig.api.ui.v1.components.UiSound
 import org.tg.tgoneconfig.api.ui.v1.components.contextMenu
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.playUiSound
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.components.withItemMoved
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusRecentServers
 import org.tg.tgpolyplus.client.RecentServer
 import org.tg.tgpolyplus.client.gui.ThemedIcon
@@ -271,10 +271,10 @@ private suspend fun AwaitPointerEventScope.awaitSlop(pointer: PointerId, origin:
 
 @Composable
 private fun Modifier.chipLift(reorder: ChipReorder, id: String): Modifier {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val elevation by animateDpAsState(if (reorder.dragging == id) LiftElevation else 0.dp)
     if (!theme.shadowEnabled || elevation <= 0.dp) return this
-    return shadow(elevation, OneConfigTheme.shape(ChipRadius), clip = false, ambientColor = theme.shadowColor, spotColor = theme.shadowColor)
+    return shadow(elevation, TGOneConfigTheme.shape(ChipRadius), clip = false, ambientColor = theme.shadowColor, spotColor = theme.shadowColor)
 }
 
 private sealed interface PinChip {
@@ -345,7 +345,7 @@ private fun PinnedChip(lobby: LobbyShell, entry: ServerEntry, index: Int, count:
                 .cardFrame(false, hover.hovered || reorder.dragging == id)
                 .contextMenu { pinnedMenuItems(lobby, entry, index, count) }
                 .hoverable(hover.interactionSource)
-                .oneConfigClickable("Join $name", {
+                .tgOneConfigClickable("Join $name", {
                     if (reorder.dragged == id) reorder.dragged = null else lobby.join(data)
                 })
                 .then(drag)
@@ -354,7 +354,7 @@ private fun PinnedChip(lobby: LobbyShell, entry: ServerEntry, index: Int, count:
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             ServerIcon(data, servers.revision, ChipIcon)
-            Text(name, style = OneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(name, style = TGOneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
     }
 }
@@ -382,7 +382,7 @@ private fun RealmChip(lobby: LobbyShell, chip: RealmPinChip, index: Int, count: 
                 .cardFrame(false, hover.hovered || reorder.dragging == id)
                 .contextMenu { realmPinMenuItems(lobby, chip, index, count) }
                 .hoverable(hover.interactionSource)
-                .oneConfigClickable("Join $name", {
+                .tgOneConfigClickable("Join $name", {
                     if (reorder.dragged == id) reorder.dragged = null else lobby.playRealm(chip.pin.realm)
                 })
                 .then(drag)
@@ -390,8 +390,8 @@ private fun RealmChip(lobby: LobbyShell, chip: RealmPinChip, index: Int, count: 
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            if (realm != null) RealmHead(realm, ChipIcon) else ThemedIcon(REALM_ICON, OneConfigTheme.current.mutedText, ChipIcon)
-            Text(name, style = OneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            if (realm != null) RealmHead(realm, ChipIcon) else ThemedIcon(REALM_ICON, TGOneConfigTheme.current.mutedText, ChipIcon)
+            Text(name, style = TGOneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
     }
 }
@@ -411,5 +411,5 @@ private fun realmPinMenuItems(lobby: LobbyShell, chip: RealmPinChip, index: Int,
 
 @Composable
 internal fun PinnedMark() {
-    ThemedIcon(PINNED_ICON, OneConfigTheme.accent, MarkSize)
+    ThemedIcon(PINNED_ICON, TGOneConfigTheme.accent, MarkSize)
 }

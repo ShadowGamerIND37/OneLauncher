@@ -1,8 +1,8 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.marketplace
 
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.SurfaceKind
 import org.tg.tgoneconfig.api.ui.v1.components.themedSurface
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.cosmetics.CosmeticAssetCache
 import org.tg.tgpolyplus.client.cosmetics.CosmeticCatalog
 import org.tg.tgpolyplus.client.cosmetics.MojangCapeService
@@ -102,7 +102,7 @@ internal fun TryOnPreview(state: MarketplaceState, modifier: Modifier) {
         }
     }
     BoxWithConstraints(
-        modifier.themedSurface(SurfaceKind.Card, OneConfigTheme.shape(16.dp), glass = false),
+        modifier.themedSurface(SurfaceKind.Card, TGOneConfigTheme.shape(16.dp), glass = false),
     ) {
         val modelScale = (maxWidth.value * WIDTH_ROOM / (maxHeight.value * look.reach.span)).coerceIn(MIN_MODEL_SCALE, MAX_MODEL_SCALE)
         val blockSize = maxHeight.value * modelScale

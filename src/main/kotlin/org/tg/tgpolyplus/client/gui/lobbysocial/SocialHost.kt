@@ -1,11 +1,11 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbysocial
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import net.minecraft.client.multiplayer.ServerData
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.polyfrost.compose.host.BackStack
 import org.tg.tgpolyplus.client.party.LeaderFollow
 

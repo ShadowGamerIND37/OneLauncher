@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
@@ -18,7 +18,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import net.minecraft.client.gui.screens.Screen
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ScrollContainer
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
@@ -27,13 +27,13 @@ import org.tg.tgoneconfig.api.ui.v1.components.ModalDialog
 import org.tg.tgoneconfig.api.ui.v1.components.ProvidePopupSounds
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
-import org.tg.tgoneconfig.api.ui.v1.platform.OneConfigComposeScreen
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.platform.TGOneConfigComposeScreen
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.features.BadMods
 import org.tg.tgpolyplus.client.utils.ClientPlatform
 
 class BadModsScreen(parent: Screen?) :
-    OneConfigComposeScreen(previous = parent, renderMode = OneConfigComposeScreen.RenderMode.Continuous) {
+    TGOneConfigComposeScreen(previous = parent, renderMode = TGOneConfigComposeScreen.RenderMode.Continuous) {
     @Composable
     override fun Content() {
         val close = { BadMods.dismiss(); dismiss() }
@@ -72,7 +72,7 @@ private fun ColumnScope.BadModsContent(warnings: List<BadMods.Warning>, onDismis
     Text(
         "These mods are known to cause crashes or conflicts with TG Launcher. We recommend removing them.",
         color = SocialTextSecondary,
-        style = OneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Normal),
+        style = TGOneConfigTheme.current.typography.label.copy(fontWeight = FontWeight.Normal),
     )
     val scroll = rememberScrollState()
     ScrollContainer(scroll, Modifier.fillMaxWidth().heightIn(max = 320.dp), scrollbar = false) {
@@ -96,8 +96,8 @@ private fun BadModCard(warning: BadMods.Warning) {
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(warning.name, style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.SemiBold))
-        Text(warning.message, color = SocialTextSecondary, style = OneConfigTheme.current.typography.small)
+        Text(warning.name, style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.SemiBold))
+        Text(warning.message, color = SocialTextSecondary, style = TGOneConfigTheme.current.typography.small)
         warning.alternative?.let { (title, slug) ->
             TextButton(
                 text = "Get $title",

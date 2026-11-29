@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.wardrobe
 
@@ -27,7 +27,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.util.Locale
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ScrollContainer
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.Badge
@@ -38,7 +38,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.SurfaceKind
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.themedSurface
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SocialDangerText
 import org.tg.tgpolyplus.client.gui.SocialSuccessText
 import org.tg.tgpolyplus.client.gui.preview.PlayerPreview
@@ -50,16 +50,16 @@ import org.tg.tgpolyplus.client.network.http.responses.CosmeticType
 
 @Composable
 internal fun PriceLabel(basePrice: Float?, finalPrice: Float?, discounted: Boolean) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     when {
-        finalPrice == null -> Text("—", color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.body)
-        finalPrice <= 0f -> Text("FREE", color = SocialSuccessText, style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium))
+        finalPrice == null -> Text("—", color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.body)
+        finalPrice <= 0f -> Text("FREE", color = SocialSuccessText, style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium))
         discounted && basePrice != null -> {
-            Text(money(basePrice), color = SocialDangerText, style = OneConfigTheme.current.typography.body.copy(fontSize = 10.sp, textDecoration = TextDecoration.LineThrough))
+            Text(money(basePrice), color = SocialDangerText, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 10.sp, textDecoration = TextDecoration.LineThrough))
             Spacer(Modifier.width(4.dp))
-            Text(money(finalPrice), color = SocialSuccessText, style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium))
+            Text(money(finalPrice), color = SocialSuccessText, style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium))
         }
-        else -> Text(money(finalPrice), color = OneConfigTheme.current.textColor, style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium))
+        else -> Text(money(finalPrice), color = TGOneConfigTheme.current.textColor, style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium))
     }
 }
 
@@ -99,14 +99,14 @@ private fun CartPanel(
         val total = items.sumOf { (it.finalPrice ?: it.basePrice ?: 0f).toDouble() }.toFloat()
         val discount = (subtotal - total).coerceAtLeast(0f)
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            RowTotals("Subtotal", money(subtotal), OneConfigTheme.current.textColor)
+            RowTotals("Subtotal", money(subtotal), TGOneConfigTheme.current.textColor)
             if (discount > 0f) {
                 RowTotals("Discounts", "-${money(discount)}", SocialSuccessText)
             }
-            RowTotals("Total", if (total <= 0f) "FREE" else money(total), OneConfigTheme.current.textColor, large = true)
+            RowTotals("Total", if (total <= 0f) "FREE" else money(total), TGOneConfigTheme.current.textColor, large = true)
         }
         if (status != null) {
-            Text(status, color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.small, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(status, color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.small, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         TextButton(
             text = "Checkout ${items.size} item${if (items.size == 1) "" else "s"}",
@@ -123,7 +123,7 @@ private fun CartPanel(
 private fun CartRow(item: CartEntry, onRemove: () -> Unit) {
     Box(
         modifier = Modifier.fillMaxWidth().height(81.dp)
-            .themedSurface(SurfaceKind.Card, OneConfigTheme.shape(12.dp), glass = false),
+            .themedSurface(SurfaceKind.Card, TGOneConfigTheme.shape(12.dp), glass = false),
     ) {
         Row(
             modifier = Modifier.fillMaxSize().padding(start = 12.dp, end = 42.dp),
@@ -132,13 +132,13 @@ private fun CartRow(item: CartEntry, onRemove: () -> Unit) {
         ) {
             CoverThumbnail(item.coverAssetId, Modifier.size(58.dp))
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(item.name, color = OneConfigTheme.current.textColor, style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(item.name, color = TGOneConfigTheme.current.textColor, style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 item.description?.takeIf { it.isNotBlank() }?.let {
-                    Text(it, color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                    Text(it, color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     PriceLabel(item)
-                    if (item.discounted) Text("SAVE ${item.discountRate}%", color = SocialSuccessText, style = OneConfigTheme.current.typography.small, maxLines = 1, softWrap = false)
+                    if (item.discounted) Text("SAVE ${item.discountRate}%", color = SocialSuccessText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, softWrap = false)
                 }
             }
         }
@@ -149,8 +149,8 @@ private fun CartRow(item: CartEntry, onRemove: () -> Unit) {
 @Composable
 private fun RowTotals(label: String, value: String, color: Color, large: Boolean = false) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, modifier = Modifier.weight(1f), color = OneConfigTheme.current.textColor, style = OneConfigTheme.current.typography.body.copy(fontSize = if (large) 16.sp else 12.sp, fontWeight = if (large) FontWeight.Medium else FontWeight.Normal))
-        Text(value, color = color, style = OneConfigTheme.current.typography.body.copy(fontSize = if (large) 18.sp else 12.sp, fontWeight = if (large) FontWeight.Medium else FontWeight.Normal))
+        Text(label, modifier = Modifier.weight(1f), color = TGOneConfigTheme.current.textColor, style = TGOneConfigTheme.current.typography.body.copy(fontSize = if (large) 16.sp else 12.sp, fontWeight = if (large) FontWeight.Medium else FontWeight.Normal))
+        Text(value, color = color, style = TGOneConfigTheme.current.typography.body.copy(fontSize = if (large) 18.sp else 12.sp, fontWeight = if (large) FontWeight.Medium else FontWeight.Normal))
     }
 }
 
@@ -171,7 +171,7 @@ internal fun StoreDetailPanel(
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Box(
             modifier = Modifier.fillMaxWidth().height(330.dp)
-                .themedSurface(SurfaceKind.Card, OneConfigTheme.shape(12.dp), glass = false),
+                .themedSurface(SurfaceKind.Card, TGOneConfigTheme.shape(12.dp), glass = false),
         ) {
             if (info == null || variant == null) {
                 EmptyState("Select a cosmetic to preview it.", Modifier.fillMaxSize())
@@ -200,7 +200,7 @@ internal fun StoreDetailPanel(
 
         Box(
             modifier = Modifier.weight(1f).fillMaxWidth()
-                .themedSurface(SurfaceKind.Card, OneConfigTheme.shape(12.dp), glass = false),
+                .themedSurface(SurfaceKind.Card, TGOneConfigTheme.shape(12.dp), glass = false),
         ) {
             if (info == null || variant == null) {
                 EmptyState("Browse the store to buy individual cosmetics.", Modifier.fillMaxSize())
@@ -210,8 +210,8 @@ internal fun StoreDetailPanel(
                     val scroll = rememberScrollState()
                     ScrollContainer(scroll, Modifier.weight(1f, fill = false), scrollbar = false) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Text(info.type.displayName, color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.small)
-                            Text(info.name, color = OneConfigTheme.current.textColor, style = OneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium))
+                            Text(info.type.displayName, color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.small)
+                            Text(info.name, color = TGOneConfigTheme.current.textColor, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium))
                             Row(verticalAlignment = Alignment.CenterVertically) { PriceLabel(info) }
                             if (variants.size > 1) {
                                 VariantPicker(
@@ -229,18 +229,18 @@ internal fun StoreDetailPanel(
                                 }
                             }
                             info.description?.takeIf { it.isNotBlank() }?.let {
-                                Text(it, color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.small)
+                                Text(it, color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.small)
                             }
                         }
                     }
                     if (status != null) {
-                        Text(status, color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.small)
+                        Text(status, color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.small)
                     }
                     if (variant.id in ownedIds) {
                         Text(
                             "You already own this cosmetic.",
-                            color = OneConfigTheme.current.textColorSecondary,
-                            style = OneConfigTheme.current.typography.small,
+                            color = TGOneConfigTheme.current.textColorSecondary,
+                            style = TGOneConfigTheme.current.typography.small,
                         )
                     } else {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -280,11 +280,11 @@ internal fun WardrobeCartPane(
     framed: Boolean = true,
 ) {
     Column(
-        modifier = Modifier.fillMaxSize().then(if (framed) Modifier.themedSurface(SurfaceKind.Card, OneConfigTheme.shape(16.dp)) else Modifier).padding(12.dp),
+        modifier = Modifier.fillMaxSize().then(if (framed) Modifier.themedSurface(SurfaceKind.Card, TGOneConfigTheme.shape(16.dp)) else Modifier).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Cart", Modifier.weight(1f), OneConfigTheme.current.textColor, OneConfigTheme.current.typography.title)
+            Text("Cart", Modifier.weight(1f), TGOneConfigTheme.current.textColor, TGOneConfigTheme.current.typography.title)
             IconButton(icon = "close", contentDescription = "Close", onClick = onClose)
         }
         CartPanel(items = cart, status = status, modifier = Modifier.weight(1f).fillMaxWidth(), onRemove = onRemove, onCheckout = onCheckout)
@@ -294,19 +294,19 @@ internal fun WardrobeCartPane(
 @Composable
 internal fun BundleDetailPanel(bundle: BundleInfo, status: String?, onBuy: () -> Unit, modifier: Modifier) {
     Column(
-        modifier = modifier.themedSurface(SurfaceKind.Card, OneConfigTheme.shape(16.dp)).padding(16.dp),
+        modifier = modifier.themedSurface(SurfaceKind.Card, TGOneConfigTheme.shape(16.dp)).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         CoverThumbnail(bundle.assetId, Modifier.fillMaxWidth().height(200.dp))
-        Text("Bundle", color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.small)
-        Text(bundle.name, color = OneConfigTheme.current.textColor, style = OneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium))
+        Text("Bundle", color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.small)
+        Text(bundle.name, color = TGOneConfigTheme.current.textColor, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium))
         Row(verticalAlignment = Alignment.CenterVertically) { PriceLabel(bundle.basePrice, bundle.finalPrice, bundle.discounted) }
         bundle.description?.takeIf { it.isNotBlank() }?.let {
-            Text(it, color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.small)
+            Text(it, color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.small)
         }
         Spacer(Modifier.weight(1f))
         if (status != null) {
-            Text(status, color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.small)
+            Text(status, color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.small)
         }
         TextButton("Buy now", "assets/tgpolyplus/ico/shopping-bag.svg", onBuy, style = ControlStyle.Primary, sound = null)
     }

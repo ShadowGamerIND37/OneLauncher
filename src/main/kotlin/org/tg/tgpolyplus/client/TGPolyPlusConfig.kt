@@ -14,13 +14,13 @@ import org.tg.tgoneconfig.api.config.v1.annotations.Keybind
 import org.tg.tgoneconfig.api.config.v1.annotations.Slider
 import org.tg.tgoneconfig.api.config.v1.annotations.Switch
 import org.tg.tgoneconfig.api.ui.v1.keybind.KeyModifiers
-import org.tg.tgoneconfig.api.ui.v1.keybind.OneConfigKeybind
+import org.tg.tgoneconfig.api.ui.v1.keybind.TGOneConfigKeybind
 import org.tg.tgpolyplus.BackendUrl
 import org.tg.tgpolyplus.TGPolyPlusConstants
 import org.tg.tgpolyplus.client.emotes.EmoteWheelKeybind
 import org.tg.tgpolyplus.client.features.OnboardingFeatures
 import org.tg.tgpolyplus.client.gui.ClientWatermark
-import org.tg.tgpolyplus.client.gui.TGPolyPlusOneConfigIntegration
+import org.tg.tgpolyplus.client.gui.TGPolyPlusTGOneConfigIntegration
 import org.tg.tgpolyplus.client.network.eos.EosRtcSupport
 import org.tg.tgpolyplus.client.network.websocket.PolyConnection
 import org.tg.tgpolyplus.client.party.PartyVoice
@@ -121,10 +121,10 @@ object TGPolyPlusConfig : Config("${TGPolyPlusConstants.ID}.json", "${TGPolyPlus
 
     @JvmStatic
     @Switch(
-        title = "TG Launcher Section in OneConfig",
-        description = "Show the TG Launcher pages in the OneConfig sidebar. These settings stay available from the Mods tab and Minecraft's options.",
+        title = "TG Launcher Section in TG OneConfig",
+        description = "Show the TG Launcher pages in the TG OneConfig sidebar. These settings stay available from the Mods tab and Minecraft's options.",
     )
-    var oneConfigSection = true
+    var tgOneConfigSection = true
 
     @JvmStatic @Include
     var vanillaOfferDismissed = false
@@ -188,7 +188,7 @@ object TGPolyPlusConfig : Config("${TGPolyPlusConstants.ID}.json", "${TGPolyPlus
     @JvmStatic
     @Switch(
         title = "Use Accent Color",
-        description = "Draw the watermark in your OneConfig accent color.",
+        description = "Draw the watermark in your TG OneConfig accent color.",
         subcategory = "Watermark",
     )
     var watermarkAccentColor = true
@@ -351,7 +351,7 @@ object TGPolyPlusConfig : Config("${TGPolyPlusConstants.ID}.json", "${TGPolyPlus
         category = "Multiplayer",
         subcategory = "Voice",
     )
-    var voicePushToTalkKeybind = OneConfigKeybind(intArrayOf(InputConstants.KEY_V), null, KeyModifiers.NONE, 0L) { state ->
+    var voicePushToTalkKeybind = TGOneConfigKeybind(intArrayOf(InputConstants.KEY_V), null, KeyModifiers.NONE, 0L) { state ->
         PartyVoice.onPushToTalk(state)
         true
     }
@@ -459,7 +459,7 @@ object TGPolyPlusConfig : Config("${TGPolyPlusConstants.ID}.json", "${TGPolyPlus
         subcategory = "Keybinds",
         description = "Open the TG PolyPlus Socials menu",
     )
-    var socialsMenuKeybind = OneConfigKeybind(intArrayOf(InputConstants.KEY_GRAVE), null, KeyModifiers.SHIFT, 0L) { state ->
+    var socialsMenuKeybind = TGOneConfigKeybind(intArrayOf(InputConstants.KEY_GRAVE), null, KeyModifiers.SHIFT, 0L) { state ->
         if (state) {
             SocialOverlay.toggle()
         }
@@ -471,7 +471,7 @@ object TGPolyPlusConfig : Config("${TGPolyPlusConstants.ID}.json", "${TGPolyPlus
         subcategory = "Keybinds",
         description = "Open the TG PolyPlus Emote Wheel",
     )
-    var emoteWheelKeybind = OneConfigKeybind(null, null, KeyModifiers.NONE, 0L) { state ->
+    var emoteWheelKeybind = TGOneConfigKeybind(null, null, KeyModifiers.NONE, 0L) { state ->
         EmoteWheelKeybind.onKeybindState(state)
         true
     }
@@ -481,9 +481,9 @@ object TGPolyPlusConfig : Config("${TGPolyPlusConstants.ID}.json", "${TGPolyPlus
         subcategory = "Keybinds",
         description = "Open the TG PolyPlus wardrobe",
     )
-    var wardrobeKeybind = OneConfigKeybind(null, null, KeyModifiers.NONE, 0L) { state ->
+    var wardrobeKeybind = TGOneConfigKeybind(null, null, KeyModifiers.NONE, 0L) { state ->
         if (state) {
-            TGPolyPlusOneConfigIntegration.openCosmeticsFromKeybind()
+            TGPolyPlusTGOneConfigIntegration.openCosmeticsFromKeybind()
         }
         true
     }
@@ -493,7 +493,7 @@ object TGPolyPlusConfig : Config("${TGPolyPlusConstants.ID}.json", "${TGPolyPlus
         subcategory = "Keybinds",
         description = "Mute or unmute your microphone in party voice",
     )
-    var toggleMuteKeybind = OneConfigKeybind(null, null, KeyModifiers.NONE, 0L) { state ->
+    var toggleMuteKeybind = TGOneConfigKeybind(null, null, KeyModifiers.NONE, 0L) { state ->
         if (state) {
             PartyVoice.onToggleMuteKey()
         }
@@ -505,7 +505,7 @@ object TGPolyPlusConfig : Config("${TGPolyPlusConstants.ID}.json", "${TGPolyPlus
         subcategory = "Keybinds",
         description = "Deafen or undeafen yourself in party voice",
     )
-    var toggleDeafenKeybind = OneConfigKeybind(null, null, KeyModifiers.NONE, 0L) { state ->
+    var toggleDeafenKeybind = TGOneConfigKeybind(null, null, KeyModifiers.NONE, 0L) { state ->
         if (state) {
             PartyVoice.onToggleDeafenKey()
         }
@@ -517,7 +517,7 @@ object TGPolyPlusConfig : Config("${TGPolyPlusConstants.ID}.json", "${TGPolyPlus
         subcategory = "Keybinds",
         description = "Join or leave party voice",
     )
-    var joinLeaveVoiceKeybind = OneConfigKeybind(null, null, KeyModifiers.NONE, 0L) { state ->
+    var joinLeaveVoiceKeybind = TGOneConfigKeybind(null, null, KeyModifiers.NONE, 0L) { state ->
         if (state) {
             PartyVoice.onJoinLeaveKey()
         }
@@ -529,7 +529,7 @@ object TGPolyPlusConfig : Config("${TGPolyPlusConstants.ID}.json", "${TGPolyPlus
         subcategory = "Keybinds",
         description = "Tap to ping what you're looking at. Hold to choose a ping.",
     )
-    var pingKeybind = OneConfigKeybind(null, intArrayOf(InputConstants.MOUSE_BUTTON_MIDDLE), KeyModifiers.NONE, 0L) { state ->
+    var pingKeybind = TGOneConfigKeybind(null, intArrayOf(InputConstants.MOUSE_BUTTON_MIDDLE), KeyModifiers.NONE, 0L) { state ->
         PingInput.onKeybindState(state)
         true
     }
@@ -565,8 +565,8 @@ object TGPolyPlusConfig : Config("${TGPolyPlusConstants.ID}.json", "${TGPolyPlus
             PrivacyEnforcement.onConfigChanged(acceptedLegalTerms)
         }
 
-        addCallback<Boolean>("oneConfigSection") { shown ->
-            TGPolyPlusOneConfigIntegration.showSection(shown)
+        addCallback<Boolean>("tgOneConfigSection") { shown ->
+            TGPolyPlusTGOneConfigIntegration.showSection(shown)
             false
         }
 

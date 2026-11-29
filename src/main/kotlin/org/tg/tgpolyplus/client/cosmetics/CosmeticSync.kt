@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.cosmetics
 
@@ -18,8 +18,8 @@ import org.tg.tgoneconfig.api.event.v1.eventHandler
 import org.tg.tgoneconfig.api.event.v1.events.PacketEvent
 import org.tg.tgoneconfig.api.event.v1.events.TickEvent
 import org.tg.tgoneconfig.api.event.v1.events.WorldEvent
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
-import org.tg.tgoneconfig.api.ui.v1.OneConfigUI
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.TGOneConfigUI
 import org.tg.tgpolyplus.client.TGPolyPlusBadge
 import org.tg.tgpolyplus.client.TGPolyPlusClient
 import org.tg.tgpolyplus.client.cosmetics.access.PlayerCosmeticsAccess
@@ -524,7 +524,7 @@ object CosmeticSync {
     //?}
 
     //? if >= 1.21.1 {
-    private fun previewUiOpen(): Boolean = ClientPlatform.currentScreen().let { OneConfigUI.isOneConfigScreen(it) || MainMenuReplacement.isMenu(it) }
+    private fun previewUiOpen(): Boolean = ClientPlatform.currentScreen().let { TGOneConfigUI.isTGOneConfigScreen(it) || MainMenuReplacement.isMenu(it) }
 
     private fun trimAssets() {
         // the cosmetics screen can preview anything in the catalog - closing it calls trim again

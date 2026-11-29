@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.serveredit
 
@@ -50,7 +50,7 @@ import net.minecraft.client.multiplayer.ServerData
 import net.minecraft.client.multiplayer.resolver.ServerAddress
 import net.minecraft.client.resources.language.I18n
 import org.tg.tgoneconfig.api.platform.v1.Platform
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.Select
@@ -69,7 +69,7 @@ import org.tg.tgpolyplus.client.gui.lobbyshell.LobbyIcons
 import org.tg.tgpolyplus.client.gui.SocialTextPrimary
 import org.tg.tgpolyplus.client.lobby.LobbySceneStore
 import org.tg.tgpolyplus.client.serverapi.ServerApiProtocol
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.AnchoredPopupButton
 import org.tg.tgoneconfig.api.ui.v1.components.MenuAction
@@ -238,7 +238,7 @@ private fun DialogHeader(title: String, onDismiss: () -> Unit) {
     Announce(title)
     PanelHeader(
         title,
-        titleStyle = OneConfigTheme.current.typography.title,
+        titleStyle = TGOneConfigTheme.current.typography.title,
         actions = {
             IconButton(
                 icon = LobbyIcons.CLOSE,
@@ -352,12 +352,12 @@ private fun packHelp(status: ServerData.ServerPackStatus) = when (status) {
 }
 
 @Composable
-private fun FormField(label: String, helper: String? = null, helperColor: Color = OneConfigTheme.current.mutedText, control: @Composable () -> Unit) {
+private fun FormField(label: String, helper: String? = null, helperColor: Color = TGOneConfigTheme.current.mutedText, control: @Composable () -> Unit) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(label, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, softWrap = false)
+        Text(label, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, softWrap = false)
         control()
         Box(Modifier.height(14.dp)) {
-            helper?.let { Text(it, color = helperColor, style = OneConfigTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
+            helper?.let { Text(it, color = helperColor, style = TGOneConfigTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
         }
     }
 }

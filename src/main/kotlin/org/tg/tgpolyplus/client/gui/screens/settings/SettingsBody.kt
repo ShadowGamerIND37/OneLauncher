@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class, ExperimentalFoundationApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class, ExperimentalFoundationApi::class)
 
 package org.tg.tgpolyplus.client.gui.screens.settings
 
@@ -57,7 +57,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.Badge
 import org.tg.tgoneconfig.api.ui.v1.components.BadgeTone
@@ -78,10 +78,10 @@ import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
 import org.tg.tgoneconfig.api.ui.v1.components.selectableRow
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgoneconfig.internal.ui.components.wheelScrollDp
 import org.tg.tgpolyplus.client.utils.ClientPlatform
-import org.tg.tgpolyplus.client.gui.TGPolyPlusOneConfigIntegration
+import org.tg.tgpolyplus.client.gui.TGPolyPlusTGOneConfigIntegration
 import org.tg.tgpolyplus.client.gui.SOCIAL_ASSETS
 import org.tg.tgpolyplus.client.gui.screens.worldoptions.WorldOptions
 import org.tg.tgpolyplus.client.gui.screens.worldoptions.WorldOptionsPlatform
@@ -286,7 +286,7 @@ private fun trailingEntries(): List<SettingsEntry> = listOf(
         "dots-grid",
         SettingsOwner.TGLauncher,
         SettingsGroup.TGLauncher,
-        external = { host -> SettingsMemory.returnOnClose(host) { TGPolyPlusOneConfigIntegration.openMods() } },
+        external = { host -> SettingsMemory.returnOnClose(host) { TGPolyPlusTGOneConfigIntegration.openMods() } },
     ),
     SettingsEntry(
         "tg launcher:more-from-mods",
@@ -329,7 +329,7 @@ private fun RailGroup(title: String, modifier: Modifier = Modifier) {
 
 @Composable
 private fun RailRow(label: String, icon: String, active: Boolean, external: Boolean, onClick: () -> Unit) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val ink = SelectionDefaults.itemContentColor(active)
     Row(
         Modifier
@@ -460,8 +460,8 @@ internal fun SettingsFocusTarget(focusKey: String, content: @Composable () -> Un
             if (focus.key == focusKey) focus.key = null
         }
     }
-    val theme = OneConfigTheme.current
-    val highlight = if (focused) Modifier.background(OneConfigTheme.accent.copy(alpha = FOCUS_ALPHA), theme.sideBarNavigationEntryShape) else Modifier
+    val theme = TGOneConfigTheme.current
+    val highlight = if (focused) Modifier.background(TGOneConfigTheme.accent.copy(alpha = FOCUS_ALPHA), theme.sideBarNavigationEntryShape) else Modifier
     Box(Modifier.fillMaxWidth().bringIntoViewRequester(requester).then(highlight)) { content() }
 }
 
@@ -483,7 +483,7 @@ internal fun SettingControl(row: SettingRow, changed: () -> Unit) {
 
 @Composable
 private fun ResetButton(reset: SettingReset, enabled: Boolean, changed: () -> Unit) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Row(Modifier.alpha(if (reset.atDefault) 0f else 1f)) {
         IconButton(
             "undo",
@@ -529,7 +529,7 @@ private fun SettingKindControl(row: SettingRow, changed: () -> Unit) {
 
 @Composable
 private fun ChoiceRow(row: SettingRow, label: String, kind: SettingKind.Choice, changed: () -> Unit) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Row(
         Modifier.fillMaxWidth().heightIn(min = RowMinHeight).padding(horizontal = 10.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -553,7 +553,7 @@ private fun ChoiceRow(row: SettingRow, label: String, kind: SettingKind.Choice, 
 
 @Composable
 private fun InlineSegmentRow(row: SettingRow, label: String, kind: SettingKind.Choice, changed: () -> Unit) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Row(
         Modifier.fillMaxWidth().heightIn(min = RowMinHeight).padding(horizontal = 10.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -576,7 +576,7 @@ private fun InlineSegmentRow(row: SettingRow, label: String, kind: SettingKind.C
 
 @Composable
 private fun SegmentRow(row: SettingRow, label: String, kind: SettingKind.Choice, changed: () -> Unit) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(label, color = theme.textColor, style = theme.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         Segmented(

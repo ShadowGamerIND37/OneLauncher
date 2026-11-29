@@ -1,9 +1,9 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
-import org.tg.tgoneconfig.api.ui.v1.OneConfigPrefs
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.TGOneConfigPrefs
 
 internal object MenuScale {
     private const val MIN_FACTOR = 0.5f
@@ -12,7 +12,7 @@ internal object MenuScale {
 
     val factor: Float
         get() {
-            val scale = runCatching { OneConfigPrefs.uiScale }.getOrDefault(1f)
+            val scale = runCatching { TGOneConfigPrefs.uiScale }.getOrDefault(1f)
             if (!scale.isFinite() || scale <= 0f) return 1f
             return scale.coerceIn(MIN_FACTOR, MAX_FACTOR)
         }

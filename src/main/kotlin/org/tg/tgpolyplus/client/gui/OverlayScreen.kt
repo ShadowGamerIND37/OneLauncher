@@ -1,5 +1,5 @@
-// OneConfig's public UI API is still marked experimental
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+// TG OneConfig's public UI API is still marked experimental
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
@@ -9,9 +9,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.Screen
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ProvidePopupSounds
-import org.tg.tgoneconfig.api.ui.v1.platform.OneConfigComposeScreen
+import org.tg.tgoneconfig.api.ui.v1.platform.TGOneConfigComposeScreen
 
 //? if >= 26.1 {
 import net.minecraft.client.gui.GuiGraphicsExtractor
@@ -28,7 +28,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 /** Fullscreen Compose overlay on top of [previousScreen], which it returns to when dismissed. */
 // holding the previous screen here instead of in an overlay singleton lets it go once the overlay is replaced by any screen
 abstract class OverlayScreen(previousScreen: Screen?) :
-    OneConfigComposeScreen(previous = previousScreen, renderMode = OneConfigComposeScreen.RenderMode.Continuous) {
+    TGOneConfigComposeScreen(previous = previousScreen, renderMode = TGOneConfigComposeScreen.RenderMode.Continuous) {
     private var firstFrameDrawn = false
 
     override val dimBackground: Boolean get() = false

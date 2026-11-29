@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.menuwardrobe
 
@@ -27,14 +27,14 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.EscapeCloses
 import org.tg.tgoneconfig.api.ui.v1.components.IconButton
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SOCIAL_ASSETS
 import org.tg.tgpolyplus.client.gui.lobbyshell.CustomizeKit
 import org.tg.tgpolyplus.client.gui.lobbyshell.DrillRow
@@ -128,8 +128,8 @@ private fun DrawerHeader(state: DrawerState) {
         Text(
             state.page.title,
             Modifier.weight(1f),
-            color = OneConfigTheme.current.textColor,
-            style = OneConfigTheme.current.typography.titleSmall,
+            color = TGOneConfigTheme.current.textColor,
+            style = TGOneConfigTheme.current.typography.titleSmall,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             softWrap = false,
@@ -159,7 +159,7 @@ internal fun DrawerHomePage(
 
 @Composable
 internal fun DrawerSlotPage(model: PickerModel, wearing: SlotWearing) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Column(Modifier.fillMaxSize().padding(start = CustomizeKit.Inset, end = CustomizeKit.Inset, bottom = CustomizeKit.Inset)) {
         Row(
             Modifier.fillMaxWidth().height(WEARING_HEIGHT),

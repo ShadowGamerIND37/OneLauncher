@@ -28,7 +28,7 @@ object StartupSounds {
     fun prepare() {
         if (!StartupOverlay.enabled()) return
         runCatching { Files.createDirectories(Paths.get("tgoneconfig", "sounds", "assets", "tgoneconfig", "sounds")) }
-            .onFailure { LOBBY_LOGGER.warn("Could not prepare the OneConfig sound pack folder", it) }
+            .onFailure { LOBBY_LOGGER.warn("Could not prepare the TG OneConfig sound pack folder", it) }
     }
 
     fun gameLoaded() {

@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
@@ -23,7 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.A11yRole
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.ConfirmDialog
@@ -34,7 +34,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.SelectionDefaults
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.selectableRow
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusLobbyConfig
 import org.tg.tgpolyplus.client.gui.KitDangerColor
 import org.tg.tgpolyplus.client.gui.widgets.WidgetListEditor
@@ -301,8 +301,8 @@ internal fun WidgetsPage(lobby: LobbyShell, state: CustomizeState) {
 
 @Composable
 private fun ChoiceRow(label: String, selected: Boolean, detail: String?, onClick: () -> Unit) {
-    val theme = OneConfigTheme.current
-    val shape = OneConfigTheme.shape(CustomizeKit.RowRadius)
+    val theme = TGOneConfigTheme.current
+    val shape = TGOneConfigTheme.shape(CustomizeKit.RowRadius)
     Row(
         Modifier
             .fillMaxWidth()
@@ -325,6 +325,6 @@ private fun ChoiceRow(label: String, selected: Boolean, detail: String?, onClick
                 Text(detail, color = theme.textColorSecondary, style = theme.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             }
         }
-        if (selected) LobbyIcon("check", OneConfigTheme.accent, 16.dp) else Spacer(Modifier.size(16.dp))
+        if (selected) LobbyIcon("check", TGOneConfigTheme.accent, 16.dp) else Spacer(Modifier.size(16.dp))
     }
 }

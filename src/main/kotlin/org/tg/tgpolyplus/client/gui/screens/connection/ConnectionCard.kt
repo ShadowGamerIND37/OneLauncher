@@ -1,8 +1,8 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.screens.connection
 
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -54,7 +54,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.ScrollContainer
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.MenuScale
 import org.tg.tgpolyplus.client.gui.PanelSurface
 import org.tg.tgpolyplus.client.gui.SocialBorderColor
@@ -87,7 +87,7 @@ import net.minecraft.client.gui.screen.menu.multiplayer.DownloadingTerrainScreen
 //? if < 1.21.10 && > 1.8.9
 /*import net.minecraft.client.gui.screens.ReceivingLevelScreen*/
 import org.polyfrost.compose.minecraft.hud.HudLayer
-import org.tg.tgoneconfig.api.ui.v1.platform.OneConfigComposeOptions
+import org.tg.tgoneconfig.api.ui.v1.platform.TGOneConfigComposeOptions
 import org.tg.tgpolyplus.client.gui.MenuBackdrop
 import org.tg.tgpolyplus.client.gui.MenuGlass
 import org.tg.tgpolyplus.client.gui.MenuPanorama
@@ -200,7 +200,7 @@ internal fun HeldSceneFrame(hold: SceneHold, cover: Boolean = false, content: @C
         val outer = LocalDensity.current
         val scale = MenuScale.scale(minOf(widthPx / LobbyLayout.DESIGN_WIDTH, heightPx / LobbyLayout.DESIGN_HEIGHT))
         val density = remember(scale, outer.fontScale) { Density(usableScale(scale), usableScale(outer.fontScale)) }
-        val ink = OneConfigTheme.current.pageBackground.copy(alpha = 1f)
+        val ink = TGOneConfigTheme.current.pageBackground.copy(alpha = 1f)
         CompositionLocalProvider(LocalDensity provides density, LocalRootSize provides Size(widthPx, heightPx)) {
             Box(
                 Modifier.fillMaxSize().drawBehind {
@@ -240,7 +240,7 @@ internal fun ConnectionCard(
             Text(
                 title,
                 color = SocialTextPrimary,
-                style = OneConfigTheme.current.typography.titleMedium.copy(fontWeight = FontWeight.Medium),
+                style = TGOneConfigTheme.current.typography.titleMedium.copy(fontWeight = FontWeight.Medium),
                 textAlign = TextAlign.Center,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -249,8 +249,8 @@ internal fun ConnectionCard(
                 Spacer(Modifier.height(4.dp))
                 Text(
                     it,
-                    color = OneConfigTheme.current.mutedText,
-                    style = OneConfigTheme.current.typography.small,
+                    color = TGOneConfigTheme.current.mutedText,
+                    style = TGOneConfigTheme.current.typography.small,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -272,12 +272,12 @@ internal fun ConnectionSteps(label: String, step: Int, total: Int, progress: Flo
         Text(
             label,
             color = SocialTextSecondary,
-            style = OneConfigTheme.current.typography.body,
+            style = TGOneConfigTheme.current.typography.body,
             textAlign = TextAlign.Center,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
-        val theme = OneConfigTheme.current
+        val theme = TGOneConfigTheme.current
         val fill by Motion.animateFloatAsState(((step + (progress?.coerceIn(0f, 1f) ?: 1f)) / total).coerceIn(0f, 1f), tween(Motion.standard * 2))
         val shape = theme.shapes.pill
         Box(Modifier.fillMaxWidth().height(StepHeight).clip(shape).background(theme.componentBackground, shape)) {
@@ -298,7 +298,7 @@ internal fun ConnectionMessage(text: String) {
     Text(
         text,
         color = SocialTextSecondary,
-        style = OneConfigTheme.current.typography.body,
+        style = TGOneConfigTheme.current.typography.body,
         textAlign = TextAlign.Center,
     )
 }
@@ -317,7 +317,7 @@ internal fun ConnectionAction(label: String, primary: Boolean = false, enabled: 
 
 @Composable
 private fun Modifier.connectionSurface(shell: ScreenShell): Modifier {
-    val shape = OneConfigTheme.shape(CardRadius)
+    val shape = TGOneConfigTheme.shape(CardRadius)
     return when (shell) {
         ScreenShell.Lobby -> panel(CardRadius)
         ScreenShell.Menu -> {
@@ -396,7 +396,7 @@ object TerrainCard {
         val current = shown
         if (current == null || current.claim !== claim || current.progress != next) shown = Shown(claim, next)
         Snapshot.sendApplyNotifications()
-        return layer ?: HudLayer("tgpolyplus_terrain", OneConfigComposeOptions) { Content() }.apply { acceptsInput = false }.also { layer = it }
+        return layer ?: HudLayer("tgpolyplus_terrain", TGOneConfigComposeOptions) { Content() }.apply { acceptsInput = false }.also { layer = it }
     }
 
     @JvmStatic
@@ -424,7 +424,7 @@ object TerrainCard {
         val current = shown ?: return
         val claim = current.claim
         val glass = remember { MenuGlass() }
-        val ink = OneConfigTheme.current.pageBackground.copy(alpha = 1f)
+        val ink = TGOneConfigTheme.current.pageBackground.copy(alpha = 1f)
         CompositionLocalProvider(LocalGlassRegistry provides glass) {
             if (claim.shell == ScreenShell.Menu) {
                 if (!MenuPanorama.panoramaBackdrop()) MenuBackdrop(Modifier.fillMaxSize(), glass)

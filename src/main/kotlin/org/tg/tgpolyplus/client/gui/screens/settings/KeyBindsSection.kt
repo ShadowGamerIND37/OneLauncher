@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class, ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class, ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 
 package org.tg.tgpolyplus.client.gui.screens.settings
 
@@ -45,7 +45,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
@@ -62,8 +62,8 @@ import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
 import org.tg.tgoneconfig.api.ui.v1.components.cardSurface
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.screens.world.ConfirmDialog
 import org.tg.tgpolyplus.client.gui.screens.world.DialogSpec
 
@@ -194,7 +194,7 @@ internal fun KeyBindsSection(state: KeyBindsState, refresh: Int) {
     }
     val shown = sorted(filtered, sort)
     val flat = sort != KeyBindSort.Default
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
 
     Column(Modifier.fillMaxWidth().bringIntoViewRequester(requester), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -302,7 +302,7 @@ internal fun KeyBindsSection(state: KeyBindsState, refresh: Int) {
 
 @Composable
 private fun KeyBindCard(row: KeyBindRow, capturing: Boolean) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val conflict = row.conflicts.isNotEmpty() && !capturing
     val source = remember { MutableInteractionSource() }
     val hovered by source.collectIsHoveredAsState()
@@ -377,8 +377,8 @@ private fun KeyBindCard(row: KeyBindRow, capturing: Boolean) {
 
 @Composable
 private fun KeyChip(row: KeyBindRow, capturing: Boolean, conflict: Boolean) {
-    val theme = OneConfigTheme.current
-    val accent = OneConfigTheme.accent
+    val theme = TGOneConfigTheme.current
+    val accent = TGOneConfigTheme.accent
     val source = remember { MutableInteractionSource() }
     val hovered by source.collectIsHoveredAsState()
     val shape = theme.shapes.field
@@ -422,7 +422,7 @@ private fun KeyChip(row: KeyBindRow, capturing: Boolean, conflict: Boolean) {
             .height(ChipHeight)
             .background(fill, shape)
             .border(1.dp, border, shape)
-            .oneConfigClickable(
+            .tgOneConfigClickable(
                 row.name,
                 { if (capturing) KeyBindsPlatform.stop() else KeyBindsPlatform.start(row.id) },
                 shape = shape,

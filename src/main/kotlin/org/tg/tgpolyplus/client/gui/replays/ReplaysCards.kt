@@ -1,8 +1,8 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.replays
 
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgpolyplus.client.gui.lobbyshell.DangerTag
 import org.tg.tgoneconfig.api.ui.v1.components.ControlDefaults
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
@@ -35,7 +35,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SocialDangerText
 import org.tg.tgpolyplus.client.gui.CardSurface
 import org.tg.tgpolyplus.client.gui.SOCIAL_ASSETS
@@ -70,16 +70,16 @@ internal fun replayMenuItems(entry: ReplayEntry, onWatch: (ReplayEntry) -> Unit)
 
 @Composable
 internal fun ReplayThumb(entry: ReplayEntry, width: Dp, height: Dp) {
-    val shape = OneConfigTheme.shape(if (minOf(width, height) > 48.dp) 12.dp else 8.dp)
+    val shape = TGOneConfigTheme.shape(if (minOf(width, height) > 48.dp) 12.dp else 8.dp)
     val icon = rememberReplayIcon(entry)
     Box(
-        Modifier.size(width, height).clip(shape).background(OneConfigTheme.current.componentBackground).border(1.dp, SocialBorderColor, shape),
+        Modifier.size(width, height).clip(shape).background(TGOneConfigTheme.current.componentBackground).border(1.dp, SocialBorderColor, shape),
         contentAlignment = Alignment.Center,
     ) {
         if (icon != null) {
             Image(icon, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, filterQuality = FilterQuality.Medium)
         } else {
-            ThemedIcon(VIDEO_ICON, OneConfigTheme.current.mutedText, minOf(width, height) * PLACEHOLDER_SCALE)
+            ThemedIcon(VIDEO_ICON, TGOneConfigTheme.current.mutedText, minOf(width, height) * PLACEHOLDER_SCALE)
         }
     }
 }
@@ -91,11 +91,11 @@ private fun rememberReplayClick(entry: ReplayEntry, onSelect: (ReplayEntry) -> U
 @Composable
 private fun ReplayBanner(entry: ReplayEntry) {
     val icon = rememberReplayIcon(entry)
-    Box(Modifier.fillMaxWidth().height(BannerHeight).background(OneConfigTheme.accent.copy(alpha = BANNER_FALLBACK_ALPHA)), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxWidth().height(BannerHeight).background(TGOneConfigTheme.accent.copy(alpha = BANNER_FALLBACK_ALPHA)), contentAlignment = Alignment.Center) {
         if (icon != null) {
             Image(icon, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, filterQuality = FilterQuality.Medium)
         } else {
-            ThemedIcon(VIDEO_ICON, OneConfigTheme.current.mutedText, BannerHeight * PLACEHOLDER_SCALE)
+            ThemedIcon(VIDEO_ICON, TGOneConfigTheme.current.mutedText, BannerHeight * PLACEHOLDER_SCALE)
         }
     }
 }
@@ -117,7 +117,7 @@ private fun ReplayEntry.metaText(): String = listOf(dateText, sizeText).joinToSt
 
 @Composable
 internal fun ReplayCard(entry: ReplayEntry, selected: Boolean, onSelect: (ReplayEntry) -> Unit, onWatch: (ReplayEntry) -> Unit, modifier: Modifier) {
-    val shape = OneConfigTheme.shape(16.dp)
+    val shape = TGOneConfigTheme.shape(16.dp)
     val click = rememberReplayClick(entry, onSelect, onWatch)
     Box(
         modifier
@@ -134,9 +134,9 @@ internal fun ReplayCard(entry: ReplayEntry, selected: Boolean, onSelect: (Replay
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(entry.name, style = OneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                    entry.world?.takeIf { it.isNotBlank() }?.let { Text(it, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
-                    Text(entry.metaText(), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                    Text(entry.name, style = TGOneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                    entry.world?.takeIf { it.isNotBlank() }?.let { Text(it, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
+                    Text(entry.metaText(), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                 }
                 TextButton(text = "Watch", onClick = { onWatch(entry) }, style = ControlStyle.Primary, size = ControlSize.Large, enabled = entry.playable)
             }
@@ -163,7 +163,7 @@ internal fun LatestReplayStrip(entry: ReplayEntry, selected: Boolean, onSelect: 
         tags = { ReplayTagItems(entry) },
     ) {
         val detail = listOfNotNull(entry.world?.takeIf { it.isNotBlank() }, entry.lengthText, entry.dateText, entry.sizeText).joinToString(REPLAY_SEPARATOR)
-        if (entry.playable) Text(detail, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) else Text(entry.problem, color = SocialDangerText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        if (entry.playable) Text(detail, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) else Text(entry.problem, color = SocialDangerText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }
 
@@ -177,7 +177,7 @@ internal fun ReplayDetailsPanel(entry: ReplayEntry?, onWatch: (ReplayEntry) -> U
         ReplayThumb(entry, StripThumbWidth * 4, StripThumbHeight * 4)
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             PanelTitle(entry.name)
-            entry.world?.takeIf { it.isNotBlank() }?.let { Text(it, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
+            entry.world?.takeIf { it.isNotBlank() }?.let { Text(it, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
         }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             entry.lengthText?.let { DetailRow("Length", it) }
@@ -185,7 +185,7 @@ internal fun ReplayDetailsPanel(entry: ReplayEntry?, onWatch: (ReplayEntry) -> U
             DetailRow("Size", entry.sizeText)
             DetailRow("Recorded with", entry.provider.name)
         }
-        if (!entry.playable || !entry.warning.isNullOrBlank()) Text(entry.problem, color = SocialDangerText, style = OneConfigTheme.current.typography.small, maxLines = 4, overflow = TextOverflow.Ellipsis)
+        if (!entry.playable || !entry.warning.isNullOrBlank()) Text(entry.problem, color = SocialDangerText, style = TGOneConfigTheme.current.typography.small, maxLines = 4, overflow = TextOverflow.Ellipsis)
         Spacer(Modifier.weight(1f))
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             TextButton(text = "Watch", icon = VIDEO_ICON, onClick = { onWatch(entry) }, modifier = Modifier.fillMaxWidth(), style = ControlStyle.Primary, size = ControlSize.Large, enabled = entry.playable)

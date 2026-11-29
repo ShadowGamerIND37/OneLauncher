@@ -1,8 +1,8 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -50,7 +50,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.EscapeCloses
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.a11yRegion
 import org.tg.tgpolyplus.client.gui.A11yRegion
 import kotlinx.coroutines.delay
@@ -110,7 +110,7 @@ internal fun Modifier.tourAnchor(anchors: MutableMap<TourAnchor, Rect>, anchor: 
 @Composable
 internal fun TourLayer(tour: LobbyTour, anchors: Map<TourAnchor, Rect>, onEnd: () -> Unit) {
     EscapeCloses(onEnd)
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val appear = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
         delay(START_DELAY_MILLIS)
@@ -192,8 +192,8 @@ private fun Modifier.placed(at: (IntSize) -> IntOffset): Modifier = layout { mea
 @Composable
 private fun Spotlight(hole: Rect) {
     val root = LocalRootSize.current
-    val scrim = OneConfigTheme.current.scrimColor
-    val shape = OneConfigTheme.shape(16.dp)
+    val scrim = TGOneConfigTheme.current.scrimColor
+    val shape = TGOneConfigTheme.shape(16.dp)
     Box(
         Modifier.pixels(Rect(0f, 0f, root.width, root.height)).pointerInput(Unit) { detectTapGestures { } }.drawBehind {
             val cut = Path().apply {
@@ -208,7 +208,7 @@ private fun Spotlight(hole: Rect) {
             drawPath(mask, scrim)
         },
     )
-    Box(Modifier.pixels(hole).border(1.dp, OneConfigTheme.accent, shape).pointerInput(Unit) { detectTapGestures { } })
+    Box(Modifier.pixels(hole).border(1.dp, TGOneConfigTheme.accent, shape).pointerInput(Unit) { detectTapGestures { } })
 }
 
 @Composable

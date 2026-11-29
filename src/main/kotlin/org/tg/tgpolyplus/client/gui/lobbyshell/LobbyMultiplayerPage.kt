@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
@@ -8,7 +8,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.ScrollContainer
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.PlayerHead
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -71,7 +71,7 @@ import net.minecraft.network.chat.Component
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.MenuItemSize
 import org.tg.tgoneconfig.api.ui.v1.components.MenuList
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.reorderAutoScroll
 import org.tg.tgoneconfig.api.ui.v1.components.reorderContainer
 import org.tg.tgoneconfig.api.ui.v1.components.reorderOverlay
@@ -97,7 +97,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.TabItem
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TextField
 import org.tg.tgoneconfig.api.ui.v1.components.contextMenu
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusLobbyConfig
 import org.tg.tgpolyplus.client.TGPolyPlusMainMenuConfig
 import org.tg.tgpolyplus.client.featured.FeaturedServers
@@ -324,8 +324,8 @@ private fun FriendsPanel(friends: List<OnlineFriend>, availability: SocialAvaila
                 ) {
                     PlayerHead(playerId = friend.seed, size = 38.dp, modifier = Modifier, shape = headShape(38.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(friend.name, style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                        Text(friend.detail, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                        Text(friend.name, style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                        Text(friend.detail, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                     }
                 }
             }
@@ -560,8 +560,8 @@ internal fun ServerIcon(data: ServerData, revision: Int, size: Dp) {
     @Suppress("UNUSED_EXPRESSION") revision
     ServerRevisions.of(data)
     val favicon = rememberFavicon(data.iconBytes)
-    val shape = OneConfigTheme.shape(if (size > 48.dp) 12.dp else 8.dp)
-    val modifier = Modifier.size(size).clip(shape).background(OneConfigTheme.current.componentBackground).border(1.dp, SocialBorderColor, shape)
+    val shape = TGOneConfigTheme.shape(if (size > 48.dp) 12.dp else 8.dp)
+    val modifier = Modifier.size(size).clip(shape).background(TGOneConfigTheme.current.componentBackground).border(1.dp, SocialBorderColor, shape)
     if (favicon != null) {
         Image(favicon, null, modifier, contentScale = ContentScale.Crop, filterQuality = FilterQuality.None)
     } else {
@@ -583,7 +583,7 @@ private fun ServerCard(lobby: LobbyShell, entry: ServerEntry, canReorder: Boolea
             .cardFrame(selected, hover.hovered)
             .contextMenu { serverMenuItems(lobby, entry, canReorder, onDelete = onDelete, folders = true) }
             .hoverable(hover.interactionSource)
-            .oneConfigClickable(data.shownName, onClick, selected = selected.takeIf { it }, shape = OneConfigTheme.shape(16.dp))
+            .tgOneConfigClickable(data.shownName, onClick, selected = selected.takeIf { it }, shape = TGOneConfigTheme.shape(16.dp))
             .then(drag),
     ) {
         Row(
@@ -642,7 +642,7 @@ private fun RealmCard(lobby: LobbyShell, realm: RealmEntry, modifier: Modifier) 
             .cardFrame(selected, hover.hovered)
             .contextMenu { realmMenuItems(lobby, realm) }
             .hoverable(hover.interactionSource)
-            .oneConfigClickable(realm.name, onClick, selected = selected.takeIf { it }, shape = OneConfigTheme.shape(16.dp)),
+            .tgOneConfigClickable(realm.name, onClick, selected = selected.takeIf { it }, shape = TGOneConfigTheme.shape(16.dp)),
     ) {
         Row(
             Modifier.fillMaxWidth().padding(start = 12.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
@@ -660,7 +660,7 @@ private fun RealmCard(lobby: LobbyShell, realm: RealmEntry, modifier: Modifier) 
 private fun RealmText(realm: RealmEntry, pinned: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(realm.name, Modifier.weight(1f, fill = false), style = OneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(realm.name, Modifier.weight(1f, fill = false), style = TGOneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             if (pinned) PinnedMark()
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -668,15 +668,15 @@ private fun RealmText(realm: RealmEntry, pinned: Boolean) {
             val warning = realm.warning
             Text(
                 warning ?: realm.detail,
-                color = if (warning != null) SocialDangerText else OneConfigTheme.current.mutedText,
-                style = OneConfigTheme.current.typography.small,
+                color = if (warning != null) SocialDangerText else TGOneConfigTheme.current.mutedText,
+                style = TGOneConfigTheme.current.typography.small,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 softWrap = false,
             )
         }
         Box(Modifier.fillMaxWidth().height(REALM_MOTD_HEIGHT)) {
-            Text(realm.motd, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(realm.motd, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -762,13 +762,13 @@ private fun ServerText(entry: ServerEntry, revision: Int, pinned: Boolean) {
     val data = entry.data
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(data.shownName, Modifier.weight(1f, fill = false), style = OneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(data.shownName, Modifier.weight(1f, fill = false), style = TGOneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             if (pinned) PinnedMark()
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             if (data.state() == ServerData.State.INCOMPATIBLE) DangerTag("Incompatible".uppercase())
             PlayerSampleTooltip(data, Modifier.weight(1f, fill = false)) {
-                Text(serverMeta(data), color = if (LobbyServers.failed(data)) SocialDangerText else OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(serverMeta(data), color = if (LobbyServers.failed(data)) SocialDangerText else TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             }
         }
         MotdText(entry, revision, reserve = true)
@@ -796,7 +796,7 @@ internal fun MotdText(entry: ServerEntry, revision: Int, modifier: Modifier = Mo
 
 @Composable
 internal fun MotdLines(motd: Component?, modifier: Modifier = Modifier, reserve: Boolean = false) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val muted = theme.mutedText
     val surface = theme.popupBackground.compositeOver(theme.pageSurface)
     val parsed = remember(motd, muted, surface) { motdLines(motd, muted, surface) }
@@ -907,7 +907,7 @@ private fun DirectConnectDialog(lobby: LobbyShell, onDismiss: () -> Unit) {
             focusRequester = focus,
             onSubmit = ::connect,
         )
-        if (invalid) Text("Invalid address", color = SocialDangerText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        if (invalid) Text("Invalid address", color = SocialDangerText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         ServerPreviewCard(target.ifEmpty { "Server address" }, valid, probe, Modifier.fillMaxWidth().height(DirectPreviewHeight))
         DialogButtons {
             TextButton(text = "Cancel", onClick = onDismiss, size = ControlSize.Large)

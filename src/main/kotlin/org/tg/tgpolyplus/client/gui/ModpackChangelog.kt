@@ -1,11 +1,11 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.tg.tgoneconfig.api.ui.v1.ChangelogSource
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgpolyplus.client.TGPolyPlusClient
 import org.tg.tgpolyplus.client.features.ModpackDiff
 import org.tg.tgpolyplus.libs.ktor.client.request.get

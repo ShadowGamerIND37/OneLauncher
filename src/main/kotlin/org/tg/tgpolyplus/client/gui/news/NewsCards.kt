@@ -1,8 +1,8 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.news
 
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -22,7 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SocialTextPrimary
 import org.tg.tgpolyplus.client.gui.ThemedIcon
 import org.tg.tgpolyplus.client.gui.rememberRemoteImage
@@ -37,7 +37,7 @@ private const val MARK_SCALE = 0.34f
 @Composable
 internal fun NewsCover(post: NewsPost, modifier: Modifier, height: Dp) {
     val image = rememberRemoteImage(post.image)
-    val accent = OneConfigTheme.accent
+    val accent = TGOneConfigTheme.accent
     Box(
         modifier.background(Brush.verticalGradient(listOf(accent.copy(alpha = FALLBACK_TOP_ALPHA), accent.copy(alpha = FALLBACK_BOTTOM_ALPHA)))),
         contentAlignment = Alignment.Center,
@@ -53,7 +53,7 @@ internal fun NewsCover(post: NewsPost, modifier: Modifier, height: Dp) {
 @Composable
 internal fun NewsKicker(text: String, unread: Boolean, modifier: Modifier = Modifier) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        if (unread) Box(Modifier.size(7.dp).clip(OneConfigTheme.current.circleShape).background(OneConfigTheme.accent))
-        Text(text, color = if (unread) SocialTextPrimary else OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.caption.copy(fontWeight = FontWeight.Medium, letterSpacing = 0.2.sp), maxLines = 1, softWrap = false)
+        if (unread) Box(Modifier.size(7.dp).clip(TGOneConfigTheme.current.circleShape).background(TGOneConfigTheme.accent))
+        Text(text, color = if (unread) SocialTextPrimary else TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.caption.copy(fontWeight = FontWeight.Medium, letterSpacing = 0.2.sp), maxLines = 1, softWrap = false)
     }
 }

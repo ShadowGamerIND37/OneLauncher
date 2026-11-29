@@ -20,7 +20,7 @@ object WWaypointsCompat {
             val onHypixel = ServerUtils.isOnHypixel()
             if (onHypixel == isOnHypixel) return@eventHandler
             isOnHypixel = onHypixel
-            // wWaypoints only tells its listeners (like OneConfig's greyed out rows) about policy changes the server sends
+            // wWaypoints only tells its listeners (like TG OneConfig's greyed out rows) about policy changes the server sends
             ServerFeaturePolicyInvoker.`tgpolyplus$notifyListeners`()
         }
     }

@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class, ExperimentalLayoutApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class, ExperimentalLayoutApi::class)
 
 package org.tg.tgpolyplus.client.gui.menuwardrobe
 
@@ -51,7 +51,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.Badge
 import org.tg.tgoneconfig.api.ui.v1.components.Chip
 import org.tg.tgoneconfig.api.ui.v1.components.ControlIndication
@@ -67,11 +67,11 @@ import org.tg.tgoneconfig.api.ui.v1.components.SelectionDefaults
 import org.tg.tgoneconfig.api.ui.v1.components.SurfaceKind
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.components.selectableRow
 import org.tg.tgoneconfig.api.ui.v1.components.themedSurface
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.cosmetics.MojangCape
 import org.tg.tgpolyplus.client.gui.ThemedIcon
 import org.tg.tgpolyplus.client.gui.lobbyshell.CustomizeKit
@@ -175,7 +175,7 @@ internal fun OutlineIconButton(icon: String, modifier: Modifier = Modifier, onCl
         "close" -> "Close"
         else -> icon.replace('-', ' ')
     }
-    val text = OneConfigTheme.current.textColor
+    val text = TGOneConfigTheme.current.textColor
     IconButton(
         icon = icon,
         contentDescription = description,
@@ -346,12 +346,12 @@ private fun PickerGrid(model: PickerModel, shown: List<PickerEntry>, grid: LazyG
 private fun PickerTile(entry: PickerEntry, model: PickerModel, selected: Boolean, onClick: () -> Unit) {
     val hover = rememberHoverState()
     TryOnWhileHovered(entry, hover.hovered, model.onHover)
-    val theme = OneConfigTheme.current
-    val shape = OneConfigTheme.shape(TileRadius)
+    val theme = TGOneConfigTheme.current
+    val shape = TGOneConfigTheme.shape(TileRadius)
     Column(
         Modifier
             .fillMaxWidth()
-            .then(if (entry.equipped && !selected) Modifier.border(1.5.dp, OneConfigTheme.accent, shape) else Modifier)
+            .then(if (entry.equipped && !selected) Modifier.border(1.5.dp, TGOneConfigTheme.accent, shape) else Modifier)
             .hoverable(hover.interactionSource)
             .selectableRow(selected, onClick, entry.name, shape, style = ItemSelectionStyle.Accent, interactionSource = hover.interactionSource)
             .padding(6.dp),
@@ -362,7 +362,7 @@ private fun PickerTile(entry: PickerEntry, model: PickerModel, selected: Boolean
             Modifier
                 .fillMaxWidth()
                 .aspectRatio(1f)
-                .themedSurface(SurfaceKind.Field, OneConfigTheme.shape(8.dp), glass = false),
+                .themedSurface(SurfaceKind.Field, TGOneConfigTheme.shape(8.dp), glass = false),
         ) {
             EntryArt(entry, model, Modifier.fillMaxSize().padding(6.dp))
             if (entry.equipped) EquippedCheck(Modifier.align(Alignment.TopEnd).padding(4.dp))
@@ -383,7 +383,7 @@ private fun PickerTile(entry: PickerEntry, model: PickerModel, selected: Boolean
 @Composable
 private fun EquippedCheck(modifier: Modifier) {
     Box(
-        modifier.size(18.dp).clip(CircleShape).background(OneConfigTheme.accent),
+        modifier.size(18.dp).clip(CircleShape).background(TGOneConfigTheme.accent),
         contentAlignment = Alignment.Center,
     ) {
         LobbyIcon("check", SelectionDefaults.itemContentColor(true, ItemSelectionStyle.Accent), 12.dp)
@@ -392,16 +392,16 @@ private fun EquippedCheck(modifier: Modifier) {
 
 @Composable
 private fun GetMoreTile(onClick: () -> Unit) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val color = theme.textColorSecondary
-    val shape = OneConfigTheme.shape(TileRadius)
+    val shape = TGOneConfigTheme.shape(TileRadius)
     Column(
         Modifier
             .fillMaxWidth()
             .aspectRatio(0.8f)
             .clip(shape)
             .border(1.dp, theme.textColorSecondary.copy(alpha = 0.25f), shape)
-            .oneConfigClickable("Get more in the Marketplace", onClick, shape = shape, recipe = OutlineOnHover)
+            .tgOneConfigClickable("Get more in the Marketplace", onClick, shape = shape, recipe = OutlineOnHover)
             .padding(6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
@@ -414,7 +414,7 @@ private fun GetMoreTile(onClick: () -> Unit) {
 @Composable
 private fun NoMatches(modifier: Modifier) {
     Box(modifier, contentAlignment = Alignment.TopCenter) {
-        Text("Nothing matches", color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.small)
+        Text("Nothing matches", color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.small)
     }
 }
 
@@ -487,5 +487,5 @@ private fun AuraControl(aura: AuraChoice) {
 
 @Composable
 internal fun SlotPlaceholder() {
-    ThemedIcon("plus", OneConfigTheme.current.textColorSecondary, 14.dp)
+    ThemedIcon("plus", TGOneConfigTheme.current.textColorSecondary, 14.dp)
 }

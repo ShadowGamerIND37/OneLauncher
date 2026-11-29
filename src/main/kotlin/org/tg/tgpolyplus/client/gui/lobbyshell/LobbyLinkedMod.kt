@@ -1,15 +1,15 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.DropdownMenu
 import org.tg.tgoneconfig.api.ui.v1.components.MenuAction
 import org.tg.tgoneconfig.api.ui.v1.components.MenuItemSize
 import org.tg.tgoneconfig.api.ui.v1.components.Placement
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.hoverable
@@ -98,15 +98,15 @@ internal fun LinkedModButton(modifier: Modifier) {
         modifier
             .height(LobbyLayout.BarHeight)
             .panel()
-            .border(1.dp, if (hover.hovered) SocialHoverBorder else Color.Transparent, OneConfigTheme.shape(20.dp))
+            .border(1.dp, if (hover.hovered) SocialHoverBorder else Color.Transparent, TGOneConfigTheme.shape(20.dp))
             .hoverable(hover.interactionSource)
-            .oneConfigClickable(LinkedModMenus.displayName ?: LINKED_MOD_CAPTION, { open = !open }, shape = OneConfigTheme.shape(20.dp))
+            .tgOneConfigClickable(LinkedModMenus.displayName ?: LINKED_MOD_CAPTION, { open = !open }, shape = TGOneConfigTheme.shape(20.dp))
             .padding(horizontal = 12.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             LinkedModLogo()
-            Text(LinkedModMenus.displayName ?: LINKED_MOD_CAPTION, style = OneConfigTheme.current.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            Text(LinkedModMenus.displayName ?: LINKED_MOD_CAPTION, style = TGOneConfigTheme.current.typography.body, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         }
         if (open) LobbyUserTheme { LinkedModMenu(entries) { open = false } }
     }

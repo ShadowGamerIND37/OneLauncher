@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.pausescreen
 
@@ -30,16 +30,16 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.BadgeTone
 import org.tg.tgoneconfig.api.ui.v1.components.StatusDot
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusPauseConfig
 import org.tg.tgpolyplus.client.gui.SocialDangerText
 import org.tg.tgpolyplus.client.gui.SocialTextPrimary
@@ -83,7 +83,7 @@ internal fun BoxScope.ClassicScreen(screen: TGLauncherPauseScreen, narrow: Boole
     val place = rememberPlace()
     val state = rememberPauseState()
     val layout = classicLayout(screen.capture.entries)
-    Box(Modifier.matchParentSize().graphicsLayer { alpha = reveal }.background(OneConfigTheme.current.pageBackground.copy(alpha = CLASSIC_DIM)))
+    Box(Modifier.matchParentSize().graphicsLayer { alpha = reveal }.background(TGOneConfigTheme.current.pageBackground.copy(alpha = CLASSIC_DIM)))
     BoxWithConstraints(Modifier.matchParentSize()) {
         val block = CLASSIC_TITLE + CLASSIC_BUTTON * CLASSIC_ROWS + CLASSIC_GAP * (CLASSIC_ROWS - 1) + CLASSIC_EXTRAS_GAP + CLASSIC_EXTRA
         val top = ((maxHeight - block) / 2).coerceAtLeast(CLASSIC_MARGIN)
@@ -149,7 +149,7 @@ private fun ClassicHeader(title: String, state: PauseState, modifier: Modifier) 
         Text(
             title,
             color = SocialTextPrimary,
-            style = OneConfigTheme.current.typography.title.copy(fontWeight = FontWeight.Medium),
+            style = TGOneConfigTheme.current.typography.title.copy(fontWeight = FontWeight.Medium),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             softWrap = false,
@@ -257,10 +257,10 @@ private fun ClassicButton(
     val hover = rememberHoverState()
     val interaction = hover.interactionSource
     val lit = hover.hovered && enabled
-    val shape = OneConfigTheme.shape(10.dp)
-    val disabledAlpha = OneConfigTheme.current.disabledAlpha
+    val shape = TGOneConfigTheme.shape(10.dp)
+    val disabledAlpha = TGOneConfigTheme.current.disabledAlpha
     val ink = when {
-        accent -> OneConfigTheme.current.accentTextColor
+        accent -> TGOneConfigTheme.current.accentTextColor
         danger -> SocialDangerText
         else -> SocialTextPrimary
     }
@@ -269,19 +269,19 @@ private fun ClassicButton(
             Modifier
                 .fillMaxWidth()
                 .height(CLASSIC_BUTTON)
-                .then(if (accent) Modifier.clip(shape).background(OneConfigTheme.accent, shape) else Modifier.pauseGlass(10.dp))
+                .then(if (accent) Modifier.clip(shape).background(TGOneConfigTheme.accent, shape) else Modifier.pauseGlass(10.dp))
                 .then(if (danger) Modifier.background(SocialDangerText.copy(alpha = if (lit) DANGER_HOVER else DANGER_REST), shape) else Modifier)
                 .rowFrame(false, lit, shape)
                 .graphicsLayer { alpha = if (enabled) 1f else disabledAlpha }
                 .hoverable(interaction)
-                .oneConfigClickable(label, onClick, enabled = enabled, indication = false, interactionSource = interaction)
+                .tgOneConfigClickable(label, onClick, enabled = enabled, indication = false, interactionSource = interaction)
                 .padding(horizontal = 12.dp),
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 label,
                 color = ink,
-                style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium),
+                style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 softWrap = false,
@@ -300,7 +300,7 @@ private fun ExtraButton(
 ) {
     val hover = rememberHoverState()
     val interaction = hover.interactionSource
-    val shape = OneConfigTheme.shape(10.dp)
+    val shape = TGOneConfigTheme.shape(10.dp)
     Box {
         Row(
             Modifier
@@ -308,13 +308,13 @@ private fun ExtraButton(
                 .pauseGlass(10.dp)
                 .rowFrame(false, hover.hovered || active, shape)
                 .hoverable(interaction)
-                .oneConfigClickable(badge?.let { "$label, $it" } ?: label, onClick, indication = false, interactionSource = interaction)
+                .tgOneConfigClickable(badge?.let { "$label, $it" } ?: label, onClick, indication = false, interactionSource = interaction)
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             PauseGlyph(icon, SocialTextPrimary, 16.dp)
-            Text(label, color = SocialTextPrimary, style = OneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, softWrap = false)
+            Text(label, color = SocialTextPrimary, style = TGOneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, softWrap = false)
         }
         if (badge != null) StatusDot(BadgeTone.Accent, Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = 4.dp), size = 8.dp)
     }

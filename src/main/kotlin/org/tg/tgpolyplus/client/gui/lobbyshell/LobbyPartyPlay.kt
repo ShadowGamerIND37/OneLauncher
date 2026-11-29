@@ -1,11 +1,11 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgoneconfig.api.ui.v1.components.PlayerHead
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -178,12 +178,12 @@ internal fun PlayTogetherBanner(modifier: Modifier) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             PlayerHead(playerId = seedOf(current.leader), size = 36.dp, modifier = Modifier, shape = headShape(36.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(bannerTitle(current, seconds, where), style = OneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                bannerDetail(current)?.let { Text(it, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
+                Text(bannerTitle(current, seconds, where), style = TGOneConfigTheme.current.typography.body.copy(fontSize = 16.sp, fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                bannerDetail(current)?.let { Text(it, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
             }
             BannerActions(current)
         }
-        current.warning?.let { Text(it, color = SocialDangerText, style = OneConfigTheme.current.typography.small) }
+        current.warning?.let { Text(it, color = SocialDangerText, style = TGOneConfigTheme.current.typography.small) }
         if (current.leading) LeaderStatus(current)
     }
 }
@@ -230,8 +230,8 @@ private fun LeaderStatus(play: PlayTogether.Active) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     PlayerHead(playerId = seedOf(member.player), size = 22.dp, modifier = Modifier, shape = headShape(22.dp))
                     Column {
-                        Text(names[member.player] ?: PlayerNamesRepository.nameOr(member.player), style = OneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                        Text(label, color = statusColor(response), style = OneConfigTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                        Text(names[member.player] ?: PlayerNamesRepository.nameOr(member.player), style = TGOneConfigTheme.current.typography.small.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                        Text(label, color = statusColor(response), style = TGOneConfigTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
                     }
                 }
             }
@@ -254,7 +254,7 @@ private fun statusText(response: PlayResponse?, reason: PlayReason?): String = w
 private fun statusColor(response: PlayResponse?) = when (response) {
     PlayResponse.Joined -> SocialSuccessText
     PlayResponse.Incompatible, PlayResponse.Failed -> SocialDangerText
-    else -> OneConfigTheme.current.mutedText
+    else -> TGOneConfigTheme.current.mutedText
 }
 
 @Composable

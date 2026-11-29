@@ -1,19 +1,19 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ProvideThemeVariant
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 
 private val LocalUserLight = compositionLocalOf<Boolean?> { null }
 
 @Composable
 internal fun LobbyDarkChrome(content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalUserLight provides OneConfigTheme.current.isLight) {
+    CompositionLocalProvider(LocalUserLight provides TGOneConfigTheme.current.isLight) {
         ProvideThemeVariant(dark = true, keepAccent = true, content = content)
     }
 }

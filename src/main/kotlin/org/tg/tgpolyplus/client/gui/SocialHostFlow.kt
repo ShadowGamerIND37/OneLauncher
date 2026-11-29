@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
@@ -44,7 +44,7 @@ import org.tg.tgpolyplus.client.social.setScreen
 *///?}
 import org.polyfrost.compose.backend.asComposeImageBitmap
 import org.polyfrost.compose.render.PolyBitmap
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ScrollContainer
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
@@ -64,7 +64,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.TextField
 import org.tg.tgoneconfig.api.ui.v1.components.ToggleRow
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
 import org.tg.tgoneconfig.api.ui.v1.components.selectableCard
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusClient
 import org.tg.tgpolyplus.client.gui.lobbysocial.SEARCH_MAX_LENGTH
 import org.tg.tgpolyplus.client.gui.lobbysocial.SocialHosting
@@ -282,7 +282,7 @@ private fun WorldSelectionModal(state: HostFlowState, onCancel: () -> Unit, onNe
 @Composable
 private fun CenteredHint(text: String) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(text, color = SocialTextSecondary, style = OneConfigTheme.current.typography.body)
+        Text(text, color = SocialTextSecondary, style = TGOneConfigTheme.current.typography.body)
     }
 }
 
@@ -309,16 +309,16 @@ private fun WorldCard(entry: HostWorldManager.HostWorldEntry, selected: Boolean,
             Image(
                 bitmap,
                 contentDescription = null,
-                modifier = Modifier.size(64.dp).clip(OneConfigTheme.shape(6.dp)),
+                modifier = Modifier.size(64.dp).clip(TGOneConfigTheme.shape(6.dp)),
                 contentScale = ContentScale.Crop,
             )
         } else {
-            Box(Modifier.size(64.dp).clip(OneConfigTheme.shape(6.dp)).background(SocialCardBackground))
+            Box(Modifier.size(64.dp).clip(TGOneConfigTheme.shape(6.dp)).background(SocialCardBackground))
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(entry.name, style = OneConfigTheme.current.typography.body)
-            Text(socialGameModeLabel(entry.gameMode) + " · " + entry.versionName, color = SocialTextSecondary, style = OneConfigTheme.current.typography.small)
-            Text(socialCompatLabel(entry.compat), color = socialCompatColor(entry.compat), style = OneConfigTheme.current.typography.caption)
+            Text(entry.name, style = TGOneConfigTheme.current.typography.body)
+            Text(socialGameModeLabel(entry.gameMode) + " · " + entry.versionName, color = SocialTextSecondary, style = TGOneConfigTheme.current.typography.small)
+            Text(socialCompatLabel(entry.compat), color = socialCompatColor(entry.compat), style = TGOneConfigTheme.current.typography.caption)
         }
     }
 }
@@ -339,7 +339,7 @@ private fun WorldConfigurationModal(
         Text(
             "Choose how ${state.selected?.name ?: "this world"} will be hosted for your friends.",
             color = SocialTextSecondary,
-            style = OneConfigTheme.current.typography.body,
+            style = TGOneConfigTheme.current.typography.body,
         )
 
         if (!published) {
@@ -389,7 +389,7 @@ private fun WorldConfigurationModal(
                 )
             }
             if (!portValid) {
-                Text("Port must be between 1 and 65535.", color = SocialDangerText, style = OneConfigTheme.current.typography.small)
+                Text("Port must be between 1 and 65535.", color = SocialDangerText, style = TGOneConfigTheme.current.typography.small)
             }
             //?}
         } else {
@@ -463,7 +463,7 @@ private fun socialHostModeLabel(mode: HostMode): String = when (mode) {
 @Composable
 private fun FormRow(label: String, content: @Composable () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, modifier = Modifier.weight(1f), style = OneConfigTheme.current.typography.body)
+        Text(label, modifier = Modifier.weight(1f), style = TGOneConfigTheme.current.typography.body)
         content()
     }
 }
@@ -517,11 +517,11 @@ private fun InviteFriendsModal(
         }
 
         when (val status = eosStatus) {
-            EosStatus.Connecting -> Text("Connecting to Poly+ multiplayer services...", color = SocialTextSecondary, style = OneConfigTheme.current.typography.small)
-            is EosStatus.Failed -> Text(status.reason + " You can still host on LAN.", color = OneConfigTheme.current.warning, style = OneConfigTheme.current.typography.small)
+            EosStatus.Connecting -> Text("Connecting to Poly+ multiplayer services...", color = SocialTextSecondary, style = TGOneConfigTheme.current.typography.small)
+            is EosStatus.Failed -> Text(status.reason + " You can still host on LAN.", color = TGOneConfigTheme.current.warning, style = TGOneConfigTheme.current.typography.small)
             EosStatus.Ready -> {}
         }
-        state.hostError?.let { Text(it, color = SocialDangerText, style = OneConfigTheme.current.typography.small) }
+        state.hostError?.let { Text(it, color = SocialDangerText, style = TGOneConfigTheme.current.typography.small) }
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             TextButton(
@@ -600,8 +600,8 @@ private fun GroupInviteRow(group: GroupSummary, selfId: String, invitees: Set<St
     ) {
         SocialGroupAvatar(members, 32.dp, ringColor = SocialPopupBackground)
         Column(Modifier.weight(1f)) {
-            Text(group.name ?: "Group", style = OneConfigTheme.current.typography.body)
-            Text("${members.size} members", color = SocialTextSecondary, style = OneConfigTheme.current.typography.caption)
+            Text(group.name ?: "Group", style = TGOneConfigTheme.current.typography.body)
+            Text("${members.size} members", color = SocialTextSecondary, style = TGOneConfigTheme.current.typography.caption)
         }
         InviteToggleButton(
             invited = allInvited,
@@ -619,7 +619,7 @@ private fun FriendInviteRow(friend: Friend, invited: Boolean, onToggle: (Boolean
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         SocialAvatar(friend.player, 32.dp)
-        Text(PlayerNamesRepository.displayName(friend.player), modifier = Modifier.weight(1f), style = OneConfigTheme.current.typography.body)
+        Text(PlayerNamesRepository.displayName(friend.player), modifier = Modifier.weight(1f), style = TGOneConfigTheme.current.typography.body)
         InviteToggleButton(invited, if (invited) "Invited" else "Invite") { onToggle(!invited) }
     }
 }
@@ -631,7 +631,7 @@ private fun InviteToggleButton(invited: Boolean, label: String, onClick: () -> U
         icon = if (invited) SOCIAL_ASSETS + "check.svg" else SOCIAL_ASSETS + "user-plus-01.svg",
         contentDescription = label,
         onClick = onClick,
-        modifier = if (invited) Modifier.size(34.dp).clip(shape).background(OneConfigTheme.accent.asSocialSelected) else Modifier.size(34.dp),
+        modifier = if (invited) Modifier.size(34.dp).clip(shape).background(TGOneConfigTheme.accent.asSocialSelected) else Modifier.size(34.dp),
         tooltipPlacement = TooltipPlacement.BelowStart,
         tint = SocialTextPrimary,
         shape = shape,
@@ -663,7 +663,7 @@ private fun socialCompatLabel(compat: HostWorldManager.Compat): String = when (c
 @Composable
 private fun socialCompatColor(compat: HostWorldManager.Compat) = when (compat) {
     HostWorldManager.Compat.CURRENT -> SocialTextSecondary
-    HostWorldManager.Compat.OLDER -> OneConfigTheme.current.warning
+    HostWorldManager.Compat.OLDER -> TGOneConfigTheme.current.warning
     HostWorldManager.Compat.NEWER -> SocialDangerText
     HostWorldManager.Compat.INCOMPATIBLE -> SocialDangerText
 }

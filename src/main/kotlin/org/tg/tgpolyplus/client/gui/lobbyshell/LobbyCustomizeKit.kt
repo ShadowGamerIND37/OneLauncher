@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
@@ -43,7 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.A11yRole
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
@@ -60,7 +60,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.ToggleRow
 import org.tg.tgoneconfig.api.ui.v1.components.UiSound
 import org.tg.tgoneconfig.api.ui.v1.components.playUiSound
 import org.tg.tgoneconfig.api.ui.v1.components.selectableRow
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SOCIAL_ASSETS
 import org.tg.tgpolyplus.client.lobby.LobbyFraming
 import kotlin.math.roundToInt
@@ -130,8 +130,8 @@ internal fun PanelHeader(title: String, onClose: () -> Unit, onBack: (() -> Unit
         Text(
             title,
             Modifier.weight(1f),
-            color = OneConfigTheme.current.textColor,
-            style = OneConfigTheme.current.typography.titleSmall,
+            color = TGOneConfigTheme.current.textColor,
+            style = TGOneConfigTheme.current.typography.titleSmall,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             softWrap = false,
@@ -178,7 +178,7 @@ internal fun PanelSection(
     trailing: (@Composable RowScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (divider) Divider(Modifier.fillMaxWidth().padding(bottom = 6.dp))
         if (title != null || trailing != null) {
@@ -201,7 +201,7 @@ internal fun PanelSection(
 
 @Composable
 internal fun PanelHint(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier.fillMaxWidth(), color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.small)
+    Text(text, modifier.fillMaxWidth(), color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.small)
 }
 
 @Composable
@@ -213,8 +213,8 @@ internal fun DrillRow(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    val theme = OneConfigTheme.current
-    val shape = OneConfigTheme.shape(CustomizeKit.RowRadius)
+    val theme = TGOneConfigTheme.current
+    val shape = TGOneConfigTheme.shape(CustomizeKit.RowRadius)
     Row(
         modifier
             .fillMaxWidth()
@@ -302,9 +302,9 @@ internal fun <T> Segmented(
     columns: Int = options.size,
     enabled: Boolean = true,
 ) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val perRow = columns.coerceAtLeast(1)
-    val itemShape = OneConfigTheme.shape(8.dp)
+    val itemShape = TGOneConfigTheme.shape(8.dp)
     Column(
         modifier
             .fillMaxWidth()
@@ -349,8 +349,8 @@ internal fun ResetRow(
     label: String = "Reset to default",
     enabled: Boolean = true,
 ) {
-    val theme = OneConfigTheme.current
-    val shape = OneConfigTheme.shape(CustomizeKit.RowRadius)
+    val theme = TGOneConfigTheme.current
+    val shape = TGOneConfigTheme.shape(CustomizeKit.RowRadius)
     Row(
         modifier
             .fillMaxWidth()

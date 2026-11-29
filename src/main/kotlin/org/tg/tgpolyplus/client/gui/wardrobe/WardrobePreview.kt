@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.wardrobe
 
@@ -39,14 +39,14 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ScrollContainer
 import org.tg.tgoneconfig.api.ui.v1.components.Chip
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.SurfaceKind
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.themedSurface
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.cosmetics.CosmeticAssetCache
 import org.tg.tgpolyplus.client.cosmetics.CosmeticCatalog
 import org.tg.tgpolyplus.client.cosmetics.CosmeticService
@@ -90,7 +90,7 @@ internal fun PreviewPanel(
     val previewHeightPx = with(LocalDensity.current) { PREVIEW_HEIGHT.roundToPx() }
     val previewShift = if (hasHeader) (headerHeight - (panelHeight - previewHeightPx) / 2).coerceAtLeast(0) else 0
     Box(
-        modifier = modifier.themedSurface(SurfaceKind.Card, OneConfigTheme.shape(12.dp), glass = false)
+        modifier = modifier.themedSurface(SurfaceKind.Card, TGOneConfigTheme.shape(12.dp), glass = false)
             .onSizeChanged { panelHeight = it.height },
     ) {
         val hasHeadCosmetic = selectionPreview?.hasHeadCosmetic
@@ -112,12 +112,12 @@ internal fun PreviewPanel(
         ) {
             if (title != null) {
                 Column {
-                    Text(title, color = OneConfigTheme.current.textColor, style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium))
-                    subtitle?.let { Text(it, color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.small) }
+                    Text(title, color = TGOneConfigTheme.current.textColor, style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium))
+                    subtitle?.let { Text(it, color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.small) }
                 }
             }
             if (status != null) {
-                Text(status, color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.small)
+                Text(status, color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.small)
             }
         }
         val variants = if (selected != null && selected.hasVariants) selected.variants else emptyList()
@@ -129,11 +129,11 @@ internal fun PreviewPanel(
                 if (variants.isNotEmpty()) {
                     Column(
                         modifier = Modifier.fillMaxWidth()
-                            .themedSurface(SurfaceKind.Field, OneConfigTheme.shape(12.dp), glass = false)
+                            .themedSurface(SurfaceKind.Field, TGOneConfigTheme.shape(12.dp), glass = false)
                             .padding(10.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Text("Variants", color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.small)
+                        Text("Variants", color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.small)
                         VariantChips(variants, selectedVariantId, onSelectVariant)
                     }
                 }
@@ -235,7 +235,7 @@ private fun PreviewPill(
     Box(modifier) {
         Row(
             modifier = Modifier
-                .themedSurface(SurfaceKind.Field, OneConfigTheme.shape(PILL_RADIUS), glass = false)
+                .themedSurface(SurfaceKind.Field, TGOneConfigTheme.shape(PILL_RADIUS), glass = false)
                 .padding(horizontal = 8.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -267,7 +267,7 @@ internal fun VariantPicker(
     ownedVariantIds: Set<Int> = emptySet(),
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-        Text("Variant", color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.small)
+        Text("Variant", color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.small)
         VariantChips(variants, selectedVariantId, onSelect, ownedVariantIds)
     }
 }
@@ -297,7 +297,7 @@ internal fun VariantChips(
 
 @Composable
 private fun VariantChip(variant: CosmeticVariantUi, selected: Boolean, dimmed: Boolean, onClick: () -> Unit) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val swatchVersion = CosmeticSwatches.version
     val art = remember(variant.artId, swatchVersion) { CosmeticSwatches.get(variant.artId) }
     val dimAlpha = if (dimmed) theme.disabledAlpha else 1f
@@ -309,7 +309,7 @@ private fun VariantChip(variant: CosmeticVariantUi, selected: Boolean, dimmed: B
         size = ControlSize.Compact,
         sound = null,
         leading = {
-            Box(Modifier.size(width = 13.dp, height = 20.dp).clip(OneConfigTheme.shape(4.dp)).background(theme.chipBackground)) {
+            Box(Modifier.size(width = 13.dp, height = 20.dp).clip(TGOneConfigTheme.shape(4.dp)).background(theme.chipBackground)) {
                 when (art) {
                     is SwatchArt.Picture -> Image(
                         bitmap = art.bitmap,

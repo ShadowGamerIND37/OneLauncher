@@ -1,8 +1,8 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import androidx.compose.runtime.Composable
 import com.mojang.blaze3d.platform.InputConstants
 //? if >= 26.1 {
@@ -13,10 +13,10 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 /*import net.minecraft.client.gui.screen.Screen
 *///?}
 import org.tg.tgoneconfig.api.ui.v1.components.ProvidePopupSounds
-import org.tg.tgoneconfig.api.ui.v1.platform.OneConfigComposeScreen
+import org.tg.tgoneconfig.api.ui.v1.platform.TGOneConfigComposeScreen
 import org.tg.tgoneconfig.api.ui.v1.keybind.KeybindManager
 import org.tg.tgoneconfig.api.ui.v1.keybind.TextInputFocus
-import org.tg.tgoneconfig.internal.OneConfigConfig
+import org.tg.tgoneconfig.internal.TGOneConfigConfig
 import org.tg.tgpolyplus.client.gui.lobbyshell.LobbyShell
 import org.tg.tgpolyplus.client.gui.lobbyshell.LobbyPage
 import org.tg.tgpolyplus.client.gui.lobbyshell.LobbyRoot
@@ -29,7 +29,7 @@ import java.nio.file.Path
 import org.tg.tgpolyplus.client.gui.screens.packs.PackDrops
 //?}
 
-class TGPolyPlusLobbyScreen internal constructor(firstPage: LobbyPage) : OneConfigComposeScreen(previous = null) {
+class TGPolyPlusLobbyScreen internal constructor(firstPage: LobbyPage) : TGOneConfigComposeScreen(previous = null) {
     constructor() : this(LobbyPage.Home)
 
     internal val lobby = LobbyShell(this, firstPage)
@@ -74,8 +74,8 @@ class TGPolyPlusLobbyScreen internal constructor(firstPage: LobbyPage) : OneConf
         if (lobby.setup && StartupAccessibility.handleKey(key, modifiers)) return true
         if (lobby.setup && OnboardingKeyCapture.capture(key)) return true
         if (lobby.skipIntro()) return true
-        if (!lobby.setup && !TextInputFocus.isTyping && opensOneConfig(key, modifiers)) {
-            TGPolyPlusOneConfigIntegration.openSettingsReturning()
+        if (!lobby.setup && !TextInputFocus.isTyping && opensTGOneConfig(key, modifiers)) {
+            TGPolyPlusTGOneConfigIntegration.openSettingsReturning()
             return true
         }
         if (key == InputConstants.KEY_ESCAPE) {
@@ -137,8 +137,8 @@ class TGPolyPlusLobbyScreen internal constructor(firstPage: LobbyPage) : OneConf
 
     internal fun showPage(page: LobbyPage) = lobby.show(page)
 
-    private fun opensOneConfig(key: Int, modifiers: Int): Boolean {
-        val bind = OneConfigConfig.oneConfigKeybind
+    private fun opensTGOneConfig(key: Int, modifiers: Int): Boolean {
+        val bind = TGOneConfigConfig.tgOneConfigKeybind
         if (bind.keyCodes?.contains(key) != true || bind.mouseBtns?.isNotEmpty() == true) return false
         return bind.test(KeybindManager.heldKeys + key, emptySet(), (modifiers and MODIFIER_MASK).toByte())
     }

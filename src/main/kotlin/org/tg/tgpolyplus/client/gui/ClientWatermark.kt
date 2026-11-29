@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
@@ -22,11 +22,11 @@ import androidx.compose.ui.unit.Dp
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.Screen
 import org.tg.tgoneconfig.api.platform.v1.Platform
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.Icon
 import org.polyfrost.compose.minecraft.hud.HudLayer
-import org.tg.tgoneconfig.api.ui.v1.platform.OneConfigComposeOptions
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.platform.TGOneConfigComposeOptions
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusConfig
 import org.tg.tgpolyplus.client.utils.ClientPlatform
 import org.tg.tgpolyplus.privacy.LauncherEnvironment
@@ -86,7 +86,7 @@ object ClientWatermark {
 
     private var style by mutableStateOf<Style?>(null)
 
-    private val layer = HudLayer("client_watermark", OneConfigComposeOptions) { Content() }.apply { acceptsInput = false }
+    private val layer = HudLayer("client_watermark", TGOneConfigComposeOptions) { Content() }.apply { acceptsInput = false }
 
     @JvmStatic
     fun visibleOn(screen: Screen): Boolean =
@@ -264,12 +264,12 @@ object ClientWatermark {
     private fun Content() {
         val current = style ?: return
         val unit = with(LocalDensity.current) { current.unit.toDp() }
-        val color = if (current.accent) OneConfigTheme.accent else Color(current.color)
+        val color = if (current.accent) TGOneConfigTheme.accent else Color(current.color)
         val offsetX = if (centeredX(current.position)) 0f else current.offsetX
         val offsetY = if (centeredY(current.position)) 0f else current.offsetY
         Box(Modifier.fillMaxSize().padding(horizontal = unit * offsetX, vertical = unit * offsetY)) {
             Box(Modifier.align(alignment(current.position))) {
-                Mark(OneConfigTheme.current.onMediaShadow.copy(alpha = SHADOW_ALPHA), unit, Modifier.offset(y = unit * SHADOW_OFFSET))
+                Mark(TGOneConfigTheme.current.onMediaShadow.copy(alpha = SHADOW_ALPHA), unit, Modifier.offset(y = unit * SHADOW_OFFSET))
                 Mark(color, unit, Modifier)
             }
         }

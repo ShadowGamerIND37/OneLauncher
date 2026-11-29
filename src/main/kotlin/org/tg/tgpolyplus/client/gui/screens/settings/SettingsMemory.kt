@@ -5,8 +5,8 @@ import net.minecraft.client.gui.screens.Screen
 //?} else {
 /*import net.minecraft.client.gui.screen.Screen
 *///?}
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
-import org.tg.tgoneconfig.api.ui.v1.OneConfigUI
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.TGOneConfigUI
 import org.tg.tgpolyplus.client.gui.pausescreen.TGLauncherPauseScreen
 import org.tg.tgpolyplus.client.gui.pausescreen.PauseRouter
 import org.tg.tgpolyplus.client.utils.ClientPlatform
@@ -71,12 +71,12 @@ object SettingsMemory {
         open()
     }
 
-    @OptIn(ExperimentalOneConfigUiApi::class)
+    @OptIn(ExperimentalTGOneConfigUiApi::class)
     @JvmStatic
     fun returning(): Screen? {
         if (!awaitingClose) return null
         awaitingClose = false
-        if (!OneConfigUI.isOneConfigScreen(ClientPlatform.currentScreen())) return null
+        if (!TGOneConfigUI.isTGOneConfigScreen(ClientPlatform.currentScreen())) return null
         if (ClientPlatform.inWorld() != hostInWorld) return null
         return target
     }

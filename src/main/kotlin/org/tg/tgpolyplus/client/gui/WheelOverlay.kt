@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui
 
@@ -15,7 +15,7 @@ import org.lwjgl.system.windows.User32
 //?}
 import org.tg.tgoneconfig.api.event.v1.eventHandler
 import org.tg.tgoneconfig.api.event.v1.events.TickEvent
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.RadialMenu
 import org.tg.tgoneconfig.api.ui.v1.components.RadialMenuDefaults
@@ -23,7 +23,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.RadialMenuInput
 import org.tg.tgoneconfig.api.ui.v1.components.RadialMenuItem
 import org.tg.tgoneconfig.api.ui.v1.components.RadialMenuState
 import org.polyfrost.compose.minecraft.hud.HudLayer
-import org.tg.tgoneconfig.api.ui.v1.platform.OneConfigComposeOptions
+import org.tg.tgoneconfig.api.ui.v1.platform.TGOneConfigComposeOptions
 import org.tg.tgpolyplus.client.ping.PingGraphics
 import org.tg.tgpolyplus.client.ping.PingInput
 import org.tg.tgpolyplus.client.utils.ClientPlatform
@@ -74,7 +74,7 @@ object WheelOverlay {
     private var scrollAccum = 0.0
     private var started = false
 
-    private val layer = HudLayer("radial_wheel", OneConfigComposeOptions) { Content() }.apply { acceptsInput = false }
+    private val layer = HudLayer("radial_wheel", TGOneConfigComposeOptions) { Content() }.apply { acceptsInput = false }
 
     val isOpen: Boolean get() = session != null
 

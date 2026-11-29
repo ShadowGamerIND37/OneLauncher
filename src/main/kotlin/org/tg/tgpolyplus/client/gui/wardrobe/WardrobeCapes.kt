@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.wardrobe
 
@@ -25,22 +25,22 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.A11yRole
 import org.tg.tgoneconfig.api.ui.v1.components.Icon
 import org.tg.tgoneconfig.api.ui.v1.components.Switch
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusCosmeticsConfig
 import org.tg.tgpolyplus.client.cosmetics.CapeResolver
 
 @Composable
 internal fun CapeGroupHeading(title: String, note: String, forceToggle: Boolean) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Row(
         modifier = Modifier.fillMaxWidth().height(28.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -57,7 +57,7 @@ internal fun CapeGroupHeading(title: String, note: String, forceToggle: Boolean)
 internal fun ForceCapesToggle() {
     var forced by remember { mutableStateOf(TGPolyPlusCosmeticsConfig.forceTGPolyPlusCapes) }
     val modName = CapeResolver.localOverrideModName
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val toggle = {
         forced = !forced
         TGPolyPlusCosmeticsConfig.forceTGPolyPlusCapes = forced
@@ -76,7 +76,7 @@ internal fun ForceCapesToggle() {
         Row(
             modifier = Modifier
                 .hoverable(hover.interactionSource)
-                .oneConfigClickable(label, toggle, role = A11yRole.Switch, checked = forced, indication = false, interactionSource = hover.interactionSource),
+                .tgOneConfigClickable(label, toggle, role = A11yRole.Switch, checked = forced, indication = false, interactionSource = hover.interactionSource),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -93,7 +93,7 @@ internal fun ForceCapesToggle() {
 
 @Composable
 private fun InfoTip(text: String) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     TooltipBox(text, Modifier.size(16.dp), TooltipPlacement.AboveStart) {
         Box(Modifier.size(16.dp), contentAlignment = Alignment.Center) {
             Icon(name = "info", contentDescription = null, modifier = Modifier.size(14.dp), tint = theme.textColorSecondary)
@@ -103,14 +103,14 @@ private fun InfoTip(text: String) {
 
 @Composable
 internal fun CapeSectionNote(text: String) {
-    val shape = OneConfigTheme.shape(16.dp)
+    val shape = TGOneConfigTheme.shape(16.dp)
     Box(
         modifier = Modifier.fillMaxWidth().height(57.dp)
             .clip(shape)
-            .border(1.dp, OneConfigTheme.current.borderColor, shape)
+            .border(1.dp, TGOneConfigTheme.current.borderColor, shape)
             .padding(horizontal = 16.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
-        Text(text, color = OneConfigTheme.current.textColorSecondary, style = OneConfigTheme.current.typography.small)
+        Text(text, color = TGOneConfigTheme.current.textColorSecondary, style = TGOneConfigTheme.current.typography.small)
     }
 }

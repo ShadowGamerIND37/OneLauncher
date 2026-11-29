@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class, ExperimentalFoundationApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class, ExperimentalFoundationApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
@@ -23,9 +23,9 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusLobbyConfig
 import org.tg.tgpolyplus.client.gui.MainMenuReplacement
 import org.tg.tgpolyplus.client.lobby.LobbyMusic
@@ -168,8 +168,8 @@ private fun AmbienceSection(state: CustomizeState) {
         }
     }
     val playing = !muted && music != LobbyMusic.OFF
-    val accent = OneConfigTheme.accent
-    val shape = OneConfigTheme.shape(14.dp)
+    val accent = TGOneConfigTheme.accent
+    val shape = TGOneConfigTheme.shape(14.dp)
     PanelSection(
         "Ambience & music",
         Modifier

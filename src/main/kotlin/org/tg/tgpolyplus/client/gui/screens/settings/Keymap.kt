@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.screens.settings
 
@@ -47,7 +47,7 @@ import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.ArrowDirection
 import org.tg.tgoneconfig.api.ui.v1.components.ArrowKey
 import org.tg.tgoneconfig.api.ui.v1.components.Chip
@@ -59,9 +59,9 @@ import org.tg.tgoneconfig.api.ui.v1.components.Select
 import org.tg.tgoneconfig.api.ui.v1.components.SurfaceKind
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.themedSurface
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgoneconfig.api.ui.v1.theme.ThemeStyle
 import java.util.Locale
 
@@ -368,7 +368,7 @@ private fun KeymapHeader(showFree: Boolean, onShowFree: (Boolean) -> Unit) {
         icon = "keyboard",
         contentPadding = PaddingValues(),
         textStyle = SectionHeaderDefaults.labelStyle,
-        color = OneConfigTheme.current.textColorSecondary,
+        color = TGOneConfigTheme.current.textColorSecondary,
         uppercase = false,
         iconSize = 18.dp,
     ) {
@@ -385,13 +385,13 @@ private fun KeymapHeader(showFree: Boolean, onShowFree: (Boolean) -> Unit) {
 }
 
 @Composable
-private fun freeColor(): Color = OneConfigTheme.current.success
+private fun freeColor(): Color = TGOneConfigTheme.current.success
 
 @Composable
 private fun KeymapFooter(showFree: Boolean) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        LegendItem(OneConfigTheme.accent, "In use")
+        LegendItem(TGOneConfigTheme.accent, "In use")
         LegendItem(theme.error, "Clashing")
         LegendItem(if (showFree) freeColor() else lerp(theme.componentBackground, theme.textColor, 0.2f), "Free")
         Spacer(Modifier.weight(1f))
@@ -408,7 +408,7 @@ private fun KeymapFooter(showFree: Boolean) {
 
 @Composable
 private fun LegendItem(color: Color, label: String) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(Modifier.size(7.dp).background(color, theme.shapes.circle))
         Text(label, color = theme.textColorSecondary, style = theme.typography.caption, maxLines = 1)
@@ -417,15 +417,15 @@ private fun LegendItem(color: Color, label: String) {
 
 @Composable
 private fun stateColor(state: KeyState, showFree: Boolean): Color? = when (state) {
-    KeyState.Bound -> OneConfigTheme.accent
-    KeyState.Conflict -> OneConfigTheme.current.error
+    KeyState.Bound -> TGOneConfigTheme.accent
+    KeyState.Conflict -> TGOneConfigTheme.current.error
     KeyState.Free -> if (showFree) freeColor() else null
 }
 
 @Composable
 private fun hoverTint(base: Color?, hovered: Boolean): Color? {
     if (!hovered) return base
-    val text = OneConfigTheme.current.textColor
+    val text = TGOneConfigTheme.current.textColor
     return if (base == null) text else lerp(base, text, 0.3f)
 }
 
@@ -446,7 +446,7 @@ private fun PlacedKey(spec: KeySpec, target: KeyTarget, unit: Dp, originX: Float
         KeyTooltip(target) {
             val click = Modifier
                 .alpha(if (dimmed(state, view) && !hovered && !selected) 0.4f else 1f)
-                .oneConfigClickable(
+                .tgOneConfigClickable(
                     target.label.ifEmpty { "Space" },
                     { view.onSelect(if (selected) null else target.id) },
                     indication = false,
@@ -469,13 +469,13 @@ private fun SelectionRing(width: Dp, height: Dp) {
         Modifier
             .offset((-3).dp, (-3).dp)
             .size(width + 6.dp, height + 6.dp)
-            .border(1.5.dp, OneConfigTheme.accent, OneConfigTheme.current.shapes.medium),
+            .border(1.5.dp, TGOneConfigTheme.accent, TGOneConfigTheme.current.shapes.medium),
     )
 }
 
 @Composable
 private fun KeyLegend(label: String, state: KeyState) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val word = label.length > 1
     val base = theme.typography.captionMedium
     val fit = LocalWordFit.current
@@ -508,7 +508,7 @@ private fun KeyTooltip(target: KeyTarget, content: @Composable () -> Unit) {
 
 @Composable
 private fun KeyTooltipCard(target: KeyTarget) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val view = LocalKeymapView.current
     val state = target.state
     val selected = view?.selected == target.id
@@ -549,7 +549,7 @@ private fun KeyTooltipCard(target: KeyTarget) {
 
 @Composable
 private fun MouseBody(targets: List<KeyTarget>, unit: Dp) {
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val pixel = theme.style == ThemeStyle.Pixel
     val bodyW = unit * 2.4f
     val bodyH = unit * 4.2f
@@ -588,7 +588,7 @@ private fun MouseBody(targets: List<KeyTarget>, unit: Dp) {
 @Composable
 private fun MouseButton(target: KeyTarget, at: Offset, width: Dp, height: Dp, shape: Shape) {
     val view = LocalKeymapView.current ?: return
-    val theme = OneConfigTheme.current
+    val theme = TGOneConfigTheme.current
     val state = target.state
     val selected = view.selected == target.id
     val source = remember { MutableInteractionSource() }
@@ -605,8 +605,8 @@ private fun MouseButton(target: KeyTarget, at: Offset, width: Dp, height: Dp, sh
                     .size(width, height)
                     .alpha(if (dimmed(state, view) && !hovered && !selected) 0.4f else 1f)
                     .background(face, shape)
-                    .border(if (selected) 1.5.dp else 1.dp, if (selected) OneConfigTheme.accent else rim, shape)
-                    .oneConfigClickable(
+                    .border(if (selected) 1.5.dp else 1.dp, if (selected) TGOneConfigTheme.accent else rim, shape)
+                    .tgOneConfigClickable(
                         target.label,
                         { view.onSelect(if (selected) null else target.id) },
                         shape = shape,

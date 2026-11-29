@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
@@ -6,7 +6,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgpolyplus.client.gui.KitDangerColor
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.PlayerHead
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.VisibilityThreshold
@@ -99,8 +99,8 @@ import org.tg.tgoneconfig.api.ui.v1.components.TabItem
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.ToggleRow
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.TGPolyPlusConstants
 import org.tg.tgpolyplus.client.TGPolyPlusMainMenuConfig
 import org.tg.tgpolyplus.client.TGPolyPlusLobbyConfig
@@ -115,7 +115,7 @@ import org.tg.tgpolyplus.client.gui.MainMenuReplacement
 import org.tg.tgpolyplus.client.gui.MenuScale
 import org.tg.tgpolyplus.client.gui.ModIntegrationButtons
 import org.tg.tgpolyplus.client.gui.Outfit
-import org.tg.tgpolyplus.client.gui.TGPolyPlusOneConfigIntegration
+import org.tg.tgpolyplus.client.gui.TGPolyPlusTGOneConfigIntegration
 import org.tg.tgpolyplus.client.gui.SOCIAL_ASSETS
 import org.tg.tgpolyplus.client.gui.SocialBorderColor
 import org.tg.tgpolyplus.client.gui.SocialFieldShape
@@ -279,7 +279,7 @@ private fun AccountsDock(lobby: LobbyShell) {
 @Composable
 private fun BoxScope.LobbyChrome(lobby: LobbyShell, screen: Screen, feed: LobbyFeed, root: IntSize, notch: Int) {
     LobbyDarkChrome {
-        val sceneScrim = OneConfigTheme.current.pageBackground.copy(alpha = 1f)
+        val sceneScrim = TGOneConfigTheme.current.pageBackground.copy(alpha = 1f)
         Box(
             Modifier
                 .fillMaxWidth()
@@ -414,12 +414,12 @@ private fun ChatDock(lobby: LobbyShell, width: Dp, panelWidth: Dp, fill: Boolean
     val party by PartyRepository.party.collectAsState()
     val prompt = !open || (SocialChatLink.active == null && party?.chatGroupId == null)
     val hover = rememberHoverState()
-    val shape = OneConfigTheme.shape(20.dp)
+    val shape = TGOneConfigTheme.shape(20.dp)
     val action = if (prompt) {
         Modifier
             .border(1.dp, if (hover.hovered) SocialHoverBorder else Color.Transparent, shape)
             .hoverable(hover.interactionSource)
-            .oneConfigClickable("Open Social", { lobby.openSocial() }, shape = shape)
+            .tgOneConfigClickable("Open Social", { lobby.openSocial() }, shape = shape)
     } else {
         Modifier
     }
@@ -512,7 +512,7 @@ private fun ProfileCluster(lobby: LobbyShell, screen: Screen) {
         NavIconButton(SOCIAL_ASSETS + "discord.svg", "Join our Discord", { ClientPlatform.openUri(TGPolyPlusConstants.DISCORD_URL) })
         NotificationsButton()
         ModMenuSlot(screen)
-        NavIconButton("settings", "Mods", { TGPolyPlusOneConfigIntegration.openMods() })
+        NavIconButton("settings", "Mods", { TGPolyPlusTGOneConfigIntegration.openMods() })
         NavIconButton("cog", "Minecraft settings", {
             //? if >= 26.3 || < 26.1 {
             ClientPlatform.setScreen(OptionsScreen(screen, mc.options))
@@ -532,7 +532,7 @@ private fun ProfileCluster(lobby: LobbyShell, screen: Screen) {
 private fun ServiceStatusButton() {
     val status by StatusPage.status.collectAsState()
     val current = status?.takeUnless { it.operational } ?: return
-    val tint = if (current.maintenance) OneConfigTheme.current.warning else KitDangerColor
+    val tint = if (current.maintenance) TGOneConfigTheme.current.warning else KitDangerColor
     NavIconButton("alert-circle", "${current.summary()}. Open status page", { ClientPlatform.openUri(StatusPage.PAGE_URL) }, tint = tint)
 }
 
@@ -609,12 +609,12 @@ private fun ProfileChip(lobby: LobbyShell, modifier: Modifier) {
         modifier
             .rowFrame(false, hover.hovered || lobby.accountsOpen)
             .hoverable(hover.interactionSource)
-            .oneConfigClickable("Accounts, ${ClientPlatform.localPlayerName()}", lobby::toggleAccounts)
+            .tgOneConfigClickable("Accounts, ${ClientPlatform.localPlayerName()}", lobby::toggleAccounts)
             .padding(start = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(ClientPlatform.localPlayerName(), Modifier.weight(1f, fill = false), style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(ClientPlatform.localPlayerName(), Modifier.weight(1f, fill = false), style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
         PlayerHead(playerId = ClientPlatform.localPlayerUuid(), size = 38.dp, modifier = Modifier, shape = headShape(38.dp))
     }
 }
@@ -692,7 +692,7 @@ private fun QuitConfirm(onQuit: () -> Unit, onCancel: () -> Unit) {
             QuitPortrait(player)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 DialogTitle("Quit the game?")
-                Text(ClientPlatform.localPlayerName(), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                Text(ClientPlatform.localPlayerName(), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             }
         }
         Column(Modifier.fillMaxWidth().padding(start = 18.dp, top = 12.dp, end = 18.dp, bottom = 18.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -721,10 +721,10 @@ private fun QuitPortrait(player: UUID) {
                 .align(Alignment.BottomEnd)
                 .offset(x = 8.dp, y = 8.dp)
                 .size(28.dp)
-                .clip(OneConfigTheme.current.circleShape)
-                .background(OneConfigTheme.current.popupBackground)
+                .clip(TGOneConfigTheme.current.circleShape)
+                .background(TGOneConfigTheme.current.popupBackground)
                 .padding(2.dp)
-                .clip(OneConfigTheme.current.circleShape)
+                .clip(TGOneConfigTheme.current.circleShape)
                 .background(SocialDangerColor),
             contentAlignment = Alignment.Center,
         ) {
@@ -748,8 +748,8 @@ private fun QuitRecap(today: Long?, lastPlace: String?) {
 @Composable
 private fun QuitStat(label: String, value: String, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(label, color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-        Text(value, style = OneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(label, color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+        Text(value, style = TGOneConfigTheme.current.typography.heading.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
     }
 }
 
@@ -828,7 +828,7 @@ private suspend fun AwaitPointerEventScope.avatarGesture(lobby: LobbyShell, pres
 
 @Composable
 private fun BoxScope.SceneTags(feed: LobbyFeed, root: IntSize, notch: Int) {
-    val accent = OneConfigTheme.accent
+    val accent = TGOneConfigTheme.accent
     SideEffect {
         LobbyHologram.accent = accent.toArgb() and 0xFFFFFF
         feed.root = root
@@ -910,7 +910,7 @@ private fun SceneTag(label: LobbyScene.Label, modifier: Modifier) {
     val focused = LobbyScene.focused == label.name
     val speaking = label.name in partySpeakingNames()
     val ring by Motion.animateColorAsState(
-        if (speaking) SocialSuccessColor else if (label.isLocal || focused) OneConfigTheme.accent else SocialBorderColor,
+        if (speaking) SocialSuccessColor else if (label.isLocal || focused) TGOneConfigTheme.accent else SocialBorderColor,
         tween(TAG_EASE_MILLIS, easing = FastOutSlowInEasing),
     )
     val lift by Motion.animateFloatAsState(if (focused) TAG_FOCUS_SCALE else 1f, tween(TAG_EASE_MILLIS, easing = FastOutSlowInEasing))
@@ -925,17 +925,17 @@ private fun SceneTag(label: LobbyScene.Label, modifier: Modifier) {
                 .height(if (label.whereabouts != null) TAG_TWO_LINE_HEIGHT.dp else 30.dp)
                 .sceneFrost(8.dp, floating = false)
                 .clip(shape)
-                .background(OneConfigTheme.current.popupBackground)
+                .background(TGOneConfigTheme.current.popupBackground)
                 .border(1.dp, ring, shape)
                 .padding(horizontal = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(label.name, style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
-                label.whereabouts?.let { Text(it, Modifier.widthIn(max = TAG_WHEREABOUTS_WIDTH.dp), color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
+                Text(label.name, style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+                label.whereabouts?.let { Text(it, Modifier.widthIn(max = TAG_WHEREABOUTS_WIDTH.dp), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false) }
             }
-            if (label.isLocal) Text("You", color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
+            if (label.isLocal) Text("You", color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, overflow = TextOverflow.Ellipsis, softWrap = false)
             label.invite?.let { SceneTagInvite(it) }
         }
     }

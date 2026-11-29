@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.screens
 
@@ -41,7 +41,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.a11y.notFocusable
 import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
@@ -51,14 +51,14 @@ import org.tg.tgoneconfig.api.ui.v1.components.PlayerHead
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusScreensConfig
 import org.tg.tgpolyplus.client.gui.MenuBackdrop
 import org.tg.tgpolyplus.client.gui.MenuGlass
 import org.tg.tgpolyplus.client.gui.MenuPanorama
 import org.tg.tgpolyplus.client.gui.MenuScale
 import org.tg.tgpolyplus.client.gui.PanelSurface
-import org.tg.tgpolyplus.client.gui.TGPolyPlusOneConfigIntegration
+import org.tg.tgpolyplus.client.gui.TGPolyPlusTGOneConfigIntegration
 import org.tg.tgpolyplus.client.gui.SOCIAL_ASSETS
 import org.tg.tgpolyplus.client.gui.SocialBorderColor
 import org.tg.tgpolyplus.client.gui.SocialWindowScrim
@@ -153,7 +153,7 @@ internal fun ShellPanel(
                 IconButton(
                     SOCIAL_ASSETS + "settings-02.svg",
                     "Switch to the vanilla screen",
-                    TGPolyPlusOneConfigIntegration::openScreensSettings,
+                    TGPolyPlusTGOneConfigIntegration::openScreensSettings,
                     tooltipPlacement = TooltipPlacement.BelowEnd,
                 )
             }
@@ -176,13 +176,13 @@ private fun SwitchHint() {
         Text(
             SWITCH_HINT_TEXT,
             Modifier.weight(1f),
-            color = OneConfigTheme.current.mutedText,
-            style = OneConfigTheme.current.typography.small,
+            color = TGOneConfigTheme.current.mutedText,
+            style = TGOneConfigTheme.current.typography.small,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             softWrap = false,
         )
-        TextButton("Open", TGPolyPlusOneConfigIntegration::openScreensSettings, style = ControlStyle.Ghost, size = ControlSize.Compact)
+        TextButton("Open", TGPolyPlusTGOneConfigIntegration::openScreensSettings, style = ControlStyle.Ghost, size = ControlSize.Compact)
         IconButton(
             SOCIAL_ASSETS + "x-close.svg",
             "Got it",
@@ -195,7 +195,7 @@ private fun SwitchHint() {
 
 @Composable
 private fun Modifier.shellSurface(shell: ScreenShell): Modifier {
-    val shape = OneConfigTheme.shape(ShellModal.Radius)
+    val shape = TGOneConfigTheme.shape(ShellModal.Radius)
     return when (shell) {
         ScreenShell.Lobby -> panel(ShellModal.Radius)
         ScreenShell.Menu -> {
@@ -318,7 +318,7 @@ private fun NavRow(modifier: Modifier) {
         Box(Modifier.weight(1f)) { Wordmark() }
         Text(
             ClientPlatform.localPlayerName(),
-            style = OneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium),
+            style = TGOneConfigTheme.current.typography.body.copy(fontWeight = FontWeight.Medium),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             softWrap = false,
@@ -330,7 +330,7 @@ private fun NavRow(modifier: Modifier) {
 @Composable
 private fun BoxScope.Shade() {
     LobbyDarkChrome {
-        val ink = OneConfigTheme.current.pageBackground.copy(alpha = 1f)
+        val ink = TGOneConfigTheme.current.pageBackground.copy(alpha = 1f)
         Box(
             Modifier
                 .fillMaxWidth()
@@ -366,7 +366,7 @@ private fun BoxScope.MenuFrame(title: String, onBack: () -> Unit, chrome: Boolea
 @Composable
 private fun BoxScope.InGameFrame(title: String, onBack: () -> Unit, chrome: Boolean, content: @Composable () -> Unit) {
     LobbyDarkChrome {
-        val ink = OneConfigTheme.current.pageBackground.copy(alpha = 1f)
+        val ink = TGOneConfigTheme.current.pageBackground.copy(alpha = 1f)
         Box(Modifier.matchParentSize().background(ink.copy(alpha = WORLD_DIM)))
         Shade()
         Box(Modifier.fillMaxSize()) { ModalContent(title, onBack, ScreenShell.InGame, chrome, content) }

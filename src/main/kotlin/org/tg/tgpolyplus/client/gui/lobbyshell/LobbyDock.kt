@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalTGOneConfigUiApi::class)
 
 package org.tg.tgpolyplus.client.gui.lobbyshell
 
@@ -17,11 +17,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.tg.tgoneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
-import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
-import org.tg.tgoneconfig.api.ui.v1.theme.OneConfigTheme
+import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 
 private val DOCK_RADIUS = 20.dp
 private val DOCK_INSET = 6.dp
@@ -52,13 +52,13 @@ internal fun DockTile(
     content: @Composable BoxScope.() -> Unit,
 ) {
     val hover = rememberHoverState()
-    val shape = OneConfigTheme.shape(TILE_RADIUS)
+    val shape = TGOneConfigTheme.shape(TILE_RADIUS)
     TooltipBox(if (tooltip && !active) label else null, Modifier.fillMaxHeight(), TooltipPlacement.AboveCenter) {
         Box(
             Modifier
                 .fillMaxHeight()
                 .hoverable(hover.interactionSource)
-                .oneConfigClickable(label, onClick, shape = shape)
+                .tgOneConfigClickable(label, onClick, shape = shape)
                 .padding(start = if (first) DOCK_INSET else DOCK_GAP, end = if (last) DOCK_INSET else DOCK_GAP, top = DOCK_INSET, bottom = DOCK_INSET)
                 .width(width),
             contentAlignment = Alignment.Center,
