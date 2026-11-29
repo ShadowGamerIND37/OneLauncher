@@ -125,14 +125,14 @@ private enum class PickerFilter(val label: String) {
 private enum class ApplyAction { Equip, Unequip, Equipped }
 
 private fun filtersFor(type: CosmeticType): List<PickerFilter> =
-    if (type == CosmeticType.Cape) listOf(PickerFilter.All, PickerFilter.TG PolyPlus, PickerFilter.Minecraft)
+    if (type == CosmeticType.Cape) listOf(PickerFilter.All, PickerFilter.TGPolyPlus, PickerFilter.Minecraft)
     else listOf(PickerFilter.All, PickerFilter.Equipped)
 
 private fun PickerEntry.matches(filter: PickerFilter, query: String): Boolean {
     val passes = when (filter) {
         PickerFilter.All -> true
         PickerFilter.Equipped -> equipped
-        PickerFilter.TG PolyPlus -> item != null
+        PickerFilter.TGPolyPlus -> item != null
         PickerFilter.Minecraft -> cape != null
     }
     return passes && (query.isBlank() || name.contains(query.trim(), ignoreCase = true))
