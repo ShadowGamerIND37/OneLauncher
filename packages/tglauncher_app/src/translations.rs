@@ -12,7 +12,8 @@ use tokio::sync::{Notify, watch};
 use crate::i18n;
 
 const DISTRIBUTION_URL: &str = "https://translations.r2.polyfrost.org/oneclient/v1";
-const FILE_NAME: &str = "tglauncher.json";
+// functional backend file name on the translations CDN (see DISTRIBUTION_URL)
+const FILE_NAME: &str = "oneclient.json";
 const MANIFEST_TTL: Duration = Duration::from_secs(6 * 60 * 60);
 const RETRY_DELAY: Duration = Duration::from_secs(10 * 60);
 
@@ -331,10 +332,10 @@ mod tests {
     fn manifest_keeps_only_safe_launcher_files() {
         let manifest = parse_manifest(
             br#"{"timestamp":5,"hash":"x","content":{
-                "pl_PL":["/translations/pl_PL/tglauncher.json"],
+                "pl_PL":["/translations/pl_PL/oneclient.json"],
                 "de_DE":["/translations/de_DE/other.json"],
-                "../x":["/translations/x/tglauncher.json"],
-                "fr_FR":["/translations/../tglauncher.json"]
+                "../x":["/translations/x/oneclient.json"],
+                "fr_FR":["/translations/../oneclient.json"]
             }}"#,
         )
         .unwrap();
@@ -343,7 +344,7 @@ mod tests {
             manifest.files.into_iter().collect::<Vec<_>>(),
             vec![(
                 "pl_PL".to_string(),
-                "/translations/pl_PL/tglauncher.json".to_string()
+                "/translations/pl_PL/oneclient.json".to_string()
             )]
         );
     }
