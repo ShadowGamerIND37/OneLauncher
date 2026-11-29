@@ -1,107 +1,133 @@
 <div align="center">
 
-<img src=".github/media/RepoBanner.png" alt="Repository Banner" />
+<img src=".github/media/RepoBanner.png" alt="TG Launcher" width="100%" />
 
 # TG Launcher
-The monorepo containing the code for TG Launcher and its core backend.
 
-TG Launcher is a Minecraft client featuring fully 100% open-source components, offering many packaged and pre-configured mods in one click.
+**A fast, open-source Minecraft launcher — now fully rebranded and self-hosted.**
+
+[![Release](https://img.shields.io/github/v/release/ShadowGamerIND37/OneLauncher?label=release&color=6366f1)](https://github.com/ShadowGamerIND37/OneLauncher/releases/latest)
+[![License](https://img.shields.io/badge/license-GPL--3.0--only-22c55e)](./LICENSE)
+[![Built with Rust](https://img.shields.io/badge/built%20with-Rust-000000?logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![Changesets](https://img.shields.io/badge/changesets-enabled-6366f1)](./.changeset)
+
+TG Launcher is a 100% open-source Minecraft client. Pick a version and loader, press play —
+the launcher handles Java, the game files and the loader for you. Mods and modpacks are
+**never installed automatically**; you choose exactly what goes into your instance.
 
 </div>
 
-## Installing
+---
 
-You can install the latest release of TG Launcher from our [GitHub releases](https://github.com/ShadowGamerIND37/OneLauncher/releases/latest).
+## ⬇️ Download
 
-| Windows (x86_64) | macOS (Intel & Apple Silicon) | Linux (x86_64)                                          |
-|------------------|-------------------------------|---------------------------------------------------------|
-| Installer 🔄      | DMG 🔄                        | AppImage 🔄                                             |
-|                  | App Bundle 🔄                 | DEB                                                     |
-|                  |                               | RPM                                                     |
-|                  |                               | *[RPM (COPR)](https://copr.fedorainfracloud.org/coprs/tg/tglauncher/) 🔄 |
-|                  |                               | [AUR](https://aur.archlinux.org/packages/tglauncher-bin)|
-|                  |                               | Flatpak|
+| Platform | Download |
+|---|---|
+| 🪟 **Windows — installer (NSIS)** | [`TGLauncher_2.13.0_x64-setup.exe`](https://github.com/ShadowGamerIND37/OneLauncher/raw/main/dist/TGLauncher_2.13.0_x64-setup.exe) |
+| 🪟 **Windows — portable** | [`TGLauncher_2.13.0_windows_x86_64.exe`](https://github.com/ShadowGamerIND37/OneLauncher/raw/main/dist/TGLauncher_2.13.0_windows_x86_64.exe) *(x86_64 = x64, same build)* |
+| 🍎 **macOS (Intel & Apple Silicon)** | [GitHub Releases](https://github.com/ShadowGamerIND37/OneLauncher/releases/latest) — DMG / App Bundle |
+| 🐧 **Linux (x86_64)** | [GitHub Releases](https://github.com/ShadowGamerIND37/OneLauncher/releases/latest) — AppImage / DEB / RPM, plus [AUR](https://aur.archlinux.org/packages/tglauncher-bin), [COPR](https://copr.fedorainfracloud.org/coprs/tg/tglauncher/) and Flatpak |
 
-> 🔄 = Has support for autoupdating built-in
+> All published binaries are code-signed for free by [SignPath.io](https://signpath.io) — see [Code signing](#code-signing) below.
 
 <details>
+<summary>🐧 <b>Flatpak install</b></summary>
 
-<summary><h3>Flatpak Installation</h3></summary>
+```sh
+flatpak install ./TGLauncher_2.13.0_linux_x86_64.flatpak
+```
 
-On most big distros, you can just double-click the .flatpak file to install it. You can also:
-1. First, navigate to the folder the .flatpak was downloaded in: (e.g. Downloads)
-```
-cd Downloads
-```
-2. You can then install the package: (change filename with the one you downloaded)
-```
-flatpak install ./TGLauncher_2.13.0_linux_x86_64.flatpak 
-```
 </details>
+
 <details>
+<summary>🐧 <b>Fedora / RHEL (COPR)</b></summary>
 
-<summary><h3>COPR Installation</h3></summary>
-
-On supported distributions (RHEL, Fedora, etc.), you can make use of the Fedora COPR instead of using the AppImage or manually installing the RPM file.
-1. First, you have to enable the repository:
-```
+```sh
 sudo dnf copr enable tg/tglauncher
-```
-2. You can then install the package:
-```
 sudo dnf install tglauncher-bin
 ```
 
 </details>
 
-## Contributing
+<details>
+<summary>🐧 <b>Arch (AUR)</b></summary>
 
-We welcome contributions! Please read our [contributing guidelines](CONTRIBUTING.md) before getting started.
+```sh
+yay -S tglauncher-bin        # or your AUR helper of choice
+```
 
+</details>
 
-### Requirements
+---
 
-The project targets **Rust 1.97** or later. You can install Rust via [rustup](https://rustup.rs/).
+## ✨ Features
 
+- **🚀 One-click play** — versions, loaders (Fabric, Forge, NeoForge, Quilt, Ornithe) and Java are managed for you
+- **👤 Flexible sign-in** — Microsoft account, **ely.by** account, or an **offline (crack)** account; switch accounts in Settings → Accounts
+- **🧩 Mods stay manual** — browse and install modpacks/mods from Modrinth & CurseForge yourself; nothing is ever downloaded into your game automatically
+- **📦 Instances** — isolated per-version game folders with their own mods, settings and saves
+- **🎨 Wardrobe & cosmetics**, **📊 stats**, **💬 chat & lobby**, **☁️ cloud sync** of instances and settings
+- **🔗 Deep links** — `tglauncher://` links open straight into the launcher
+- **🌍 Translated** UI (Crowdin) and **🖼️ self-hosted** version catalog — the version list works even offline
+- **🔄 Auto-updating** builds on Windows/macOS/Linux packages
 
-### Building & Running
+### Mods
+
+Optional TG mod jars live in [`dist/mods/`](dist/mods) (`TGPolyPlus`, `TGOneConfig`, `tgvanillahud`).
+The launcher does **not** install them on its own — drop them into your instance's mods folder
+(or use the in-app mod browser) if you want them.
+
+---
+
+## 🛠️ Building from source
+
+Requirements: **Rust 1.97+** ([rustup](https://rustup.rs/)).
 
 ```sh
 # Run the app
 cargo run -p tglauncher_app
 
-# Build a release binary
-cargo build -p tglauncher_app --release
+# Release binary
+cargo build -p tglauncher_app --release        # -> target/release/tglauncher_app(.exe)
 ```
 
-
-### Packaging / Releasing
-
-Installers are produced with [**cargo-packager**](https://github.com/crabnebula-dev/cargo-packager)
-(the standalone bundler spun out of the Tauri bundler). Config lives in
-[`packages/tglauncher_app/Cargo.toml`](./packages/tglauncher_app/Cargo.toml) under
-`[package.metadata.packager]`.
+Packaging uses [**cargo-packager**](https://github.com/crabnebula-dev/cargo-packager)
+(config in [`packages/tglauncher_app/Cargo.toml`](./packages/tglauncher_app/Cargo.toml)):
 
 ```sh
 cargo install cargo-packager --locked
-
-# Build the binary, then bundle it for the current OS:
 cargo build --release -p tglauncher_app
-cargo packager --release -p tglauncher_app --formats <targets>
-#   Windows: nsis      macOS: app,dmg      Linux: deb,appimage
+cargo packager --release -p tglauncher_app --formats nsis   # Windows: nsis · macOS: app,dmg · Linux: deb,appimage
 ```
 
+The workspace version lives in the root [`Cargo.toml`](./Cargo.toml) (`[workspace.package]`).
+User-facing changes need a change file in [`.changeset/`](./.changeset)
+(`knope document-change`); the release workflow turns them into versions, `CHANGELOG.md`
+entries and GitHub release notes.
 
-### Versioning
+---
 
-The workspace shares a single version, defined in the root [`Cargo.toml`](./Cargo.toml) under `[workspace.package]`.
+## 🤝 Contributing
 
-Versions and release notes come from [Knope](https://knope.tech) change files in [`.changeset/`](./.changeset).
-Add one per user-facing change with `knope document-change` (installed via `cargo install knope`). The
-`TG Launcher Release Build` workflow consumes them, bumps the version, writes [`CHANGELOG.md`](./CHANGELOG.md),
-and uses the new entry as the GitHub release body, which is what the launcher's changelog page shows.
+Contributions are welcome! Please read [`CONTRIBUTING.md`](./CONTRIBUTING.md) first,
+and check the [issue tracker](https://github.com/ShadowGamerIND37/OneLauncher/issues)
+before starting something big. PRs need a changeset for user-facing changes
+(the CI `changeset` check enforces it — label `no changeset` for docs/binaries-only PRs).
 
+---
 
-## Code signing
+## 🔏 Code signing
 
-This program uses free code signing provided by [SignPath.io](https://signpath.io?utm_source=foundation&utm_medium=github&utm_campaign=0install), and a certificate by the [SignPath Foundation](https://signpath.org?utm_source=foundation&utm_medium=github&utm_campaign=0install). We thank them very much to their contributions to OSS software!
+This program uses free code signing provided by [SignPath.io](https://signpath.io?utm_source=foundation&utm_medium=github&utm_campaign=0install)
+and a certificate by the [SignPath Foundation](https://signpath.org?utm_source=foundation&utm_medium=github&utm_campaign=0install).
+Thanks to them for supporting OSS!
+
+---
+
+## 📜 License
+
+[GPL-3.0-only](./LICENSE) © TG Launcher contributors.
+
+<div align="center">
+<sub>TG Launcher is not affiliated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB.</sub>
+</div>
