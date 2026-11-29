@@ -48,22 +48,38 @@ impl TermsDocument {
     }
 }
 
+/// Legal text compiled into the binary (same content as the repo's
+/// `legal/tos.json`), so the terms page always has something to show.
+fn bundled_terms() -> TermsDocument {
+    serde_json::from_str(include_str!("../../../legal/tos.json")).unwrap_or_else(|err| {
+        tracing::warn!("bundled legal/tos.json unreadable: {err}");
+        TermsDocument {
+            version: 1,
+            privacy_version: Some(1),
+            updated_at: None,
+            terms: String::new(),
+            privacy: None,
+            terms_url: None,
+            privacy_url: None,
+        }
+    })
+}
+
 #[tracing::instrument(level = "debug", skip(net))]
 pub async fn fetch_terms(net: &RequestClient) -> LauncherResult<TermsDocument> {
-    let url = format!(
-        "{}{}/tos.json",
-        net.config().meta_url_base,
-        constants::BACKEND_CONTENT_PREFIX
-    );
+    // The legal documents are self-hosted in this repo; if the fetch fails and
+    // there is no cached copy, fall back to the bundled text instead of an
+    // empty page.
+    let url = format!("{}/tos.json", constants::LEGAL_URL_BASE);
     let cache_path = paths::caches_dir()?.join("TERMS.json");
 
-    let fetched = fetch_cached(net, &url, &cache_path, EtagPolicy::CommitNow)
-        .await?
-        .ok_or_else(|| LauncherError::InvalidSettingsProfile {
-            reason: "terms are unavailable and not cached".to_string(),
-        })?;
-
-    Ok(fetched.json()?)
+    match fetch_cached(net, &url, &cache_path, EtagPolicy::CommitNow).await? {
+        Some(fetched) => Ok(fetched.json()?),
+        None => {
+            tracing::warn!("terms fetch unavailable and not cached; using bundled legal text");
+            Ok(bundled_terms())
+        }
+    }
 }
 
 #[cfg(test)]

@@ -14,6 +14,9 @@ pub const MCLOGS_API_URL: &str = "https://api.mclo.gs/1";
 pub const SKYCLIENT_BASE_URL: &str =
     "https://raw.githubusercontent.com/SkyblockClient/SkyblockClient-REPO/refs/heads/main/v1";
 pub const META_URL_BASE: &str = "https://data-v2.polyfrost.org";
+/// Self-hosted TG Launcher legal documents (the repo's `legal/` directory).
+pub const LEGAL_URL_BASE: &str =
+    "https://raw.githubusercontent.com/ShadowGamerIND37/OneLauncher/main/legal";
 /// Self-hosted TG Launcher version catalog (the repo's `versions/` directory,
 /// served via raw.githubusercontent). The version list no longer depends on the legacy
 /// backend path.
