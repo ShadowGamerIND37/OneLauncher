@@ -90,11 +90,29 @@ impl CredentialsStore {
         Ok(account)
     }
 
-    fn insert_offline_account(&mut self, username: String) -> AuthResult<MinecraftAccount> {
-        if !self.has_microsoft_account() {
-            return Err(AuthError::OfflineRequiresMicrosoft);
+    #[tracing::instrument(level = "debug", skip(self), fields(username = %account.username))]
+    pub async fn add_ely_account_and_save(
+        &mut self,
+        account: MinecraftAccount,
+    ) -> AuthResult<MinecraftAccount> {
+        if self
+            .users
+            .values()
+            .any(|u| u.username.eq_ignore_ascii_case(&account.username))
+        {
+            return Err(AuthError::DuplicateUsername {
+                username: account.username.clone(),
+            });
         }
+        self.users.insert(account.id, account.clone());
+        if self.default_user.is_none() {
+            self.default_user = Some(account.id);
+        }
+        self.save().await?;
+        Ok(account)
+    }
 
+    fn insert_offline_account(&mut self, username: String) -> AuthResult<MinecraftAccount> {
         validate_offline_username(&username)?;
 
         if self
@@ -204,10 +222,6 @@ impl CredentialsStore {
         let Some(account) = self.users.get(&id).cloned() else {
             return Ok(None);
         };
-
-        if account.is_offline() && !self.has_microsoft_account() {
-            return Err(AuthError::OfflineRequiresMicrosoft);
-        }
 
         Ok(Some(account))
     }

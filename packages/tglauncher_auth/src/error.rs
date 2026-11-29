@@ -134,6 +134,9 @@ pub enum AuthError {
     #[error("invalid offline username: {reason}")]
     InvalidOfflineUsername { reason: String },
 
+    #[error("ely.by sign-in failed ({status}): {message}")]
+    ElyLogin { status: u16, message: String },
+
     #[error(
         "Your Microsoft sign-in for {username} has expired. Sign in to it again in Settings > Accounts."
     )]
