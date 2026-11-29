@@ -68,7 +68,10 @@ impl Component for OnboardingAccount {
                 None => login_card(
                     msa.pending,
                     msa.error.clone(),
-                    move |_| msa.start(),
+                    {
+                        let start = msa.clone();
+                        move |_| start.start()
+                    },
                     offline_open,
                     ely_open,
                     offline_name,
