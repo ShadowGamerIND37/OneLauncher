@@ -1,5 +1,6 @@
 ---
 "tglauncher_app": patch
+"tglauncher_content": patch
 ---
 
-Stop all automatic mod downloads: launches no longer install bundle mods into an instance (previously downloaded bundle artifacts are disabled instead, reversible from the instance's bundles page), automatic pre-launch bundle updates are skipped, and bundle clusters are no longer auto-provisioned — version instances are created plain from the self-hosted version catalog. Bundle/mod installation is now strictly manual.
+Mods are strictly opt-in now: background bundle sync only records the catalog (no archive downloads at startup), `archives_for` never pulls anything, and archives download only when the user opens the bundle picker or explicitly installs (`ensure_archives_for`). Onboarding no longer pre-selects any bundle files — nothing is installed unless the user ticks it.

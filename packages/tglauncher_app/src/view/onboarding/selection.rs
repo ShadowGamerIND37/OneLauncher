@@ -13,41 +13,14 @@ pub fn is_default_file(file: &BundleFile) -> bool {
     file.enabled && !file.hidden
 }
 
+/// Mods are opt-in only: onboarding never pre-selects anything, no matter
+/// what the remote manifest marks as `enabled`. Everything starts unchecked
+/// and is installed only when the user explicitly ticks it.
 pub fn default_selection(
-    items: &[ClusterBundles],
-    opted_in_categories: Option<&[String]>,
+    _items: &[ClusterBundles],
+    _opted_in_categories: Option<&[String]>,
 ) -> HashSet<String> {
-    let mut selected = HashSet::new();
-
-    for cb in items {
-        for archive in &cb.archives {
-            if !is_default_bundle(archive) && !category_opted_in(archive, opted_in_categories) {
-                continue;
-            }
-            for file in &archive.manifest.files {
-                if is_default_file(file) {
-                    selected.insert(pkg_key(
-                        cb.cluster.id,
-                        &archive.manifest.name,
-                        &file.kind.package_id(),
-                    ));
-                }
-            }
-        }
-    }
-
-    selected
-}
-
-fn category_opted_in(archive: &BundleArchive, opted_in: Option<&[String]>) -> bool {
-    let Some(categories) = opted_in else {
-        return false;
-    };
-    let category = archive.manifest.category.trim();
-    if category.is_empty() {
-        return false;
-    }
-    categories.iter().any(|c| c.eq_ignore_ascii_case(category))
+    HashSet::new()
 }
 
 pub fn set_archive_selected(
@@ -89,64 +62,18 @@ mod tests {
     }
 
     #[test]
-    fn opt_in_bundles_are_not_selected_by_default() {
+    fn nothing_is_selected_by_default_mods_are_opt_in_only() {
         let selected = default_selection(&catalog(), None);
 
-        assert!(!selected.iter().any(|k| k.contains("[PvP]")));
-        assert!(!selected.iter().any(|k| k.contains("[SkyBlock]")));
+        assert!(selected.is_empty());
     }
 
     #[test]
-    fn default_bundles_are_selected_by_default() {
-        let selected = default_selection(&catalog(), None);
-
-        assert!(selected.contains(&pkg_key(1, "TG Launcher 1.21.11 Fabric [QoL]", "qol-a")));
-        assert!(selected.contains(&pkg_key(1, "TG Launcher 1.21.11 Fabric [Utility]", "util-a")));
-    }
-
-    #[test]
-    fn files_the_bundle_ships_off_are_not_selected_by_default() {
-        let selected = default_selection(&catalog(), None);
-
-        assert!(!selected.contains(&pkg_key(
-            1,
-            "TG Launcher 1.21.11 Fabric [Utility]",
-            "util-opt"
-        )));
-    }
-
-    #[test]
-    fn migrated_categories_opt_into_their_bundles_without_losing_defaults() {
-        let cats = vec!["SkyBlock".to_string()];
+    fn migrated_categories_do_not_preselect_either() {
+        let cats = vec!["SkyBlock".to_string(), "skyblock".to_string()];
         let selected = default_selection(&catalog(), Some(&cats));
 
-        assert!(selected.contains(&pkg_key(1, "TG Launcher 1.21.11 Fabric [SkyBlock]", "sb-a")));
-        assert!(selected.contains(&pkg_key(1, "TG Launcher 1.21.11 Fabric [QoL]", "qol-a")));
-        assert!(!selected.iter().any(|k| k.contains("[PvP]")));
-    }
-
-    #[test]
-    fn migrated_category_match_ignores_case() {
-        let cats = vec!["skyblock".to_string()];
-        let selected = default_selection(&catalog(), Some(&cats));
-
-        assert!(selected.contains(&pkg_key(1, "TG Launcher 1.21.11 Fabric [SkyBlock]", "sb-a")));
-    }
-
-    #[test]
-    fn hidden_files_are_never_selected() {
-        let items = vec![ClusterBundles {
-            cluster: cluster(1),
-            archives: vec![archive(
-                "QoL",
-                true,
-                vec![file("shown", true, false), file("dep", true, true)],
-            )],
-        }];
-        let selected = default_selection(&items, None);
-
-        assert!(selected.contains(&pkg_key(1, "TG Launcher 1.21.11 Fabric [QoL]", "shown")));
-        assert!(!selected.contains(&pkg_key(1, "TG Launcher 1.21.11 Fabric [QoL]", "dep")));
+        assert!(selected.is_empty());
     }
 
     #[test]

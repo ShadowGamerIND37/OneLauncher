@@ -512,8 +512,9 @@ pub async fn install_bundle(
         }
     })?;
 
+    // Explicit install: now the bundle archive may be downloaded.
     let archives = bundles
-        .archives_for(ctx, &cluster.mc_version, loader)
+        .ensure_archives_for(ctx, &cluster.mc_version, loader)
         .await?;
     let archive = archives
         .iter()
