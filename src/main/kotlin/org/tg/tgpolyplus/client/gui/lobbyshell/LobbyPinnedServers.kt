@@ -56,7 +56,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
 import org.tg.tgoneconfig.api.ui.v1.components.UiSound
 import org.tg.tgoneconfig.api.ui.v1.components.contextMenu
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.playUiSound
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.components.withItemMoved
@@ -345,7 +345,7 @@ private fun PinnedChip(lobby: LobbyShell, entry: ServerEntry, index: Int, count:
                 .cardFrame(false, hover.hovered || reorder.dragging == id)
                 .contextMenu { pinnedMenuItems(lobby, entry, index, count) }
                 .hoverable(hover.interactionSource)
-                .tgOneConfigClickable("Join $name", {
+                .oneConfigClickable("Join $name", {
                     if (reorder.dragged == id) reorder.dragged = null else lobby.join(data)
                 })
                 .then(drag)
@@ -382,7 +382,7 @@ private fun RealmChip(lobby: LobbyShell, chip: RealmPinChip, index: Int, count: 
                 .cardFrame(false, hover.hovered || reorder.dragging == id)
                 .contextMenu { realmPinMenuItems(lobby, chip, index, count) }
                 .hoverable(hover.interactionSource)
-                .tgOneConfigClickable("Join $name", {
+                .oneConfigClickable("Join $name", {
                     if (reorder.dragged == id) reorder.dragged = null else lobby.playRealm(chip.pin.realm)
                 })
                 .then(drag)

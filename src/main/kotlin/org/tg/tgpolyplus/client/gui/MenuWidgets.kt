@@ -60,7 +60,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.StatusDot
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.lobbyshell.sceneFrost
@@ -283,7 +283,7 @@ internal fun CopyrightText(
     val hover = rememberHoverState()
     val link = Modifier
         .hoverable(hover.interactionSource)
-        .tgOneConfigClickable(COPYRIGHT_TEXT, { ClientPlatform.setScreen(CreditsAndAttributionScreen(screen)) }, role = A11yRole.Link, indication = false)
+        .oneConfigClickable(COPYRIGHT_TEXT, { ClientPlatform.setScreen(CreditsAndAttributionScreen(screen)) }, role = A11yRole.Link, indication = false)
         .pointerHoverIcon(PointerIcon.Hand)
     val underline = if (hover.hovered) TextDecoration.Underline else null
     //?} else {
@@ -325,7 +325,7 @@ internal fun Modifier.menuListRow(
 ): Modifier =
     menuFrost(shape, MenuButtonRadius, background, hovered)
         .hoverable(interaction)
-        .tgOneConfigClickable(label, onClick, shape = shape, indication = false, interactionSource = interaction)
+        .oneConfigClickable(label, onClick, shape = shape, indication = false, interactionSource = interaction)
 
 internal val MenuButtonLabel = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Medium)
 

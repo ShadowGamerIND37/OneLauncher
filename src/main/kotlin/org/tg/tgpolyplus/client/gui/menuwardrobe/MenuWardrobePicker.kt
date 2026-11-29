@@ -67,7 +67,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.SelectionDefaults
 import org.tg.tgoneconfig.api.ui.v1.components.SurfaceKind
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.components.selectableRow
 import org.tg.tgoneconfig.api.ui.v1.components.themedSurface
@@ -401,7 +401,7 @@ private fun GetMoreTile(onClick: () -> Unit) {
             .aspectRatio(0.8f)
             .clip(shape)
             .border(1.dp, theme.textColorSecondary.copy(alpha = 0.25f), shape)
-            .tgOneConfigClickable("Get more in the Marketplace", onClick, shape = shape, recipe = OutlineOnHover)
+            .oneConfigClickable("Get more in the Marketplace", onClick, shape = shape, recipe = OutlineOnHover)
             .padding(6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),

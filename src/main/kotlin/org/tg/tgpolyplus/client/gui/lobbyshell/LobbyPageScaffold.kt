@@ -14,7 +14,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.TabRow
 import org.tg.tgoneconfig.api.ui.v1.components.TabStyle
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.contextMenu
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -137,7 +137,7 @@ internal fun LastPlayedStrip(
             .cardFrame(selected, hover.hovered)
             .then(wash ?: Modifier.background(Brush.horizontalGradient(listOf(TGOneConfigTheme.accent.copy(alpha = STRIP_WASH_ALPHA), Color.Transparent))))
             .contextMenu(entries = menu)
-            .tgOneConfigClickable("$tag, $name", onClick, selected = selected.takeIf { it }, shape = TGOneConfigTheme.shape(16.dp), interactionSource = hover.interactionSource)
+            .oneConfigClickable("$tag, $name", onClick, selected = selected.takeIf { it }, shape = TGOneConfigTheme.shape(16.dp), interactionSource = hover.interactionSource)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),

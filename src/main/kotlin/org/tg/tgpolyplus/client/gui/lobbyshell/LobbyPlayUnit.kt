@@ -65,7 +65,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.TabItem
 import org.tg.tgoneconfig.api.ui.v1.components.TabRow
 import org.tg.tgoneconfig.api.ui.v1.components.TabStyle
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.selectableCard
 import org.tg.tgoneconfig.api.ui.v1.a11y.Motion
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
@@ -507,7 +507,7 @@ private fun HostTile(icon: String, label: String, onClick: () -> Unit) {
             .height(LobbyLayout.PlayHeight)
             .cardFrame(false, hover.hovered)
             .hoverable(hover.interactionSource)
-            .tgOneConfigClickable(label, onClick),
+            .oneConfigClickable(label, onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
     ) {

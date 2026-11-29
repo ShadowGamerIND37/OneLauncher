@@ -59,7 +59,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.Select
 import org.tg.tgoneconfig.api.ui.v1.components.SurfaceKind
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.themedSurface
 import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgoneconfig.api.ui.v1.theme.ThemeStyle
@@ -446,7 +446,7 @@ private fun PlacedKey(spec: KeySpec, target: KeyTarget, unit: Dp, originX: Float
         KeyTooltip(target) {
             val click = Modifier
                 .alpha(if (dimmed(state, view) && !hovered && !selected) 0.4f else 1f)
-                .tgOneConfigClickable(
+                .oneConfigClickable(
                     target.label.ifEmpty { "Space" },
                     { view.onSelect(if (selected) null else target.id) },
                     indication = false,
@@ -606,7 +606,7 @@ private fun MouseButton(target: KeyTarget, at: Offset, width: Dp, height: Dp, sh
                     .alpha(if (dimmed(state, view) && !hovered && !selected) 0.4f else 1f)
                     .background(face, shape)
                     .border(if (selected) 1.5.dp else 1.dp, if (selected) TGOneConfigTheme.accent else rim, shape)
-                    .tgOneConfigClickable(
+                    .oneConfigClickable(
                         target.label,
                         { view.onSelect(if (selected) null else target.id) },
                         shape = shape,

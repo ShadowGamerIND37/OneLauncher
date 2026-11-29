@@ -62,7 +62,7 @@ import org.tg.tgpolyplus.client.gui.SocialBorderColor
 import org.tg.tgpolyplus.client.gui.SocialTextPrimary
 import kotlin.math.abs
 import kotlin.math.sin
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import androidx.compose.ui.text.style.TextOverflow
@@ -421,7 +421,7 @@ internal fun PlayButton(playing: Boolean, active: Boolean, tone: MediaTone, size
                 }
                 .background(fill, TGOneConfigTheme.current.circleShape)
                 .hoverable(interaction)
-                .then(if (enabled) Modifier.tgOneConfigClickable(label, PauseEvergreenMedia::toggle, indication = false, interactionSource = interaction, focusRing = false) else Modifier),
+                .then(if (enabled) Modifier.oneConfigClickable(label, PauseEvergreenMedia::toggle, indication = false, interactionSource = interaction, focusRing = false) else Modifier),
             contentAlignment = Alignment.Center,
         ) {
             Glyph(if (playing) MediaGlyph.PAUSE else MediaGlyph.PLAY, ink, iconSize)

@@ -39,7 +39,7 @@ import androidx.compose.ui.window.PopupProperties
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.AnchoredPopupButton
 import org.tg.tgoneconfig.api.ui.v1.components.Placement
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.contextMenu
 import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
@@ -147,7 +147,7 @@ private fun InviteSeat(party: Party, modifier: Modifier) {
                     .rowFrame(false, hover.hovered, SocialFieldShape)
                     .border(1.dp, SocialBorderColor, SocialFieldShape)
                     .hoverable(hover.interactionSource)
-                    .tgOneConfigClickable("Invite to party", toggle),
+                    .oneConfigClickable("Invite to party", toggle),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             ) {
@@ -177,7 +177,7 @@ private fun PartyEntry(host: SocialHost, party: Party, cell: PartyCell, tier: Ro
                     .contextMenu { memberMenuItems(host, party, cell) }
                     .hoverable(hover.interactionSource)
                     .then(socialHover(cell.name))
-                    .tgOneConfigClickable(label, toggle, shape = TGOneConfigTheme.shape(8.dp)),
+                    .oneConfigClickable(label, toggle, shape = TGOneConfigTheme.shape(8.dp)),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 8.dp),
             ) {

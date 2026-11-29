@@ -43,7 +43,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.SurfaceKind
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.liquidGlass
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.components.themedSurface
 import org.tg.tgoneconfig.api.ui.v1.components.popupSurface
@@ -202,7 +202,7 @@ internal fun PlayButton(modifier: Modifier, label: String, sub: String?, zoom: B
             .then(if (liquidGlassTheme) Modifier.liquidGlass(shape, frosted = false) else Modifier)
             .clip(shape)
             .background(TGOneConfigTheme.current.accentBrush, shape)
-            .tgOneConfigClickable(if (sub == null) label else "$label, $sub", onClick, shape = shape, recipe = ButtonDefaults.Lift),
+            .oneConfigClickable(if (sub == null) label else "$label, $sub", onClick, shape = shape, recipe = ButtonDefaults.Lift),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(1.dp, Alignment.CenterVertically),
     ) {

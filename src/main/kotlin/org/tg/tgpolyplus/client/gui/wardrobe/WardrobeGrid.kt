@@ -81,7 +81,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.Icon
 import org.tg.tgoneconfig.api.ui.v1.components.cardSelection
 import org.tg.tgoneconfig.api.ui.v1.components.controlInteraction
 import org.tg.tgoneconfig.api.ui.v1.components.hiddenUntilHover
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.popupSurface
 import org.tg.tgoneconfig.api.ui.v1.components.rememberAnchoredPosition
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
@@ -485,7 +485,7 @@ private fun WardrobeCard(
             .hoverable(hover.interactionSource)
             .cardSelection(selected && !equipped, shape, CardOutline)
             .controlInteraction(hover.interactionSource, shape, if (equipped) NoHoverFill else OutlineOnHover, enabled, focusRing = false, pointerIcon = null)
-            .tgOneConfigClickable(
+            .oneConfigClickable(
                 name,
                 onClick,
                 role = A11yRole.Option,

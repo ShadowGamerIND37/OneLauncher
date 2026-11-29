@@ -31,7 +31,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.TabRow
 import org.tg.tgoneconfig.api.ui.v1.components.TabStyle
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgoneconfig.api.ui.v1.components.Text
@@ -131,7 +131,7 @@ private fun AnchorChip(label: String, active: Boolean, onClick: () -> Unit) {
             .clip(shape)
             .background(if (active) theme.chipBackground else Color.Transparent)
             .hoverable(hover.interactionSource)
-            .tgOneConfigClickable(label, onClick, selected = active, shape = shape, indication = false, sound = null, interactionSource = hover.interactionSource)
+            .oneConfigClickable(label, onClick, selected = active, shape = shape, indication = false, sound = null, interactionSource = hover.interactionSource)
             .padding(horizontal = 10.dp),
         contentAlignment = Alignment.Center,
     ) {

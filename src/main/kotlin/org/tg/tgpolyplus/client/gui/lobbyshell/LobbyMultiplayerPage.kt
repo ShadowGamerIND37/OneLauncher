@@ -71,7 +71,7 @@ import net.minecraft.network.chat.Component
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.MenuItemSize
 import org.tg.tgoneconfig.api.ui.v1.components.MenuList
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.reorderAutoScroll
 import org.tg.tgoneconfig.api.ui.v1.components.reorderContainer
 import org.tg.tgoneconfig.api.ui.v1.components.reorderOverlay
@@ -583,7 +583,7 @@ private fun ServerCard(lobby: LobbyShell, entry: ServerEntry, canReorder: Boolea
             .cardFrame(selected, hover.hovered)
             .contextMenu { serverMenuItems(lobby, entry, canReorder, onDelete = onDelete, folders = true) }
             .hoverable(hover.interactionSource)
-            .tgOneConfigClickable(data.shownName, onClick, selected = selected.takeIf { it }, shape = TGOneConfigTheme.shape(16.dp))
+            .oneConfigClickable(data.shownName, onClick, selected = selected.takeIf { it }, shape = TGOneConfigTheme.shape(16.dp))
             .then(drag),
     ) {
         Row(
@@ -642,7 +642,7 @@ private fun RealmCard(lobby: LobbyShell, realm: RealmEntry, modifier: Modifier) 
             .cardFrame(selected, hover.hovered)
             .contextMenu { realmMenuItems(lobby, realm) }
             .hoverable(hover.interactionSource)
-            .tgOneConfigClickable(realm.name, onClick, selected = selected.takeIf { it }, shape = TGOneConfigTheme.shape(16.dp)),
+            .oneConfigClickable(realm.name, onClick, selected = selected.takeIf { it }, shape = TGOneConfigTheme.shape(16.dp)),
     ) {
         Row(
             Modifier.fillMaxWidth().padding(start = 12.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),

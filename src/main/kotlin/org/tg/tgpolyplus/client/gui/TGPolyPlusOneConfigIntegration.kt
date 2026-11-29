@@ -56,7 +56,7 @@ object TGPolyPlusTGOneConfigIntegration {
         TG_GROUP_ORDER,
     )
 
-    private val sectionShown by lazy { mutableStateOf(TGPolyPlusConfig.tgOneConfigSection) }
+    private val sectionShown by lazy { mutableStateOf(TGPolyPlusConfig.oneConfigSection) }
 
     fun showSection(shown: Boolean) {
         sectionShown.value = shown

@@ -141,7 +141,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.UiSound
 import org.tg.tgoneconfig.api.ui.v1.components.playUiSound
 import org.tg.tgoneconfig.api.ui.v1.components.cardSelection
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.selectableCard
 import org.tg.tgoneconfig.api.ui.v1.components.themedSurface
 import org.tg.tgoneconfig.api.ui.v1.theme.contrastAgainst
@@ -1427,7 +1427,7 @@ private fun Swatch(fill: Brush, label: String, selected: Boolean, onClick: () ->
             .clip(shape)
             .background(fill)
             .border(if (selected) 2.dp else SocialPanelBorderWidth, if (selected) SolidColor(TGOneConfigTheme.accent) else SocialPanelBorderBrush, shape)
-            .tgOneConfigClickable(label, onClick, A11yRole.Option, selected = selected, shape = shape, indication = false),
+            .oneConfigClickable(label, onClick, A11yRole.Option, selected = selected, shape = shape, indication = false),
     )
 }
 

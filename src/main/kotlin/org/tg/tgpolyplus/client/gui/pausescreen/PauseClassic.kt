@@ -37,7 +37,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.StatusDot
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusPauseConfig
@@ -274,7 +274,7 @@ private fun ClassicButton(
                 .rowFrame(false, lit, shape)
                 .graphicsLayer { alpha = if (enabled) 1f else disabledAlpha }
                 .hoverable(interaction)
-                .tgOneConfigClickable(label, onClick, enabled = enabled, indication = false, interactionSource = interaction)
+                .oneConfigClickable(label, onClick, enabled = enabled, indication = false, interactionSource = interaction)
                 .padding(horizontal = 12.dp),
             contentAlignment = Alignment.Center,
         ) {
@@ -308,7 +308,7 @@ private fun ExtraButton(
                 .pauseGlass(10.dp)
                 .rowFrame(false, hover.hovered || active, shape)
                 .hoverable(interaction)
-                .tgOneConfigClickable(badge?.let { "$label, $it" } ?: label, onClick, indication = false, interactionSource = interaction)
+                .oneConfigClickable(badge?.let { "$label, $it" } ?: label, onClick, indication = false, interactionSource = interaction)
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),

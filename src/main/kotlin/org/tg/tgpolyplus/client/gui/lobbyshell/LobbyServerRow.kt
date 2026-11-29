@@ -33,7 +33,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.MenuList
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.contextMenu
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.reorderAutoScroll
 import org.tg.tgoneconfig.api.ui.v1.components.reorderContainer
 import org.tg.tgoneconfig.api.ui.v1.components.reorderOverlay
@@ -139,7 +139,7 @@ internal fun ServerRow(lobby: LobbyShell, entry: ServerEntry, canReorder: Boolea
             .height(RowHeight)
             .contextMenu { serverMenuItems(lobby, entry, canReorder, vertical = true, onDelete = onDelete, folders = true) }
             .hoverable(hover.interactionSource)
-            .tgOneConfigClickable(
+            .oneConfigClickable(
                 "${data.shownName}, ${serverPlayers(data)}",
                 {
                     doubleClick()
@@ -209,7 +209,7 @@ internal fun FolderHeader(servers: LobbyServers, slot: FolderSlot, modifier: Mod
             .height(FolderHeaderHeight)
             .contextMenu { folderMenuItems(servers, slot) }
             .hoverable(hover.interactionSource)
-            .tgOneConfigClickable(
+            .oneConfigClickable(
                 "${slot.folder}, $count, ${if (slot.collapsed) "collapsed" else "expanded"}",
                 { servers.toggleFolder(slot.folder) },
                 shape = shape,
@@ -272,7 +272,7 @@ internal fun RealmsHeader(lobby: LobbyShell, count: Int, modifier: Modifier = Mo
                 .height(FolderHeaderHeight)
                 .contextMenu { realmsGroupMenuItems(lobby) }
                 .hoverable(hover.interactionSource)
-                .tgOneConfigClickable("Realms, $realms, ${if (collapsed) "collapsed" else "expanded"}", LobbyRealms::toggleCollapsed, shape = shape)
+                .oneConfigClickable("Realms, $realms, ${if (collapsed) "collapsed" else "expanded"}", LobbyRealms::toggleCollapsed, shape = shape)
                 .rowFrame(false, hover.hovered, shape)
                 .padding(start = 10.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -285,7 +285,7 @@ internal fun RealmsHeader(lobby: LobbyShell, count: Int, modifier: Modifier = Mo
                 Text(count.toString(), color = TGOneConfigTheme.current.mutedText, style = TGOneConfigTheme.current.typography.small, maxLines = 1, softWrap = false)
                 if (invites > 0) {
                     val label = if (invites == 1) "1 invite" else "$invites invites"
-                    Badge(label, Modifier.height(18.dp).tgOneConfigClickable("Open $label", lobby::openRealms), tone = BadgeTone.Accent)
+                    Badge(label, Modifier.height(18.dp).oneConfigClickable("Open $label", lobby::openRealms), tone = BadgeTone.Accent)
                 }
                 when {
                     !inlineStatus -> Unit
@@ -312,7 +312,7 @@ internal fun RealmRow(lobby: LobbyShell, realm: RealmEntry, modifier: Modifier =
             .height(RowHeight)
             .contextMenu { realmMenuItems(lobby, realm) }
             .hoverable(hover.interactionSource)
-            .tgOneConfigClickable(
+            .oneConfigClickable(
                 "${realm.name}, ${realm.status}",
                 {
                     doubleClick()

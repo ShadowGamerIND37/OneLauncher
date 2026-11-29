@@ -57,7 +57,7 @@ import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.EscapeCloses
 import org.tg.tgoneconfig.api.ui.v1.components.Placement
 import org.tg.tgoneconfig.api.ui.v1.components.Text
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberAnchoredPosition
 import org.tg.tgoneconfig.api.ui.v1.keybind.trackTextInputFocus
 import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
@@ -111,7 +111,7 @@ private fun AuraDot(
     Box(
         modifier = Modifier.size(18.dp)
             .clip(shape)
-            .tgOneConfigClickable(label, onClick, selected = isSelected, shape = shape, indication = false, sound = null),
+            .oneConfigClickable(label, onClick, selected = isSelected, shape = shape, indication = false, sound = null),
         contentAlignment = Alignment.Center,
     ) {
         Checkerboard(Modifier.fillMaxSize())

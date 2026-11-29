@@ -124,7 +124,7 @@ object TGPolyPlusConfig : Config("${TGPolyPlusConstants.ID}.json", "${TGPolyPlus
         title = "TG Launcher Section in TG OneConfig",
         description = "Show the TG Launcher pages in the TG OneConfig sidebar. These settings stay available from the Mods tab and Minecraft's options.",
     )
-    var tgOneConfigSection = true
+    var oneConfigSection = true
 
     @JvmStatic @Include
     var vanillaOfferDismissed = false
@@ -565,7 +565,7 @@ object TGPolyPlusConfig : Config("${TGPolyPlusConstants.ID}.json", "${TGPolyPlus
             PrivacyEnforcement.onConfigChanged(acceptedLegalTerms)
         }
 
-        addCallback<Boolean>("tgOneConfigSection") { shown ->
+        addCallback<Boolean>("oneConfigSection") { shown ->
             TGPolyPlusTGOneConfigIntegration.showSection(shown)
             false
         }

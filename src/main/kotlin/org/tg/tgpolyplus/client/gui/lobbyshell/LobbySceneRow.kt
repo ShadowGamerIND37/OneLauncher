@@ -42,7 +42,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.ControlSize
 import org.tg.tgoneconfig.api.ui.v1.components.ControlStyle
 import org.tg.tgoneconfig.api.ui.v1.components.Divider
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SocialDangerText
@@ -154,8 +154,8 @@ private fun SceneCardHeader(
     val narration = listOfNotNull(title, detail, age).joinToString(", ")
     val click = when {
         header.inert -> Modifier
-        checked != null -> Modifier.tgOneConfigClickable(narration, onClick, A11yRole.Checkbox, checked = checked, shape = shape, interactionSource = interaction)
-        else -> Modifier.tgOneConfigClickable(narration, onClick, selected = header.open.takeIf { it }, shape = shape, indication = !header.open, interactionSource = interaction)
+        checked != null -> Modifier.oneConfigClickable(narration, onClick, A11yRole.Checkbox, checked = checked, shape = shape, interactionSource = interaction)
+        else -> Modifier.oneConfigClickable(narration, onClick, selected = header.open.takeIf { it }, shape = shape, indication = !header.open, interactionSource = interaction)
     }
     Row(
         Modifier

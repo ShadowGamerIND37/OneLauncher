@@ -75,7 +75,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.ToastDefaults
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
 import org.tg.tgoneconfig.api.ui.v1.components.liquidGlass
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberAnchoredPosition
 import org.tg.tgoneconfig.api.ui.v1.components.popupMaxHeight
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
@@ -288,7 +288,7 @@ internal fun MenuRow(
                 .rowFrame(false, hovered && enabled)
                 .graphicsLayer { alpha = if (enabled) 1f else disabledAlpha }
                 .hoverable(interaction)
-                .tgOneConfigClickable(label, onClick, enabled = enabled, indication = false, interactionSource = interaction)
+                .oneConfigClickable(label, onClick, enabled = enabled, indication = false, interactionSource = interaction)
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -479,7 +479,7 @@ private fun uncapturedHint(count: Int): String? = when (count) {
 
 @Composable
 internal fun BoxScope.MoreDismiss(screen: TGLauncherPauseScreen) {
-    Box(Modifier.matchParentSize().notFocusable().tgOneConfigClickable(null, { screen.moreOpen = false }, indication = false, pointerIcon = null))
+    Box(Modifier.matchParentSize().notFocusable().oneConfigClickable(null, { screen.moreOpen = false }, indication = false, pointerIcon = null))
 }
 
 internal val POPUP_EDGE = 20.dp
@@ -506,7 +506,7 @@ internal fun CardRow(
                 .height(CARD_ROW)
                 .rowFrame(false, lit, TGOneConfigTheme.shape(10.dp))
                 .hoverable(interaction)
-                .then(if (onClick != null) Modifier.tgOneConfigClickable(label, onClick, indication = false, interactionSource = interaction, focusRing = false) else Modifier)
+                .then(if (onClick != null) Modifier.oneConfigClickable(label, onClick, indication = false, interactionSource = interaction, focusRing = false) else Modifier)
                 .padding(horizontal = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),

@@ -99,7 +99,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.TabItem
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.ToggleRow
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.TGPolyPlusConstants
 import org.tg.tgpolyplus.client.TGPolyPlusMainMenuConfig
@@ -419,7 +419,7 @@ private fun ChatDock(lobby: LobbyShell, width: Dp, panelWidth: Dp, fill: Boolean
         Modifier
             .border(1.dp, if (hover.hovered) SocialHoverBorder else Color.Transparent, shape)
             .hoverable(hover.interactionSource)
-            .tgOneConfigClickable("Open Social", { lobby.openSocial() }, shape = shape)
+            .oneConfigClickable("Open Social", { lobby.openSocial() }, shape = shape)
     } else {
         Modifier
     }
@@ -609,7 +609,7 @@ private fun ProfileChip(lobby: LobbyShell, modifier: Modifier) {
         modifier
             .rowFrame(false, hover.hovered || lobby.accountsOpen)
             .hoverable(hover.interactionSource)
-            .tgOneConfigClickable("Accounts, ${ClientPlatform.localPlayerName()}", lobby::toggleAccounts)
+            .oneConfigClickable("Accounts, ${ClientPlatform.localPlayerName()}", lobby::toggleAccounts)
             .padding(start = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),

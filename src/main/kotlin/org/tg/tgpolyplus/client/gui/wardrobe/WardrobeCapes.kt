@@ -32,7 +32,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.Switch
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusCosmeticsConfig
@@ -76,7 +76,7 @@ internal fun ForceCapesToggle() {
         Row(
             modifier = Modifier
                 .hoverable(hover.interactionSource)
-                .tgOneConfigClickable(label, toggle, role = A11yRole.Switch, checked = forced, indication = false, interactionSource = hover.interactionSource),
+                .oneConfigClickable(label, toggle, role = A11yRole.Switch, checked = forced, indication = false, interactionSource = hover.interactionSource),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {

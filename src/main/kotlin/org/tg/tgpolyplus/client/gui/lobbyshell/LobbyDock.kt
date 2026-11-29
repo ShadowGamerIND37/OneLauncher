@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.tg.tgoneconfig.api.ui.v1.ExperimentalTGOneConfigUiApi
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
 import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 
@@ -58,7 +58,7 @@ internal fun DockTile(
             Modifier
                 .fillMaxHeight()
                 .hoverable(hover.interactionSource)
-                .tgOneConfigClickable(label, onClick, shape = shape)
+                .oneConfigClickable(label, onClick, shape = shape)
                 .padding(start = if (first) DOCK_INSET else DOCK_GAP, end = if (last) DOCK_INSET else DOCK_GAP, top = DOCK_INSET, bottom = DOCK_INSET)
                 .width(width),
             contentAlignment = Alignment.Center,

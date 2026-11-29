@@ -9,7 +9,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.DropdownMenu
 import org.tg.tgoneconfig.api.ui.v1.components.MenuAction
 import org.tg.tgoneconfig.api.ui.v1.components.MenuItemSize
 import org.tg.tgoneconfig.api.ui.v1.components.Placement
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.hoverable
@@ -100,7 +100,7 @@ internal fun LinkedModButton(modifier: Modifier) {
             .panel()
             .border(1.dp, if (hover.hovered) SocialHoverBorder else Color.Transparent, TGOneConfigTheme.shape(20.dp))
             .hoverable(hover.interactionSource)
-            .tgOneConfigClickable(LinkedModMenus.displayName ?: LINKED_MOD_CAPTION, { open = !open }, shape = TGOneConfigTheme.shape(20.dp))
+            .oneConfigClickable(LinkedModMenus.displayName ?: LINKED_MOD_CAPTION, { open = !open }, shape = TGOneConfigTheme.shape(20.dp))
             .padding(horizontal = 12.dp),
         contentAlignment = Alignment.CenterStart,
     ) {

@@ -44,7 +44,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.Placement
 import org.tg.tgoneconfig.api.ui.v1.components.SearchField
 import org.tg.tgoneconfig.api.ui.v1.components.SectionHeader
 import org.tg.tgoneconfig.api.ui.v1.components.Text
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.rememberAnchoredPosition
 import org.tg.tgoneconfig.api.ui.v1.components.rememberHoverState
 import org.tg.tgoneconfig.api.ui.v1.components.ScrollContainer
@@ -74,7 +74,7 @@ internal fun EmojiPickerButton(enabled: Boolean = true, onPick: (String) -> Unit
                 .graphicsLayer { alpha = if (enabled) 1f else disabledAlpha }
                 .clip(SocialFieldShape)
                 .background(background)
-                .tgOneConfigClickable("Emoji picker", { open = !open }, enabled = enabled, shape = SocialFieldShape, recipe = ControlDefaults.Media),
+                .oneConfigClickable("Emoji picker", { open = !open }, enabled = enabled, shape = SocialFieldShape, recipe = ControlDefaults.Media),
             contentAlignment = Alignment.Center,
         ) {
             if (buttonGlyph != null) {
@@ -185,7 +185,7 @@ private fun EmojiCell(
             .aspectRatio(1f)
             .clip(SocialFieldShape)
             .hoverable(hover.interactionSource)
-            .tgOneConfigClickable(":${entry.alias}:", onClick, shape = SocialFieldShape, recipe = ControlDefaults.Media),
+            .oneConfigClickable(":${entry.alias}:", onClick, shape = SocialFieldShape, recipe = ControlDefaults.Media),
         contentAlignment = Alignment.Center,
     ) {
         EmojiGlyph(entry.glyph, Modifier.fillMaxSize().padding(4.dp))

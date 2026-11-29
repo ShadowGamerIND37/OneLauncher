@@ -20,7 +20,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.tg.tgoneconfig.api.ui.v1.a11y.A11yRole
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.SocialFieldShape
 import org.tg.tgpolyplus.client.gui.lobbyshell.lobbyHover
@@ -104,7 +104,7 @@ internal fun Modifier.socialSelectableRow(
         .background(if (filled) TGOneConfigTheme.accent else Color.Transparent)
         .border(1.dp, edge, outline)
         .hoverable(source)
-        .tgOneConfigClickable(label, onClick, A11yRole.Option, selected = selected, shape = outline, indication = false, interactionSource = source)
+        .oneConfigClickable(label, onClick, A11yRole.Option, selected = selected, shape = outline, indication = false, interactionSource = source)
 }
 
 @Composable

@@ -32,7 +32,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.Select
 import org.tg.tgoneconfig.api.ui.v1.components.SelectOpenStyle
 import org.tg.tgoneconfig.api.ui.v1.components.SelectValueAlignment
 import org.tg.tgoneconfig.api.ui.v1.components.Text
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.network.http.responses.PlayerStatus
 import org.tg.tgpolyplus.client.social.PlayerStatusRepository
@@ -59,7 +59,7 @@ internal fun CompactStatusPicker() {
     val muted = TGOneConfigTheme.current.mutedText
     Box {
         Row(
-            Modifier.tgOneConfigClickable("Status, ${selfStatusLabel(status)}", { open = !open }),
+            Modifier.oneConfigClickable("Status, ${selfStatusLabel(status)}", { open = !open }),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {

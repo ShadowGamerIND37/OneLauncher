@@ -62,7 +62,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipPlacement
 import org.tg.tgoneconfig.api.ui.v1.components.cardSurface
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.gui.screens.world.ConfirmDialog
 import org.tg.tgpolyplus.client.gui.screens.world.DialogSpec
@@ -422,7 +422,7 @@ private fun KeyChip(row: KeyBindRow, capturing: Boolean, conflict: Boolean) {
             .height(ChipHeight)
             .background(fill, shape)
             .border(1.dp, border, shape)
-            .tgOneConfigClickable(
+            .oneConfigClickable(
                 row.name,
                 { if (capturing) KeyBindsPlatform.stop() else KeyBindsPlatform.start(row.id) },
                 shape = shape,

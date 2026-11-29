@@ -44,7 +44,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.ButtonDefaults
 import org.tg.tgoneconfig.api.ui.v1.components.Divider
 import org.tg.tgoneconfig.api.ui.v1.components.StatusDot
 import org.tg.tgoneconfig.api.ui.v1.components.KeyCap
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusPauseConfig
 import org.tg.tgpolyplus.client.gui.SocialTextPrimary
@@ -91,7 +91,7 @@ internal fun BoxScope.QuickDockScreen(screen: TGLauncherPauseScreen, narrow: Boo
     val party by PartyRepository.party.collectAsState()
     val groups by GroupsRepository.groups.collectAsState()
     val invites by PartyRepository.incomingInvites.collectAsState()
-    Box(Modifier.fillMaxSize().notFocusable().tgOneConfigClickable(null, { if (screen.moreOpen) screen.moreOpen = false else screen.resume() }, indication = false, pointerIcon = null))
+    Box(Modifier.fillMaxSize().notFocusable().oneConfigClickable(null, { if (screen.moreOpen) screen.moreOpen = false else screen.resume() }, indication = false, pointerIcon = null))
     Column(
         Modifier
             .align(Alignment.BottomCenter)
@@ -225,7 +225,7 @@ private fun DockResume(screen: TGLauncherPauseScreen, where: String, narrow: Boo
             .onGloballyPositioned { screen.resumeBounds = it.boundsInRoot() }
             .clip(shape)
             .background(TGOneConfigTheme.accent)
-            .tgOneConfigClickable("Resume", screen::resume, shape = shape, recipe = ButtonDefaults.Lift),
+            .oneConfigClickable("Resume", screen::resume, shape = shape, recipe = ButtonDefaults.Lift),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(1.dp, Alignment.CenterVertically),
     ) {
@@ -274,7 +274,7 @@ private fun DockTile(
             .rowFrame(false, hovered && live, TGOneConfigTheme.shape(12.dp))
             .graphicsLayer { alpha = if (enabled) 1f else disabledAlpha }
             .hoverable(interaction)
-            .then(if (live && onClick != null) Modifier.tgOneConfigClickable(label, onClick, indication = false, interactionSource = interaction) else Modifier),
+            .then(if (live && onClick != null) Modifier.oneConfigClickable(label, onClick, indication = false, interactionSource = interaction) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
         content(hovered)

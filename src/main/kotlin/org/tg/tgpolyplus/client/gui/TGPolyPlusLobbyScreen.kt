@@ -138,7 +138,7 @@ class TGPolyPlusLobbyScreen internal constructor(firstPage: LobbyPage) : TGOneCo
     internal fun showPage(page: LobbyPage) = lobby.show(page)
 
     private fun opensTGOneConfig(key: Int, modifiers: Int): Boolean {
-        val bind = TGOneConfigConfig.tgOneConfigKeybind
+        val bind = TGOneConfigConfig.oneConfigKeybind
         if (bind.keyCodes?.contains(key) != true || bind.mouseBtns?.isNotEmpty() == true) return false
         return bind.test(KeybindManager.heldKeys + key, emptySet(), (modifiers and MODIFIER_MASK).toByte())
     }

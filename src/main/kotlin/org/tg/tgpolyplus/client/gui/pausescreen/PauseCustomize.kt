@@ -41,7 +41,7 @@ import org.tg.tgoneconfig.api.ui.v1.components.Switch
 import org.tg.tgoneconfig.api.ui.v1.components.Text
 import org.tg.tgoneconfig.api.ui.v1.components.TextButton
 import org.tg.tgoneconfig.api.ui.v1.components.TooltipBox
-import org.tg.tgoneconfig.api.ui.v1.components.tgOneConfigClickable
+import org.tg.tgoneconfig.api.ui.v1.components.oneConfigClickable
 import org.tg.tgoneconfig.api.ui.v1.components.popupMaxHeight
 import org.tg.tgoneconfig.api.ui.v1.theme.TGOneConfigTheme
 import org.tg.tgpolyplus.client.TGPolyPlusPauseConfig
@@ -106,7 +106,7 @@ internal fun CustomizeButton(screen: TGLauncherPauseScreen, modifier: Modifier =
 
 @Composable
 internal fun BoxScope.CustomizeDismiss(screen: TGLauncherPauseScreen) {
-    Box(Modifier.matchParentSize().notFocusable().tgOneConfigClickable(null, screen::closeCustomize, indication = false, pointerIcon = null))
+    Box(Modifier.matchParentSize().notFocusable().oneConfigClickable(null, screen::closeCustomize, indication = false, pointerIcon = null))
 }
 
 @Composable
