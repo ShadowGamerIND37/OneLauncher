@@ -14,11 +14,20 @@ pub const MCLOGS_API_URL: &str = "https://api.mclo.gs/1";
 pub const SKYCLIENT_BASE_URL: &str =
     "https://raw.githubusercontent.com/SkyblockClient/SkyblockClient-REPO/refs/heads/main/v1";
 pub const META_URL_BASE: &str = "https://data-v2.polyfrost.org";
+/// Self-hosted TG Launcher version catalog (the repo's `versions/` directory,
+/// served via raw.githubusercontent). The version list no longer depends on the legacy
+/// backend path.
+pub const VERSIONS_URL_BASE: &str =
+    "https://raw.githubusercontent.com/ShadowGamerIND37/OneLauncher/main/versions";
+/// Functional storage prefix on the content CDN: bundle packs, ToS text and the
+/// moderation lists only exist under this backend path. It is a runtime URL
+/// prefix, not user-facing branding.
+pub const BACKEND_CONTENT_PREFIX: &str = "/oneclient";
 pub const TOS_URL: &str = "https://github.com/ShadowGamerIND37/OneLauncher";
 pub const PRIVACY_URL: &str = "https://github.com/ShadowGamerIND37/OneLauncher";
 pub const PLUS_BACKEND_URL: &str = "https://plus.polyfrost.org";
 pub const CRASH_DATA_URL: &str =
-    "https://raw.githubusercontent.com/TG/CrashData/refs/heads/main/crashes.json";
+    "https://raw.githubusercontent.com/Polyfrost/CrashData/refs/heads/main/crashes.json";
 
 pub const DISCORD_URL: &str = "https://github.com/ShadowGamerIND37/OneLauncher";
 

@@ -7,6 +7,7 @@ use crate::versions::arts::{ArtsManifest, VersionArts};
 use crate::versions::manifest::{
     ReleaseTarget, RemoteMigration, VersionMetadata, VersionsManifest, added_release_targets,
 };
+use tglauncher_common::constants::VERSIONS_URL_BASE;
 use tglauncher_common::paths;
 use tglauncher_net::{EtagPolicy, fetch_cached};
 
@@ -17,11 +18,18 @@ pub struct VersionsManager {
     added: std::sync::Mutex<Vec<ReleaseTarget>>,
 }
 
+/// Version catalog compiled into the binary, so the version list renders even
+/// when the remote catalog is unreachable. Same content as the repo's
+/// `versions/metadata.json`.
+fn bundled_manifest() -> VersionsManifest {
+    serde_json::from_str(include_str!("bundled_versions.json")).unwrap_or_default()
+}
+
 impl VersionsManager {
     #[must_use]
     pub fn new() -> Self {
         Self {
-            manifest: RwLock::new(VersionsManifest::default()),
+            manifest: RwLock::new(bundled_manifest()),
             arts: RwLock::new(ArtsManifest::default()),
             syncing: Mutex::new(()),
             added: std::sync::Mutex::new(Vec::new()),
@@ -29,13 +37,14 @@ impl VersionsManager {
     }
 
     /// Seeds from the last synced copy on disk so the UI renders stale metadata
-    /// immediately instead of blocking on a request that usually 304s
+    /// immediately instead of blocking on a request that usually 304s; falls
+    /// back to the bundled catalog on a fresh install
     #[must_use]
     pub async fn from_cache() -> Self {
         let (manifest, arts) = tokio::join!(Self::cached_manifest(), Self::cached_arts());
 
         Self {
-            manifest: RwLock::new(manifest.unwrap_or_default()),
+            manifest: RwLock::new(manifest.unwrap_or_else(bundled_manifest)),
             arts: RwLock::new(arts.unwrap_or_default()),
             syncing: Mutex::new(()),
             added: std::sync::Mutex::new(Vec::new()),
@@ -146,10 +155,10 @@ impl VersionsManager {
         remote_name: &str,
     ) -> LauncherResult<Option<(T, bool)>> {
         let path = paths::caches_dir()?.join(file_name);
-        let url = format!(
-            "{}/tglauncher/versions/{remote_name}",
-            services.requester.config().meta_url_base
-        );
+        // The version catalog is self-hosted in this repo (see VERSIONS_URL_BASE);
+        // the in-memory manifest already carries the bundled copy, so a failed
+        // fetch simply keeps it.
+        let url = format!("{VERSIONS_URL_BASE}/{remote_name}");
 
         let Some(fetched) =
             fetch_cached(&services.requester, &url, &path, EtagPolicy::CommitNow).await?

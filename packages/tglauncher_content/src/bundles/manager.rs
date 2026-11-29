@@ -366,8 +366,9 @@ impl BundlesManager {
         // One cache file for both channels: a switch sends the other channel's
         // ETag, misses, and resyncs the catalog onto the new channel's paths
         let url = format!(
-            "{}/tglauncher/bundles/{channel}/metadata.json",
-            config.meta_url_base
+            "{}{}/bundles/{channel}/metadata.json",
+            config.meta_url_base,
+            tglauncher_common::constants::BACKEND_CONTENT_PREFIX
         );
 
         let Some(fetched) = fetch_cached(&ctx.net, &url, &manifest_path, EtagPolicy::Defer).await?
