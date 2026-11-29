@@ -477,25 +477,18 @@ pub fn pixel_icon_size(size: f32, cells: f32) -> f32 {
     (size * scale / cells).round().max(1.) * cells / scale
 }
 
+/// The launcher wordmark shown next to the logo icon (navbar, splash).
+/// Rendered as text (not `logo.svg`, which is the square emblem — using it
+/// here made the navbar show two logo tiles side by side).
 pub fn wordmark(width: f32, height: f32, color: Color) -> Element {
-    if colors::active_theme().pixel_icons {
-        return label()
-            .text("TGLAUNCHER")
-            .font_family(font())
-            .font_weight(FontWeight::BOLD)
-            .font_size(text_size(height * 0.83))
-            .color(color)
-            .into_element();
-    }
-    SvgViewer::new((
-        "logo.svg",
-        AppAssets::get_bytes("logo.svg").unwrap_or_default(),
-    ))
-    .show_loader(false)
-    .width(Size::px(width))
-    .height(Size::px(height))
-    .color(color)
-    .into_element()
+    let _ = width;
+    label()
+        .text("TG LAUNCHER")
+        .font_family(font())
+        .font_weight(FontWeight::BOLD)
+        .font_size(text_size(height * 0.83))
+        .color(color)
+        .into_element()
 }
 
 pub fn rounded_px(radius: f32) -> f32 {
