@@ -224,6 +224,18 @@ impl BundlesManager {
         loader: GameLoader,
     ) -> ContentResult<Vec<BundleArchive>> {
         let bundles = self.list_for(ctx, mc_version, loader).await?;
+        // Archive names must be computed over the full catalog, not just the
+        // missing subset, so entries sharing a file name keep their
+        // hash-prefixed disk paths.
+        let all_refs: Vec<RemoteBundleRef> = bundles
+            .iter()
+            .map(|b| RemoteBundleRef {
+                mc_version: b.mc_version.clone(),
+                loader: b.loader.as_str().to_string(),
+                remote_path: b.remote_path.clone(),
+                sha1: b.sha1.clone(),
+            })
+            .collect();
         let missing: Vec<Bundle> = bundles
             .into_iter()
             .filter(|b| {
@@ -243,7 +255,7 @@ impl BundlesManager {
             let bundles_root = paths::bundles_dir()?;
             polyio::create_dir_all(&bundles_root.join("bundles")).await?;
             for entry in &entries {
-                let archive = archive_file_name(entry, &entries);
+                let archive = archive_file_name(entry, &all_refs);
                 match Self::stage_bundle(entry, &archive, ctx, &bundles_root).await {
                     Ok(staged) => {
                         if let Err(err) = Self::publish_bundle(&staged, ctx).await {

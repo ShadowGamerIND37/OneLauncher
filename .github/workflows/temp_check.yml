@@ -1,0 +1,19 @@
+name: Temp Check (compile + unit tests)
+on:
+  push:
+    branches: [arena/6e0db4a6-onelauncher]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Setup Rust
+        uses: ./.github/actions/setup-rust
+        with:
+          save-cache: false
+          restore-cache: true
+          cache-namespace: nightly-cache
+      - name: cargo check --workspace --all-targets
+        run: cargo check --workspace --all-targets 2>&1 | tail -40
+      - name: cargo test (app + content lib)
+        run: cargo test -p tglauncher_app -p tglauncher_content --lib 2>&1 | tail -30
