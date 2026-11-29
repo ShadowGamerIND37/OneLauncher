@@ -33,6 +33,7 @@ pub struct Bundle {
     pub loader_version: String,
     pub path: PathBuf,
     pub hidden: bool,
+    pub sha1: String,
 }
 
 impl Bundle {
@@ -54,6 +55,7 @@ impl Bundle {
             loader_version: row.loader_version.unwrap_or_default(),
             path,
             hidden: row.hidden != 0,
+            sha1: row.etag.unwrap_or_default(),
         })
     }
 }
@@ -138,44 +140,63 @@ impl BundlesManager {
             return Ok(false);
         }
 
+        // Metadata-only sync: record the catalog rows WITHOUT downloading the
+        // bundle archives. Mods are opt-in only, so nothing is pulled in the
+        // background; archives download lazily via `ensure_archives_for` when
+        // the user actually browses or installs them.
         let bundles_root = paths::bundles_dir()?;
         polyio::create_dir_all(&bundles_root.join("bundles")).await?;
 
-        let mut staged = Vec::new();
-        let mut staged_all = true;
+        let data_dir = paths::data_dir()?;
+        let synced_at = Utc::now().to_rfc3339();
+        let mut published_all = true;
         for entry in &entries {
+            let loader = match GameLoader::from_str(&entry.loader) {
+                Ok(loader) => loader,
+                Err(_) => continue,
+            };
             let archive = archive_file_name(entry, &entries);
-            match Self::stage_bundle(entry, &archive, ctx, &bundles_root).await {
-                Ok(bundle) => staged.push(bundle),
-                Err(err) => {
-                    staged_all = false;
-                    tracing::warn!(
-                        remote_path = %entry.remote_path,
-                        error = %err,
-                        "failed to sync bundle"
-                    );
-                }
+            let file_name = remote_file_name(&entry.remote_path).to_string();
+            let disk_path = bundles_root.join("bundles").join(&archive);
+            let relative_disk_path = disk_path
+                .strip_prefix(&data_dir)
+                .map(|p| p.to_string_lossy().into_owned())
+                .unwrap_or_else(|_| disk_path.to_string_lossy().into_owned());
+            if let Err(err) = bundle_dao::upsert_bundle(
+                &ctx.db,
+                NewBundle {
+                    remote_path: &entry.remote_path,
+                    mc_version: &entry.mc_version,
+                    mc_loader: loader as i64,
+                    file_name: &file_name,
+                    name: None,
+                    version_id: None,
+                    category: None,
+                    loader_version: None,
+                    disk_path: &relative_disk_path,
+                    hidden: false,
+                    etag: Some(&entry.sha1),
+                    synced_at: Some(&synced_at),
+                },
+            )
+            .await
+            {
+                published_all = false;
+                tracing::warn!(
+                    remote_path = %entry.remote_path,
+                    error = %err,
+                    "failed to record bundle catalog entry"
+                );
             }
         }
 
-        if !staged_all {
-            tracing::warn!(
-                "bundle catalog incomplete; keeping the previous catalog and not caching \
-                 the manifest etag so the next sync retries"
-            );
-            return Ok(false);
+        if let Err(err) = bundle_dao::hide_bundles_not_in(&ctx.db, &remote_paths).await {
+            published_all = false;
+            tracing::warn!(error = %err, "failed to hide removed bundles");
         }
-
-        let bundles = Arc::clone(self);
-        let publishing = ctx.clone();
-        let published_all = tokio::spawn(async move {
-            let _syncing = syncing;
-            bundles.publish(staged, &remote_paths, &publishing).await
-        })
-        .await
-        .map_err(|err| ContentError::InvalidData {
-            reason: format!("bundle catalog publish stopped: {err}"),
-        })??;
+        self.archive_cache.write().await.clear();
+        self.catalog_revision.fetch_add(1, Ordering::Release);
+        let _syncing = syncing;
 
         if published_all {
             if let Some(etag) = etag {
@@ -184,12 +205,68 @@ impl BundlesManager {
             }
         } else {
             tracing::warn!(
-                "bundle catalog partly published; not caching the manifest etag so the \
-                 next sync retries the missing bundles"
+                "bundle catalog partly recorded; not caching the manifest etag so the \
+                 next sync retries"
             );
         }
 
         Ok(true)
+    }
+
+    /// Downloads the archives for one version/loader that are not on disk yet
+    /// and returns their parsed archives. Called only from user-initiated
+    /// surfaces (bundle picker, explicit install), never from background sync.
+    #[tracing::instrument(level = "debug", skip(self, ctx))]
+    pub async fn ensure_archives_for(
+        &self,
+        ctx: &ContentCtx,
+        mc_version: &str,
+        loader: GameLoader,
+    ) -> ContentResult<Vec<BundleArchive>> {
+        let bundles = self.list_for(ctx, mc_version, loader).await?;
+        let missing: Vec<Bundle> = bundles
+            .into_iter()
+            .filter(|b| {
+                !b.sha1.is_empty() && !tglauncher_net::matches_on_disk(&b.path, &b.sha1).await
+            })
+            .collect();
+        if !missing.is_empty() {
+            let entries: Vec<RemoteBundleRef> = missing
+                .iter()
+                .map(|b| RemoteBundleRef {
+                    mc_version: b.mc_version.clone(),
+                    loader: b.loader.as_str().to_string(),
+                    remote_path: b.remote_path.clone(),
+                    sha1: b.sha1.clone(),
+                })
+                .collect();
+            let bundles_root = paths::bundles_dir()?;
+            polyio::create_dir_all(&bundles_root.join("bundles")).await?;
+            for entry in &entries {
+                let archive = archive_file_name(entry, &entries);
+                match Self::stage_bundle(entry, &archive, ctx, &bundles_root).await {
+                    Ok(staged) => {
+                        if let Err(err) = Self::publish_bundle(&staged, ctx).await {
+                            tracing::warn!(
+                                remote_path = %entry.remote_path,
+                                error = %err,
+                                "failed to download bundle on demand"
+                            );
+                        }
+                    }
+                    Err(err) => {
+                        tracing::warn!(
+                            remote_path = %entry.remote_path,
+                            error = %err,
+                            "failed to download bundle on demand"
+                        );
+                    }
+                }
+            }
+            self.archive_cache.write().await.clear();
+            self.catalog_revision.fetch_add(1, Ordering::Release);
+        }
+        self.archives_for(ctx, mc_version, loader).await
     }
 
     pub async fn cache_archive_manifest(
@@ -210,6 +287,18 @@ impl BundlesManager {
         let _catalog = self.catalog.read().await;
         let mut archives = Vec::new();
         for bundle in self.list_for(ctx, mc_version, loader).await? {
+            // Only archives already available (on disk with a matching hash, or
+            // in the manifest cache); never download here — mods are opt-in
+            // only and archives download via `ensure_archives_for`.
+            let cached = self.archive_cache.read().await.contains_key(&bundle.path);
+            let on_disk = if bundle.sha1.is_empty() {
+                bundle.path.is_file()
+            } else {
+                tglauncher_net::matches_on_disk(&bundle.path, &bundle.sha1).await
+            };
+            if !cached && !on_disk {
+                continue;
+            }
             let manifest = self.manifest_for_archive(ctx, &bundle.path).await?;
             archives.push(BundleArchive { bundle, manifest });
         }
@@ -247,32 +336,6 @@ impl BundlesManager {
         rows.into_iter()
             .map(Bundle::try_from_row)
             .collect::<Result<Vec<_>, _>>()
-    }
-
-    async fn publish(
-        &self,
-        staged: Vec<StagedBundle>,
-        remote_paths: &[String],
-        ctx: &ContentCtx,
-    ) -> ContentResult<bool> {
-        let _catalog = self.catalog.write().await;
-        bundle_dao::hide_bundles_not_in(&ctx.db, remote_paths).await?;
-
-        let mut published_all = true;
-        for bundle in staged {
-            if let Err(err) = Self::publish_bundle(&bundle, ctx).await {
-                published_all = false;
-                tracing::warn!(
-                    remote_path = %bundle.entry.remote_path,
-                    error = %err,
-                    "failed to publish bundle"
-                );
-            }
-        }
-
-        self.archive_cache.write().await.clear();
-        self.catalog_revision.fetch_add(1, Ordering::Release);
-        Ok(published_all)
     }
 
     #[tracing::instrument(level = "debug", skip(entry, ctx, bundles_root), fields(remote_path = %entry.remote_path))]

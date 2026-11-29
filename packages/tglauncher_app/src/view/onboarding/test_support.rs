@@ -41,6 +41,7 @@ pub fn archive(category: &str, enabled: bool, files: Vec<BundleFile>) -> BundleA
             loader_version: "0.16.0".to_string(),
             path: PathBuf::from("/tmp/unused.mrpack"),
             hidden: false,
+            sha1: String::new(),
         },
         manifest: BundleManifest {
             name,

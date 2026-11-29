@@ -41,7 +41,7 @@ impl QueryCapability for OnboardingBundlesQuery {
             for cluster in clusters.into_iter().filter(|cluster| !cluster.user_created) {
                 let archives = state
                     .bundles
-                    .archives_for(
+                    .ensure_archives_for(
                         &state.services.content(),
                         &cluster.mc_version,
                         cluster.mc_loader,
@@ -86,6 +86,18 @@ impl QueryCapability for BundlesWithStatusQuery {
         let state = crate::launcher::state()?;
         let cluster_id = self.cluster_id;
         Ok(off_ui(async move {
+            if let Ok(cluster) = state.clusters.get(cluster_id).await {
+                // The bundles browser is user-initiated; only now may the
+                // archives for this instance be downloaded (opt-in only).
+                let _ = state
+                    .bundles
+                    .ensure_archives_for(
+                        &state.services.content(),
+                        &cluster.mc_version,
+                        cluster.mc_loader,
+                    )
+                    .await;
+            }
             get_bundles_with_update_status(
                 cluster_id,
                 state.bundles.as_ref(),
@@ -283,7 +295,9 @@ impl QueryCapability for AvailableBundlesQuery {
         let state = crate::launcher::state()?;
         Ok(state
             .bundles
-            .archives_for(&state.services.content(), &keys.mc_version, keys.loader)
+            // The "available bundles" picker is user-initiated; only now may
+            // the archives be downloaded (mods are opt-in only).
+            .ensure_archives_for(&state.services.content(), &keys.mc_version, keys.loader)
             .await
             .unwrap_or_default()
             .into())

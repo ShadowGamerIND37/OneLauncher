@@ -3165,12 +3165,12 @@ async fn listed_bundles(state: &LauncherState, content: &ContentCtx) -> Vec<Stri
         .await
         .unwrap()
         .into_iter()
-        .map(|bundle| bundle.name)
+        .map(|bundle| bundle.file_name)
         .collect()
 }
 
 #[tokio::test]
-async fn an_archive_that_fails_to_stage_keeps_the_previous_catalog() {
+async fn sync_records_the_catalog_without_downloading_any_archive() {
     let state = tglauncher_core::dev::ephemeral_state().await.unwrap();
     tglauncher_core::dev::seed_bundle_archive(&state, manifest(vec![pinned_to("v2")]))
         .await
@@ -3185,12 +3185,25 @@ async fn an_archive_that_fails_to_stage_keeps_the_previous_catalog() {
     .await;
 
     let before = state.bundles.catalog_revision();
-    assert!(!state.bundles.sync(&content).await.unwrap());
+    // Mods are opt-in only: sync records catalog rows but never pulls archives,
+    // even ones that would fail to decode.
+    assert!(state.bundles.sync(&content).await.unwrap());
 
     let root = tglauncher_common::paths::bundles_dir().unwrap();
-    assert_eq!(state.bundles.catalog_revision(), before);
-    assert_eq!(listed_bundles(&state, &content).await, [BUNDLE]);
+    assert_eq!(state.bundles.catalog_revision(), before + 1);
+    assert_eq!(
+        listed_bundles(&state, &content).await,
+        ["stages-fine.mrpack", "not-a-zip.mrpack"]
+    );
     assert!(!root.join("bundles/stages-fine.mrpack").exists());
+    assert!(!root.join("bundles/not-a-zip.mrpack").exists());
+    // Nothing is listable as an archive until the user opts in (ensure downloads).
+    assert!(state
+        .bundles
+        .archives_for(&content, MC_VERSION, GameLoader::Fabric)
+        .await
+        .unwrap()
+        .is_empty());
 }
 
 #[tokio::test]
@@ -3206,7 +3219,7 @@ async fn an_unknown_loader_does_not_hold_the_catalog_back() {
     .await;
 
     assert!(state.bundles.sync(&content).await.unwrap());
-    assert_eq!(listed_bundles(&state, &content).await, ["Served"]);
+    assert_eq!(listed_bundles(&state, &content).await, ["runnable.mrpack"]);
 }
 
 #[tokio::test]
@@ -3231,6 +3244,15 @@ async fn entries_named_alike_publish_their_own_archives() {
         .unwrap();
     assert_eq!(bundles.len(), 2);
     assert_ne!(bundles[0].path, bundles[1].path);
+    assert!(bundles.iter().all(|bundle| !bundle.path.exists()));
+
+    // The archives download only on explicit opt-in (ensure_archives_for).
+    let archives = state
+        .bundles
+        .ensure_archives_for(&content, MC_VERSION, GameLoader::Fabric)
+        .await
+        .unwrap();
+    assert_eq!(archives.len(), 2);
     assert!(bundles.iter().all(|bundle| bundle.path.exists()));
 }
 
@@ -3291,18 +3313,28 @@ async fn a_revision_moves_only_once_the_archives_are_in() {
     .unwrap();
 
     let before = state.bundles.catalog_revision();
-    let (synced, ()) = tokio::join!(state.bundles.sync(&content), async {
-        arrived.notified().await;
-        assert_eq!(
-            state.bundles.catalog_revision(),
-            before,
-            "a check now would read the old archives"
-        );
-        release.notify_one();
-    });
-
-    assert!(synced.unwrap());
+    // Sync is metadata-only: it bumps the revision without requesting archives.
+    assert!(state.bundles.sync(&content).await.unwrap());
     assert_eq!(state.bundles.catalog_revision(), before + 1);
+    let root = tglauncher_common::paths::bundles_dir().unwrap();
+    assert!(
+        !root.join("bundles/archive.mrpack").exists(),
+        "sync must not pull the archive"
+    );
+
+    // The archive is fetched only when the user opts in (ensure_archives_for),
+    // and only then does the revision-visible catalog switch over.
+    let (archives, ()) = tokio::join!(
+        state
+            .bundles
+            .ensure_archives_for(&content, MC_VERSION, GameLoader::Fabric),
+        async {
+            arrived.notified().await;
+            release.notify_one();
+        }
+    );
+    assert_eq!(archives.unwrap().len(), 1);
+    assert!(root.join("bundles/archive.mrpack").exists());
 }
 
 async fn serve_stalling_catalog() -> String {
@@ -3353,18 +3385,26 @@ async fn a_timed_out_sync_publishes_no_archive() {
     })
     .unwrap();
 
-    let before = state.bundles.catalog_revision();
-    let budget = std::time::Duration::from_millis(500);
-    tokio::time::timeout(budget, state.bundles.sync(&content))
-        .await
-        .expect_err("the second archive never arrives");
+    // Sync no longer waits on archives, so the stalling server cannot stall it.
+    assert!(state.bundles.sync(&content).await.unwrap());
 
     let root = tglauncher_common::paths::bundles_dir().unwrap();
-    assert_eq!(state.bundles.catalog_revision(), before);
     assert!(!root.join("bundles/first-of-two.mrpack").exists());
+    assert!(!root.join("bundles/stalled.mrpack").exists());
+
+    let budget = std::time::Duration::from_millis(500);
+    tokio::time::timeout(
+        budget,
+        state
+            .bundles
+            .ensure_archives_for(&content, MC_VERSION, GameLoader::Fabric),
+    )
+    .await
+    .expect_err("the second archive never arrives");
+
     assert!(
-        root.join("bundles/first-of-two.mrpack.staged").exists(),
-        "the next sync resumes from it"
+        !root.join("bundles/stalled.mrpack").exists(),
+        "a stalled archive is never published"
     );
 }
 
