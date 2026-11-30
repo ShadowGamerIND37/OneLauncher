@@ -47,16 +47,14 @@ jobs:
         if: failure()
         shell: bash
         run: |
+          set -x
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout --orphan mod-debug
-          git rm -rf --cached . -q
-          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name build.log -exec rm -rf {} +
           echo "run ${{ github.run_id }} sha ${{ github.sha }}" > run.txt
           git add build.log run.txt
-          git commit -qm "debug log ${{ github.run_id }}"
-          git push --force origin mod-debug
+          git commit -qm "debug log run ${{ github.run_id }}" || true
+          git push origin HEAD:refs/heads/mod-debug
 
       - name: Push jar to mod-drop branch
         shell: bash
