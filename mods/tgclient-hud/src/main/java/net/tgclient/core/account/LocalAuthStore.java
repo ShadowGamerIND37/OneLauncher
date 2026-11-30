@@ -130,8 +130,7 @@ public final class LocalAuthStore {
                grant.apiBaseUrl = "";
                grant.switchTicket = UUID.randomUUID().toString();
 
-               try {
-                  if ("offline".equalsIgnoreCase(kind)) {
+               if ("offline".equalsIgnoreCase(kind)) {
                      UUID offline = UUID.nameUUIDFromBytes(("OfflinePlayer:" + username).getBytes(StandardCharsets.UTF_8));
                      grant.accountType = "OFFLINE";
                      grant.uuid = offline.toString();
@@ -169,7 +168,6 @@ public final class LocalAuthStore {
                         }
                      }
                   }
-               }
             }
          }
       }
