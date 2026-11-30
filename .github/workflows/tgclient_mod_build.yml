@@ -1,0 +1,72 @@
+name: TG Client HUD mod build (temporary)
+
+# Builds mods/tgclient-hud with gradle and pushes the jar to the `mod-drop`
+# branch so it can be fetched back via codeload.github.com.
+
+on:
+  push:
+    branches: [arena/6e0db4a6-onelauncher]
+    paths:
+      - 'mods/tgclient-hud/**'
+      - '.github/workflows/tgclient_mod_build.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mod-build-${{ github.ref }}
+
+jobs:
+  build-mod:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle
+        uses: actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: Build mod
+        shell: bash
+        run: |
+          gradle -p mods/tgclient-hud build --no-daemon --stacktrace 2>&1 | tee build.log
+          ls -la mods/tgclient-hud/build/libs/ || true
+
+      - name: Push jar to mod-drop branch
+        shell: bash
+        run: |
+          set -uo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/moddrop
+          find mods/tgclient-hud/build/libs -maxdepth 1 -name '*.jar' ! -name '*sources*' ! -name '*javadoc*' -exec cp {} /tmp/moddrop/ \;
+          git checkout --orphan mod-drop
+          git rm -rf --cached . -q
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          mkdir -p drop
+          cp /tmp/moddrop/*.jar drop/
+          git add drop
+          git commit -m "mod drop: TG Client HUD jar from ${{ github.sha }}"
+          git push --force origin mod-drop
+
+      - name: Debug log (always)
+        if: always()
+        shell: bash
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -f "${{ github.ref_name }}"
+          echo "run ${{ github.run_id }} sha ${{ github.sha }}" > run.txt
+          cp build.log build.log 2>/dev/null || true
+          git add run.txt build.log 2>/dev/null || git add run.txt
+          git commit -qm "debug run ${{ github.run_id }}" || true
+          git push --force origin HEAD:refs/heads/mod-debug

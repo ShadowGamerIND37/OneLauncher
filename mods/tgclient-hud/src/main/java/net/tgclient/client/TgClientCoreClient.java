@@ -171,13 +171,31 @@ public final class TgClientCoreClient implements ClientModInitializer {
    }
 
    public static boolean isActiveName(String name) {
-      return cache != null && cache.isActiveName(name);
+      if (cache != null && cache.isActiveName(name)) {
+         return true;
+      } else if (!isBackendEnabled()) {
+         // Local mode (no backend): the local player runs this mod, so their
+         // tab-list / nametag badge always shows even without a backend.
+         class_310 client = class_310.method_1551();
+         return client != null && client.field_1724 != null && name != null && name.equalsIgnoreCase(client.field_1724.method_5477().getString());
+      } else {
+         return false;
+      }
    }
 
    public static boolean isActive(UUID uuid, String name) {
       if (cache != null && uuid != null) {
          cache.observeMetadata(uuid, name);
-         return cache.isActive(uuid);
+         if (cache.isActive(uuid)) {
+            return true;
+         }
+      }
+
+      if (!isBackendEnabled()) {
+         // Local mode (no backend): the local player runs this mod, so their
+         // tab-list / nametag badge always shows even without a backend.
+         class_310 client = class_310.method_1551();
+         return client != null && client.field_1724 != null && uuid != null && uuid.equals(client.field_1724.method_5667());
       } else {
          return false;
       }

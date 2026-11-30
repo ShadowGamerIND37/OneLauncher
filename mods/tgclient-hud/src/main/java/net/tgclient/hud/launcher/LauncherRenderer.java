@@ -283,6 +283,9 @@ public final class LauncherRenderer {
       } else {
          reg("joindiscord1", x, y, width, height);
          boolean hover = isHovered(x, y, width, height, mouseX, mouseY);
+         int cardR = Math.max(4, Math.round((float)width * 0.085F));
+         fillRoundedRect(g, x + 4, y + 6, width, height, cardR + 4, 1073741824);
+         fillRoundedRect(g, x, y, width, height, cardR, hover ? 340695039 : 268435456);
          g.method_25302(class_10799.field_56883, titleId(hover ? "joindiscord1_hover" : "joindiscord1"), x, y, 0.0F, 0.0F, width, height, width, height, width, height);
       }
    }
