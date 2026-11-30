@@ -231,23 +231,23 @@ impl BundlesManager {
             .iter()
             .map(|b| RemoteBundleRef {
                 mc_version: b.mc_version.clone(),
-                loader: b.loader.as_str().to_string(),
+                loader: b.loader.to_string().to_lowercase(),
                 remote_path: b.remote_path.clone(),
                 sha1: b.sha1.clone(),
             })
             .collect();
-        let missing: Vec<Bundle> = bundles
-            .into_iter()
-            .filter(|b| {
-                !b.sha1.is_empty() && !tglauncher_net::matches_on_disk(&b.path, &b.sha1).await
-            })
-            .collect();
+        let mut missing: Vec<Bundle> = Vec::new();
+        for b in bundles {
+            if !b.sha1.is_empty() && !tglauncher_net::matches_on_disk(&b.path, &b.sha1).await {
+                missing.push(b);
+            }
+        }
         if !missing.is_empty() {
             let entries: Vec<RemoteBundleRef> = missing
                 .iter()
                 .map(|b| RemoteBundleRef {
                     mc_version: b.mc_version.clone(),
-                    loader: b.loader.as_str().to_string(),
+                    loader: b.loader.to_string().to_lowercase(),
                     remote_path: b.remote_path.clone(),
                     sha1: b.sha1.clone(),
                 })
