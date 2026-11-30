@@ -1,0 +1,1341 @@
+CRT redist dir: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Redist\MSVC\14.52.37025\x64\Microsoft.VC145.CRT
+  concrt140.dll (368064 bytes)
+  msvcp140.dll (652136 bytes)
+  msvcp140_1.dll (35696 bytes)
+  msvcp140_2.dll (271800 bytes)
+  msvcp140_atomic_wait.dll (58736 bytes)
+  msvcp140_codecvt_ids.dll (31080 bytes)
+  vccorlib140.dll (351600 bytes)
+  vcruntime140.dll (176488 bytes)
+  vcruntime140_1.dll (50544 bytes)
+  vcruntime140_threads.dll (38840 bytes)
+patched D:\a\OneLauncher\OneLauncher\packages\tglauncher_app\Cargo.toml with 10 app-local CRT DLLs
+[1m[93mwarning[0m[1m[97m: unused workspace dependency `byteorder`[0m
+  [1m[96m--> [0mCargo.toml:99:1
+   [1m[96m|[0m
+[1m[96m99[0m [1m[96m|[0m byteorder = {version = "=1.5.0"}
+   [1m[96m|[0m [1m[93m^^^^^^^^^[0m
+   [1m[96m|[0m
+   [1m[96m= [0m[1m[97mnote[0m: `cargo::unused_workspace_dependencies` is set to `warn` by default
+[1m[96mhelp[0m: consider removing the workspace dependency `byteorder`
+[1m[93mwarning[0m[1m[97m: unused workspace dependency `p256`[0m
+   [1m[96m--> [0mCargo.toml:102:1
+    [1m[96m|[0m
+[1m[96m102[0m [1m[96m|[0m p256 = {version = "=0.14.0", features = ["ecdsa", "pkcs8"]}
+    [1m[96m|[0m [1m[93m^^^^[0m
+    [1m[96m|[0m
+[1m[96mhelp[0m: consider removing the workspace dependency `p256`
+[1m[93mwarning[0m[1m[97m: unused field `rust-version` in `workspace.package`[0m
+  [1m[96m--> [0mCargo.toml:18:1
+   [1m[96m|[0m
+[1m[96m18[0m [1m[96m|[0m rust-version = "1.97"
+   [1m[96m|[0m [1m[93m^^^^^^^^^^^^[0m
+   [1m[96m|[0m
+   [1m[96m= [0m[1m[97mnote[0m: `cargo::unused_workspace_package_fields` is set to `warn` by default
+[1m[96mhelp[0m: consider removing the field `workspace.package.rust-version`
+[1m[93mwarning[0m: workspace (manifest) generated 3 warnings
+[1m[93mwarning[0m[1m[97m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[96m--> [0mpackages\tglauncher_db\Cargo.toml:10:1
+   [1m[96m|[0m
+[1m[96m 7[0m [1m[96m|[0m repository.workspace = true
+   [1m[96m|[0m [1m[96m----------[0m
+[1m[96m...[0m
+[1m[96m10[0m [1m[96m|[0m homepage.workspace = true
+   [1m[96m|[0m [1m[93m^^^^^^^^[0m
+   [1m[96m|[0m
+   [1m[96m= [0m[1m[97mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[93mwarning[0m: `tglauncher_db` (manifest) generated 1 warning
+[1m[93mwarning[0m[1m[97m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[96m--> [0mpackages\polyio\Cargo.toml:10:12
+   [1m[96m|[0m
+[1m[96m 7[0m [1m[96m|[0m repository = { workspace = true }
+   [1m[96m|[0m              [1m[96m--------------------[0m
+[1m[96m...[0m
+[1m[96m10[0m [1m[96m|[0m homepage = { workspace = true }
+   [1m[96m|[0m            [1m[93m^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[96m|[0m
+   [1m[96m= [0m[1m[97mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[93mwarning[0m: `polyio` (manifest) generated 1 warning
+[1m[93mwarning[0m[1m[97m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[96m--> [0mpackages\tglauncher_core\Cargo.toml:6:1
+   [1m[96m|[0m
+[1m[96m 6[0m [1m[96m|[0m homepage.workspace = true
+   [1m[96m|[0m [1m[93m^^^^^^^^[0m
+[1m[96m...[0m
+[1m[96m10[0m [1m[96m|[0m repository.workspace = true
+   [1m[96m|[0m [1m[96m----------[0m
+   [1m[96m|[0m
+   [1m[96m= [0m[1m[97mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[93mwarning[0m: `tglauncher_core` (manifest) generated 1 warning
+[1m[93mwarning[0m[1m[97m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[96m--> [0mpackages\tglauncher_auth\Cargo.toml:10:1
+   [1m[96m|[0m
+[1m[96m 7[0m [1m[96m|[0m repository.workspace = true
+   [1m[96m|[0m [1m[96m----------[0m
+[1m[96m...[0m
+[1m[96m10[0m [1m[96m|[0m homepage.workspace = true
+   [1m[96m|[0m [1m[93m^^^^^^^^[0m
+   [1m[96m|[0m
+   [1m[96m= [0m[1m[97mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[93mwarning[0m: `tglauncher_auth` (manifest) generated 1 warning
+[1m[93mwarning[0m[1m[97m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[96m--> [0mpackages\tglauncher_common\Cargo.toml:10:1
+   [1m[96m|[0m
+[1m[96m 7[0m [1m[96m|[0m repository.workspace = true
+   [1m[96m|[0m [1m[96m----------[0m
+[1m[96m...[0m
+[1m[96m10[0m [1m[96m|[0m homepage.workspace = true
+   [1m[96m|[0m [1m[93m^^^^^^^^[0m
+   [1m[96m|[0m
+   [1m[96m= [0m[1m[97mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[93mwarning[0m: `tglauncher_common` (manifest) generated 1 warning
+[1m[93mwarning[0m[1m[97m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[96m--> [0mpackages\tglauncher_events\Cargo.toml:10:1
+   [1m[96m|[0m
+[1m[96m 7[0m [1m[96m|[0m repository.workspace = true
+   [1m[96m|[0m [1m[96m----------[0m
+[1m[96m...[0m
+[1m[96m10[0m [1m[96m|[0m homepage.workspace = true
+   [1m[96m|[0m [1m[93m^^^^^^^^[0m
+   [1m[96m|[0m
+   [1m[96m= [0m[1m[97mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[93mwarning[0m: `tglauncher_events` (manifest) generated 1 warning
+[1m[93mwarning[0m[1m[97m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[96m--> [0mpackages\tglauncher_polyplus\Cargo.toml:10:1
+   [1m[96m|[0m
+[1m[96m 7[0m [1m[96m|[0m repository.workspace = true
+   [1m[96m|[0m [1m[96m----------[0m
+[1m[96m...[0m
+[1m[96m10[0m [1m[96m|[0m homepage.workspace = true
+   [1m[96m|[0m [1m[93m^^^^^^^^[0m
+   [1m[96m|[0m
+   [1m[96m= [0m[1m[97mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[93mwarning[0m: `tglauncher_polyplus` (manifest) generated 1 warning
+[1m[93mwarning[0m[1m[97m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[96m--> [0mpackages\tglauncher_macro\Cargo.toml:10:12
+   [1m[96m|[0m
+[1m[96m 7[0m [1m[96m|[0m repository = { workspace = true }
+   [1m[96m|[0m              [1m[96m--------------------[0m
+[1m[96m...[0m
+[1m[96m10[0m [1m[96m|[0m homepage = { workspace = true }
+   [1m[96m|[0m            [1m[93m^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[96m|[0m
+   [1m[96m= [0m[1m[97mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[93mwarning[0m: `tglauncher_macro` (manifest) generated 1 warning
+[1m[93mwarning[0m[1m[97m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[96m--> [0mpackages\tglauncher_app\Cargo.toml:10:12
+   [1m[96m|[0m
+[1m[96m 7[0m [1m[96m|[0m repository = { workspace = true }
+   [1m[96m|[0m              [1m[96m--------------------[0m
+[1m[96m...[0m
+[1m[96m10[0m [1m[96m|[0m homepage = { workspace = true }
+   [1m[96m|[0m            [1m[93m^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[96m|[0m
+   [1m[96m= [0m[1m[97mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[93mwarning[0m: `tglauncher_app` (manifest) generated 1 warning
+[1m[93mwarning[0m[1m[97m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[96m--> [0mpackages\tglauncher_net\Cargo.toml:10:1
+   [1m[96m|[0m
+[1m[96m 7[0m [1m[96m|[0m repository.workspace = true
+   [1m[96m|[0m [1m[96m----------[0m
+[1m[96m...[0m
+[1m[96m10[0m [1m[96m|[0m homepage.workspace = true
+   [1m[96m|[0m [1m[93m^^^^^^^^[0m
+   [1m[96m|[0m
+   [1m[96m= [0m[1m[97mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[93mwarning[0m: `tglauncher_net` (manifest) generated 1 warning
+[1m[93mwarning[0m[1m[97m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[96m--> [0mpackages\tglauncher_discord\Cargo.toml:10:1
+   [1m[96m|[0m
+[1m[96m 7[0m [1m[96m|[0m repository.workspace = true
+   [1m[96m|[0m [1m[96m----------[0m
+[1m[96m...[0m
+[1m[96m10[0m [1m[96m|[0m homepage.workspace = true
+   [1m[96m|[0m [1m[93m^^^^^^^^[0m
+   [1m[96m|[0m
+   [1m[96m= [0m[1m[97mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[93mwarning[0m: `tglauncher_discord` (manifest) generated 1 warning
+[1m[93mwarning[0m[1m[97m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[96m--> [0mpackages\tglauncher_content\Cargo.toml:10:1
+   [1m[96m|[0m
+[1m[96m 7[0m [1m[96m|[0m repository.workspace = true
+   [1m[96m|[0m [1m[96m----------[0m
+[1m[96m...[0m
+[1m[96m10[0m [1m[96m|[0m homepage.workspace = true
+   [1m[96m|[0m [1m[93m^^^^^^^^[0m
+   [1m[96m|[0m
+   [1m[96m= [0m[1m[97mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[93mwarning[0m: `tglauncher_content` (manifest) generated 1 warning
+[1m[93mwarning[0m[1m[97m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[96m--> [0mpackages\tglauncher_mc\Cargo.toml:10:1
+   [1m[96m|[0m
+[1m[96m 7[0m [1m[96m|[0m repository.workspace = true
+   [1m[96m|[0m [1m[96m----------[0m
+[1m[96m...[0m
+[1m[96m10[0m [1m[96m|[0m homepage.workspace = true
+   [1m[96m|[0m [1m[93m^^^^^^^^[0m
+   [1m[96m|[0m
+   [1m[96m= [0m[1m[97mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[93mwarning[0m: `tglauncher_mc` (manifest) generated 1 warning
+[1m[93mwarning[0m[1m[97m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[96m--> [0mpackages\tglauncher_cluster\Cargo.toml:10:1
+   [1m[96m|[0m
+[1m[96m 7[0m [1m[96m|[0m repository.workspace = true
+   [1m[96m|[0m [1m[96m----------[0m
+[1m[96m...[0m
+[1m[96m10[0m [1m[96m|[0m homepage.workspace = true
+   [1m[96m|[0m [1m[93m^^^^^^^^[0m
+   [1m[96m|[0m
+   [1m[96m= [0m[1m[97mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[93mwarning[0m: `tglauncher_cluster` (manifest) generated 1 warning
+[1m[93mwarning[0m[1m[97m: `package.homepage` is redundant with `package.repository`[0m
+  [1m[96m--> [0mpackages\tglauncher_java\Cargo.toml:10:1
+   [1m[96m|[0m
+[1m[96m 7[0m [1m[96m|[0m repository.workspace = true
+   [1m[96m|[0m [1m[96m----------[0m
+[1m[96m...[0m
+[1m[96m10[0m [1m[96m|[0m homepage.workspace = true
+   [1m[96m|[0m [1m[93m^^^^^^^^[0m
+   [1m[96m|[0m
+   [1m[96m= [0m[1m[97mnote[0m: `cargo::redundant_homepage` is set to `warn` by default
+[1m[96mhelp[0m: consider removing `package.homepage`
+[1m[93mwarning[0m: `tglauncher_java` (manifest) generated 1 warning
+[1m[92m    Updating[0m crates.io index
+[1m[92m    Updating[0m git repository `https://github.com/Polyfrost/plusrenderer`
+[1m[92m Downloading[0m crates ...
+[1m[92m  Downloaded[0m owo-colors v4.4.0
+[1m[92m  Downloaded[0m open v5.4.4
+[1m[92m  Downloaded[0m rust-embed-utils v8.12.0
+[1m[92m  Downloaded[0m pulp-wasm-simd-flag v0.1.1
+[1m[92m  Downloaded[0m multiversion_no_op v1.0.0
+[1m[92m  Downloaded[0m ppv-lite86 v0.2.21
+[1m[92m  Downloaded[0m nu-ansi-term v0.50.3
+[1m[92m  Downloaded[0m tracing-futures v0.2.5
+[1m[92m  Downloaded[0m phf_codegen v0.13.1
+[1m[92m  Downloaded[0m noop_proc_macro v0.3.0
+[1m[92m  Downloaded[0m muda v0.21.2
+[1m[92m  Downloaded[0m notify-types v2.1.0
+[1m[92m  Downloaded[0m phf_generator v0.13.1
+[1m[92m  Downloaded[0m parking v2.2.1
+[1m[92m  Downloaded[0m percent-encoding v2.3.2
+[1m[92m  Downloaded[0m qoi v0.4.1
+[1m[92m  Downloaded[0m unicase v2.9.0
+[1m[92m  Downloaded[0m tracing-attributes v0.1.31
+[1m[92m  Downloaded[0m alloc-stdlib v0.2.4
+[1m[92m  Downloaded[0m new_debug_unreachable v1.0.6
+[1m[92m  Downloaded[0m notify v8.2.0
+[1m[92m  Downloaded[0m num-conv v0.2.2
+[1m[92m  Downloaded[0m proc-macro-error-attr3 v3.1.1
+[1m[92m  Downloaded[0m rust-embed-impl v8.12.0
+[1m[92m  Downloaded[0m pathgraph v0.5.4
+[1m[92m  Downloaded[0m profiling v1.0.18
+[1m[92m  Downloaded[0m reborrow v0.5.5
+[1m[92m  Downloaded[0m option-ext v0.2.0
+[1m[92m  Downloaded[0m precomputed-hash v0.1.1
+[1m[92m  Downloaded[0m pulldown-cmark-escape v0.11.0
+[1m[92m  Downloaded[0m profiling-procmacros v1.0.18
+[1m[92m  Downloaded[0m phf_shared v0.11.3
+[1m[92m  Downloaded[0m accesskit v0.25.2
+[1m[92m  Downloaded[0m fs_extra v1.3.0
+[1m[92m  Downloaded[0m phf_macros v0.13.1
+[1m[92m  Downloaded[0m proc-macro-error3 v3.1.1
+[1m[92m  Downloaded[0m phf_shared v0.13.1
+[1m[92m  Downloaded[0m potential_utf v0.1.6
+[1m[92m  Downloaded[0m powerfmt v0.2.0
+[1m[92m  Downloaded[0m actix-utils v3.0.2
+[1m[92m  Downloaded[0m block-buffer v0.12.1
+[1m[92m  Downloaded[0m try-lock v0.2.5
+[1m[92m  Downloaded[0m arg_enum_proc_macro v0.3.4
+[1m[92m  Downloaded[0m beul v1.0.0
+[1m[92m  Downloaded[0m pastey v0.1.1
+[1m[92m  Downloaded[0m pin-project-internal v1.1.13
+[1m[92m  Downloaded[0m adler32 v1.2.0
+[1m[92m  Downloaded[0m paste v1.0.15
+[1m[92m  Downloaded[0m pkg-config v0.3.34
+[1m[92m  Downloaded[0m num-derive v0.4.2
+[1m[92m  Downloaded[0m num-rational v0.4.2
+[1m[92m  Downloaded[0m phf v0.13.1
+[1m[92m  Downloaded[0m quote v1.0.47
+[1m[92m  Downloaded[0m rand_core v0.9.5
+[1m[92m  Downloaded[0m rgb v0.8.53
+[1m[92m  Downloaded[0m num-integer v0.1.47
+[1m[92m  Downloaded[0m os_info v3.15.0
+[1m[92m  Downloaded[0m quick-error v2.0.1
+[1m[92m  Downloaded[0m ragnarok v0.5.4
+[1m[92m  Downloaded[0m rand_pcg v0.10.2
+[1m[92m  Downloaded[0m reqwest-websocket v0.6.0
+[1m[92m  Downloaded[0m aligned v0.4.3
+[1m[92m  Downloaded[0m as-slice v0.2.1
+[1m[92m  Downloaded[0m num-complex v0.4.6
+[1m[92m  Downloaded[0m phf v0.11.3
+[1m[92m  Downloaded[0m piper v0.2.5
+[1m[92m  Downloaded[0m quinn-udp v0.5.15
+[1m[92m  Downloaded[0m generational-box v0.7.10
+[1m[92m  Downloaded[0m no_std_io2 v0.9.4
+[1m[92m  Downloaded[0m once_cell v1.21.4
+[1m[92m  Downloaded[0m parking_lot v0.12.5
+[1m[92m  Downloaded[0m pin-project-lite v0.2.17
+[1m[92m  Downloaded[0m rand_core v0.10.1
+[1m[92m  Downloaded[0m ravif v0.13.0
+[1m[92m  Downloaded[0m raw-window-handle v0.6.2
+[1m[92m  Downloaded[0m glutin-winit v0.5.0
+[1m[92m  Downloaded[0m rand_chacha v0.9.0
+[1m[92m  Downloaded[0m futures-macro v0.3.34
+[1m[92m  Downloaded[0m gl_generator v0.14.0
+[1m[92m  Downloaded[0m num-traits v0.2.19
+[1m[92m  Downloaded[0m parking_lot_core v0.9.12
+[1m[92m  Downloaded[0m rfd v0.17.2
+[1m[92m  Downloaded[0m utf-8 v0.7.6
+[1m[92m  Downloaded[0m mundy v0.2.3
+[1m[92m  Downloaded[0m mio v1.2.3
+[1m[92m  Downloaded[0m untrusted v0.9.0
+[1m[92m  Downloaded[0m hashlink v0.11.1
+[1m[92m  Downloaded[0m async-tempfile v0.8.0
+[1m[92m  Downloaded[0m async-stream v0.3.6
+[1m[92m  Downloaded[0m tracing-log v0.2.0
+[1m[92m  Downloaded[0m pin-project v1.1.13
+[1m[92m  Downloaded[0m autocfg v1.5.1
+[1m[92m  Downloaded[0m byteorder v1.5.0
+[1m[92m  Downloaded[0m proc-macro2 v1.0.107
+[1m[92m  Downloaded[0m futures-executor v0.3.32
+[1m[92m  Downloaded[0m atomic-waker v1.1.2
+[1m[92m  Downloaded[0m alloc-no-stdlib v2.0.4
+[1m[92m  Downloaded[0m android-build v0.1.4
+[1m[92m  Downloaded[0m array-init v2.1.0
+[1m[92m  Downloaded[0m rustc-demangle v0.1.28
+[1m[92m  Downloaded[0m actix-server v2.9.7
+[1m[92m  Downloaded[0m idna_adapter v1.2.2
+[1m[92m  Downloaded[0m unicode-segmentation v1.13.3
+[1m[92m  Downloaded[0m atoi v2.0.0
+[1m[92m  Downloaded[0m polling v3.11.0
+[1m[92m  Downloaded[0m adler2 v2.0.1
+[1m[92m  Downloaded[0m aligned-vec v0.6.4
+[1m[92m  Downloaded[0m block-buffer v0.10.4
+[1m[92m  Downloaded[0m byteorder-lite v0.1.0
+[1m[92m  Downloaded[0m hmac v0.13.0
+[1m[92m  Downloaded[0m hybrid-array v0.4.15
+[1m[92m  Downloaded[0m iovec v0.1.4
+[1m[92m  Downloaded[0m rayon-core v1.13.0
+[1m[92m  Downloaded[0m prettyplease v0.3.0
+[1m[92m  Downloaded[0m async-stream-impl v0.3.6
+[1m[92m  Downloaded[0m bit_field v0.10.3
+[1m[92m  Downloaded[0m getrandom v0.3.4
+[1m[92m  Downloaded[0m itoa v1.0.18
+[1m[92m  Downloaded[0m junction v2.1.0
+[1m[92m  Downloaded[0m version_check v0.9.5
+[1m[92m  Downloaded[0m writeable v0.6.4
+[1m[92m  Downloaded[0m quinn v0.11.12
+[1m[92m  Downloaded[0m rand v0.10.3
+[1m[92m  Downloaded[0m regex v1.13.1
+[1m[92m  Downloaded[0m regex-lite v0.1.9
+[1m[92m  Downloaded[0m rle-decode-fast v1.0.3
+[1m[92m  Downloaded[0m unicode-ident v1.0.26
+[1m[92m  Downloaded[0m unicode-properties v0.1.4
+[1m[92m  Downloaded[0m unit-prefix v0.5.2
+[1m[92m  Downloaded[0m urlencoding v2.1.3
+[1m[92m  Downloaded[0m bitflags v2.13.2
+[1m[92m  Downloaded[0m jobserver v0.1.35
+[1m[92m  Downloaded[0m mime_guess v2.0.5
+[1m[92m  Downloaded[0m uuid v0.8.2
+[1m[92m  Downloaded[0m walkdir v2.5.0
+[1m[92m  Downloaded[0m nom v7.1.3
+[1m[92m  Downloaded[0m ntapi v0.4.3
+[1m[92m  Downloaded[0m num-bigint v0.4.8
+[1m[92m  Downloaded[0m png v0.18.1
+[1m[92m  Downloaded[0m pulldown-cmark v0.13.6
+[1m[92m  Downloaded[0m rand v0.9.5
+[1m[92m  Downloaded[0m raw-cpuid v11.6.0
+[1m[92m  Downloaded[0m ropey v1.6.1
+[1m[92m  Downloaded[0m tracing-core v0.1.36
+[1m[92m  Downloaded[0m tracing-serde v0.2.0
+[1m[92m  Downloaded[0m utf8-zero v0.8.1
+[1m[92m  Downloaded[0m accesskit_windows v0.35.2
+[1m[92m  Downloaded[0m actix-rt v2.15.0
+[1m[92m  Downloaded[0m actix-service v2.0.3
+[1m[92m  Downloaded[0m async-io v2.6.0
+[1m[92m  Downloaded[0m async-trait v0.1.92
+[1m[92m  Downloaded[0m bytemuck_derive v1.12.1
+[1m[92m  Downloaded[0m html5ever v0.38.0
+[1m[92m  Downloaded[0m icu_normalizer_data v2.3.0
+[1m[92m  Downloaded[0m windows-core v0.62.2
+[1m[92m  Downloaded[0m windows-link v0.2.1
+[1m[92m  Downloaded[0m windows-strings v0.5.1
+[1m[92m  Downloaded[0m nom v8.0.0
+[1m[92m  Downloaded[0m portable-atomic v1.15.0
+[1m[92m  Downloaded[0m pulp v0.22.3
+[1m[92m  Downloaded[0m reqwest v0.13.5
+[1m[92m  Downloaded[0m rustls-native-certs v0.8.4
+[1m[92m  Downloaded[0m same-file v1.0.6
+[1m[92m  Downloaded[0m sanitize-filename v0.6.0
+[1m[92m  Downloaded[0m tower-layer v0.3.3
+[1m[92m  Downloaded[0m tungstenite v0.28.0
+[1m[92m  Downloaded[0m unicode-xid v0.2.6
+[1m[92m  Downloaded[0m accesskit_winit v0.34.2
+[1m[92m  Downloaded[0m actix-codec v0.5.4
+[1m[92m  Downloaded[0m actix-router v0.5.4
+[1m[92m  Downloaded[0m ash-window v0.13.0
+[1m[92m  Downloaded[0m astral-tokio-tar v0.7.0
+[1m[92m  Downloaded[0m async-channel v2.5.0
+[1m[92m  Downloaded[0m av1-grain v0.2.5
+[1m[92m  Downloaded[0m avif-serialize v0.8.9
+[1m[92m  Downloaded[0m backtrace v0.3.76
+[1m[92m  Downloaded[0m binrw v0.15.2
+[1m[92m  Downloaded[0m bitstream-io v4.10.0
+[1m[92m  Downloaded[0m blocking v1.7.0
+[1m[92m  Downloaded[0m dpi v0.1.2
+[1m[92m  Downloaded[0m either v1.18.0
+[1m[92m  Downloaded[0m icu_collections v2.3.0
+[1m[92m  Downloaded[0m keyboard-types v0.8.3
+[1m[92m  Downloaded[0m lock_api v0.4.14
+[1m[92m  Downloaded[0m log v0.4.34
+[1m[92m  Downloaded[0m moxcms v0.8.1
+[1m[92m  Downloaded[0m pure-rust-locales v0.8.2
+[1m[92m  Downloaded[0m rustls-pki-types v1.15.1
+[1m[92m  Downloaded[0m ureq-proto v0.6.4
+[1m[92m  Downloaded[0m anyhow v1.0.104
+[1m[92m  Downloaded[0m async-lock v3.4.2
+[1m[92m  Downloaded[0m async-task v4.7.1
+[1m[92m  Downloaded[0m built v0.8.1
+[1m[92m  Downloaded[0m bytes v0.4.12
+[1m[92m  Downloaded[0m rayon v1.12.0
+[1m[92m  Downloaded[0m unicode-bidi v0.3.18
+[1m[92m  Downloaded[0m accesskit_consumer v0.39.2
+[1m[92m  Downloaded[0m allocator-api2 v0.2.21
+[1m[92m  Downloaded[0m arboard v3.6.1
+[1m[92m  Downloaded[0m arc-swap v1.9.2
+[1m[92m  Downloaded[0m async-tungstenite v0.32.1
+[1m[92m  Downloaded[0m binrw_derive v0.15.2
+[1m[92m  Downloaded[0m bumpalo v3.20.3
+[1m[92m  Downloaded[0m bytemuck v1.25.2
+[1m[92m  Downloaded[0m equivalent v1.0.2
+[1m[92m  Downloaded[0m futures-io v0.3.34
+[1m[92m  Downloaded[0m half v2.7.1
+[1m[92m  Downloaded[0m trash v5.2.9
+[1m[92m  Downloaded[0m tray-icon v0.26.1
+[1m[92m  Downloaded[0m typenum v1.20.1
+[1m[92m  Downloaded[0m unicode-normalization v0.1.25
+[1m[92m  Downloaded[0m url v2.5.8
+[1m[92m  Downloaded[0m arrayvec v0.7.8
+[1m[92m  Downloaded[0m async-compression v0.4.48
+[1m[92m  Downloaded[0m base64 v0.23.1
+[1m[92m  Downloaded[0m getopts v0.2.24
+[1m[92m  Downloaded[0m impl-more v0.3.8
+[1m[92m  Downloaded[0m zmij v1.0.23
+[1m[92m  Downloaded[0m schannel v0.1.29
+[1m[92m  Downloaded[0m tendril v0.5.1
+[1m[92m  Downloaded[0m base64 v0.22.1
+[1m[92m  Downloaded[0m flate2 v1.1.10
+[1m[92m  Downloaded[0m reqwest v0.12.28
+[1m[92m  Downloaded[0m quinn-proto v0.11.18
+[1m[92m  Downloaded[0m indexmap v2.14.2
+[1m[92m  Downloaded[0m actix-http v3.18.12
+[1m[92m  Downloaded[0m sys-locale v0.3.2
+[1m[92m  Downloaded[0m aho-corasick v1.1.5
+[1m[92m  Downloaded[0m tempfile v3.27.0
+[1m[92m  Downloaded[0m tracing-subscriber v0.3.23
+[1m[92m  Downloaded[0m form_urlencoded v1.2.2
+[1m[92m  Downloaded[0m sentry-types v0.49.3
+[1m[92m  Downloaded[0m brotli-decompressor v5.0.3
+[1m[92m  Downloaded[0m crypto-common v0.1.7
+[1m[92m  Downloaded[0m equator-macro v0.4.2
+[1m[92m  Downloaded[0m icu_provider v2.3.1
+[1m[92m  Downloaded[0m ureq v3.4.2
+[1m[92m  Downloaded[0m chacha20 v0.10.2
+[1m[92m  Downloaded[0m color_quant v1.1.0
+[1m[92m  Downloaded[0m copypasta v0.10.2
+[1m[92m  Downloaded[0m cpufeatures v0.3.1
+[1m[92m  Downloaded[0m dunce v1.0.5
+[1m[92m  Downloaded[0m freya-clipboard v0.5.4
+[1m[92m  Downloaded[0m zerovec-derive v0.11.6
+[1m[92m  Downloaded[0m zlib-rs v0.6.8
+[1m[92m  Downloaded[0m smol_str v0.2.2
+[1m[92m  Downloaded[0m softbuffer v0.4.8
+[1m[92m  Downloaded[0m synstructure v0.14.0
+[1m[92m  Downloaded[0m toml_writer v1.1.2+spec-1.1.0
+[1m[92m  Downloaded[0m unicode-width v0.2.2
+[1m[92m  Downloaded[0m aws-lc-rs v1.18.1
+[1m[92m  Downloaded[0m bindgen v0.73.2
+[1m[92m  Downloaded[0m cexpr v0.6.0
+[1m[92m  Downloaded[0m clipboard-win v5.4.1
+[1m[92m  Downloaded[0m compression-core v0.4.33
+[1m[92m  Downloaded[0m convert_case v0.10.0
+[1m[92m  Downloaded[0m debugid v0.8.0
+[1m[92m  Downloaded[0m freya-components v0.5.4
+[1m[92m  Downloaded[0m wasm-bindgen-shared v0.2.129
+[1m[92m  Downloaded[0m zerocopy v0.8.59
+[1m[92m  Downloaded[0m rustc-hash v2.1.3
+[1m[92m  Downloaded[0m toml_datetime v1.1.1+spec-1.1.0
+[1m[92m  Downloaded[0m data-encoding v2.11.1
+[1m[92m  Downloaded[0m winnow v1.0.4
+[1m[92m  Downloaded[0m bstr v1.13.1
+[1m[92m  Downloaded[0m crossbeam-queue v0.3.14
+[1m[92m  Downloaded[0m futures-core v0.3.34
+[1m[92m  Downloaded[0m sentry-tracing v0.49.3
+[1m[92m  Downloaded[0m smallvec v1.16.2
+[1m[92m  Downloaded[0m thiserror v1.0.69
+[1m[92m  Downloaded[0m thiserror-impl v2.0.21
+[1m[92m  Downloaded[0m toml_parser v1.1.3+spec-1.1.0
+[1m[92m  Downloaded[0m actix-web v4.15.0
+[1m[92m  Downloaded[0m dary_heap v0.3.9
+[1m[92m  Downloaded[0m deflate64 v0.1.12
+[1m[92m  Downloaded[0m event-listener v5.4.2
+[1m[92m  Downloaded[0m socket2 v0.6.5
+[1m[92m  Downloaded[0m windows-numerics v0.3.1
+[1m[92m  Downloaded[0m vcpkg v0.2.15
+[1m[92m  Downloaded[0m wasm-bindgen v0.2.129
+[1m[92m  Downloaded[0m zeroize v1.9.0
+[1m[92m  Downloaded[0m tower v0.5.3
+[1m[92m  Downloaded[0m freya-borderless-plugin v0.5.4
+[1m[92m  Downloaded[0m utf8_iter v1.0.4
+[1m[92m  Downloaded[0m spin v0.9.9
+[1m[92m  Downloaded[0m crc v3.4.0
+[1m[92m  Downloaded[0m hotpath-macros v0.30.3
+[1m[92m  Downloaded[0m wasm-bindgen-macro v0.2.129
+[1m[92m  Downloaded[0m toml v1.1.6+spec-1.1.0
+[1m[92m  Downloaded[0m serde_core v1.0.229
+[1m[92m  Downloaded[0m serde_derive v1.0.229
+[1m[92m  Downloaded[0m async_zip v0.0.19
+[1m[92m  Downloaded[0m heck v0.5.0
+[1m[92m  Downloaded[0m windows-result v0.4.1
+[1m[92m  Downloaded[0m tiny-notify v0.5.4
+[1m[92m  Downloaded[0m windows-registry v0.6.1
+[1m[92m  Downloaded[0m tar v0.4.46
+[1m[92m  Downloaded[0m const-oid v0.10.2
+[1m[92m  Downloaded[0m ash v0.38.0+1.3.281
+[1m[92m  Downloaded[0m filetime v0.2.29
+[1m[92m  Downloaded[0m want v0.3.1
+[1m[92m  Downloaded[0m windows-targets v0.52.6
+[1m[92m  Downloaded[0m windows-threading v0.2.1
+[1m[92m  Downloaded[0m serde v1.0.229
+[1m[92m  Downloaded[0m torin v0.5.4
+[1m[92m  Downloaded[0m generic-array v0.14.7
+[1m[92m  Downloaded[0m av-scenechange v0.14.1
+[1m[92m  Downloaded[0m cargo-packager-updater v0.2.3
+[1m[92m  Downloaded[0m futures-lite v2.6.1
+[1m[92m  Downloaded[0m loop9 v0.1.5
+[1m[92m  Downloaded[0m windows-implement v0.60.2
+[1m[92m  Downloaded[0m ipnet v2.12.2
+[1m[92m  Downloaded[0m winresource v0.1.31
+[1m[92m  Downloaded[0m xml-rs v0.8.29
+[1m[92m  Downloaded[0m rustversion v1.0.23
+[1m[92m  Downloaded[0m strum_macros v0.28.0
+[1m[92m  Downloaded[0m zune-jpeg v0.5.15
+[1m[92m  Downloaded[0m slab v0.4.12
+[1m[92m  Downloaded[0m cargo-packager-utils v0.1.1
+[1m[92m  Downloaded[0m crossbeam-channel v0.5.17
+[1m[92m  Downloaded[0m http v0.2.12
+[1m[92m  Downloaded[0m md-5 v0.11.0
+[1m[92m  Downloaded[0m rustc_version v0.4.1
+[1m[92m  Downloaded[0m libm v0.2.16
+[1m[92m  Downloaded[0m subtle v2.6.1
+[1m[92m  Downloaded[0m cc v1.5.1
+[1m[92m  Downloaded[0m crossbeam-utils v0.8.23
+[1m[92m  Downloaded[0m miniz_oxide v0.8.9
+[1m[92m  Downloaded[0m windows-targets v0.53.5
+[1m[92m  Downloaded[0m crc-catalog v2.5.0
+[1m[92m  Downloaded[0m derive_more-impl v2.1.1
+[1m[92m  Downloaded[0m idna v1.1.0
+[1m[92m  Downloaded[0m clang-sys v1.9.1
+[1m[92m  Downloaded[0m cmake v0.1.58
+[1m[92m  Downloaded[0m hashbrown v0.15.5
+[1m[92m  Downloaded[0m mime v0.3.17
+[1m[92m  Downloaded[0m windows-targets v0.48.5
+[1m[92m  Downloaded[0m stable_deref_trait v1.2.1
+[1m[92m  Downloaded[0m syn v2.0.117
+[1m[92m  Downloaded[0m tower-service v0.3.3
+[1m[92m  Downloaded[0m markup5ever v0.38.0
+[1m[92m  Downloaded[0m hostname v0.4.2
+[1m[92m  Downloaded[0m sqlx-postgres v0.9.0
+[1m[92m  Downloaded[0m console v0.16.6
+[1m[92m  Downloaded[0m crc32fast v1.5.2
+[1m[92m  Downloaded[0m ctor v0.2.9
+[1m[92m  Downloaded[0m freya-winit v0.5.4
+[1m[92m  Downloaded[0m sentry v0.49.3
+[1m[92m  Downloaded[0m sha1 v0.11.0
+[1m[92m  Downloaded[0m strum v0.28.0
+[1m[92m  Downloaded[0m futures-util v0.3.34
+[1m[92m  Downloaded[0m sync_wrapper v1.0.2
+[1m[92m  Downloaded[0m tokio-macros v2.7.2
+[1m[92m  Downloaded[0m crypto-common v0.2.2
+[1m[92m  Downloaded[0m inventory v0.3.25
+[1m[92m  Downloaded[0m lru-slab v0.1.3
+[1m[92m  Downloaded[0m thiserror v2.0.21
+[1m[92m  Downloaded[0m directories v6.0.0
+[1m[92m  Downloaded[0m cmov v0.5.4
+[1m[92m  Downloaded[0m cursor-icon v1.2.0
+[1m[92m  Downloaded[0m easer v0.3.0
+[1m[92m  Downloaded[0m tiny-diff v0.5.4
+[1m[92m  Downloaded[0m fnv v1.0.7
+[1m[92m  Downloaded[0m freya-radio v0.5.4
+[1m[92m  Downloaded[0m wasm-bindgen-macro-support v0.2.129
+[1m[92m  Downloaded[0m sentry-backtrace v0.49.3
+[1m[92m  Downloaded[0m crossbeam-deque v0.8.8
+[1m[92m  Downloaded[0m winit v0.30.13
+[1m[92m  Downloaded[0m webpki-roots v1.0.9
+[1m[92m  Downloaded[0m brotli v8.0.4
+[1m[92m  Downloaded[0m cfg_aliases v0.2.2
+[1m[92m  Downloaded[0m futures v0.1.31
+[1m[92m  Downloaded[0m h2 v0.4.19
+[1m[92m  Downloaded[0m bytestring v1.5.1
+[1m[92m  Downloaded[0m chrono v0.4.45
+[1m[92m  Downloaded[0m lebe v0.5.3
+[1m[92m  Downloaded[0m libflate v2.3.2
+[1m[92m  Downloaded[0m thiserror-impl v1.0.69
+[1m[92m  Downloaded[0m glob v0.3.4
+[1m[92m  Downloaded[0m sqlx-macros v0.9.0
+[1m[92m  Downloaded[0m str_indices v0.4.4
+[1m[92m  Downloaded[0m globset v0.4.20
+[1m[92m  Downloaded[0m cfg-if v1.0.5
+[1m[92m  Downloaded[0m futures-intrusive v0.5.0
+[1m[92m  Downloaded[0m v_frame v0.3.9
+[1m[92m  Downloaded[0m dirs-sys v0.4.1
+[1m[92m  Downloaded[0m event-listener-strategy v0.5.4
+[1m[92m  Downloaded[0m glutin_wgl_sys v0.6.1
+[1m[92m  Downloaded[0m markup5ever_rcdom v0.38.0+unofficial
+[1m[92m  Downloaded[0m glutin_egl_sys v0.7.1
+[1m[92m  Downloaded[0m lazy_static v1.5.0
+[1m[92m  Downloaded[0m scopeguard v1.2.0
+[1m[92m  Downloaded[0m serde_spanned v1.1.1
+[1m[92m  Downloaded[0m cpufeatures v0.2.17
+[1m[92m  Downloaded[0m serde_urlencoded v0.7.1
+[1m[92m  Downloaded[0m miniz_oxide v0.9.1
+[1m[92m  Downloaded[0m tinystr v0.8.4
+[1m[92m  Downloaded[0m time-core v0.1.9
+[1m[92m  Downloaded[0m error-code v3.4.0
+[1m[92m  Downloaded[0m freya-skia-svg-macros v0.104.0
+[1m[92m  Downloaded[0m icu_locale_core v2.3.0
+[1m[92m  Downloaded[0m include-flate-compress v0.3.4
+[1m[92m  Downloaded[0m tokio-rustls v0.26.6
+[1m[92m  Downloaded[0m zune-core v0.5.3
+[1m[92m  Downloaded[0m displaydoc v0.2.7
+[1m[92m  Downloaded[0m httpdate v1.0.3
+[1m[92m  Downloaded[0m tiny-cache v0.5.4
+[1m[92m  Downloaded[0m tokio-io v0.1.13
+[1m[92m  Downloaded[0m deranged v0.5.8
+[1m[92m  Downloaded[0m futures-task v0.3.34
+[1m[92m  Downloaded[0m web_atoms v0.2.6
+[1m[92m  Downloaded[0m zstd v0.13.3
+[1m[92m  Downloaded[0m include-flate-codegen v0.3.4
+[1m[92m  Downloaded[0m regex-syntax v0.8.11
+[1m[92m  Downloaded[0m sentry-panic v0.49.3
+[1m[92m  Downloaded[0m syn v3.0.6
+[1m[92m  Downloaded[0m etcetera v0.11.0
+[1m[92m  Downloaded[0m find-msvc-tools v0.1.14
+[1m[92m  Downloaded[0m zstd-safe v7.3.0
+[1m[92m  Downloaded[0m sha2 v0.10.9
+[1m[92m  Downloaded[0m tinyvec v1.13.3
+[1m[92m  Downloaded[0m freya-animation v0.5.4
+[1m[92m  Downloaded[0m freya-engine v0.5.4
+[1m[92m  Downloaded[0m freya-skia-safe v0.104.0
+[1m[92m  Downloaded[0m libloading v0.8.9
+[1m[92m  Downloaded[0m minimal-lexical v0.2.1
+[1m[92m  Downloaded[0m uuid v1.26.1
+[1m[92m  Downloaded[0m windows_x86_64_msvc v0.53.1
+[1m[92m  Downloaded[0m xml5ever v0.38.0
+[1m[92m  Downloaded[0m rustls-platform-verifier v0.7.1
+[1m[92m  Downloaded[0m rustls-webpki v0.103.15
+[1m[92m  Downloaded[0m time v0.3.55
+[1m[92m  Downloaded[0m tokio-stream v0.1.19
+[1m[92m  Downloaded[0m concurrent-queue v2.5.0
+[1m[92m  Downloaded[0m ctutils v0.4.2
+[1m[92m  Downloaded[0m fax v0.2.7
+[1m[92m  Downloaded[0m foldhash v0.1.5
+[1m[92m  Downloaded[0m getrandom v0.2.17
+[1m[92m  Downloaded[0m language-tags v0.3.2
+[1m[92m  Downloaded[0m ryu v1.0.23
+[1m[92m  Downloaded[0m sha2 v0.11.0
+[1m[92m  Downloaded[0m time-macros v0.2.32
+[1m[92m  Downloaded[0m icu_properties_data v2.3.0
+[1m[92m  Downloaded[0m dotenvy v0.15.7
+[1m[92m  Downloaded[0m httparse v1.10.1
+[1m[92m  Downloaded[0m serde_json v1.0.151
+[1m[92m  Downloaded[0m tower-http v0.6.11
+[1m[92m  Downloaded[0m zune-inflate v0.2.54
+[1m[92m  Downloaded[0m fdeflate v0.3.7
+[1m[92m  Downloaded[0m sharded-slab v0.1.7
+[1m[92m  Downloaded[0m freya-router-macro v0.5.4
+[1m[92m  Downloaded[0m yoke-derive v0.8.3
+[1m[92m  Downloaded[0m sentry-contexts v0.49.3
+[1m[92m  Downloaded[0m simd_helpers v0.1.0
+[1m[92m  Downloaded[0m bytes v1.12.1
+[1m[92m  Downloaded[0m fastrand v2.5.0
+[1m[92m  Downloaded[0m glutin v0.32.3
+[1m[92m  Downloaded[0m hkdf v0.13.0
+[1m[92m  Downloaded[0m http-body-util v0.1.5
+[1m[92m  Downloaded[0m hyper-rustls v0.27.10
+[1m[92m  Downloaded[0m indicatif v0.18.6
+[1m[92m  Downloaded[0m memchr v2.8.3
+[1m[92m  Downloaded[0m winapi-util v0.1.11
+[1m[92m  Downloaded[0m zerotrie v0.2.5
+[1m[92m  Downloaded[0m freya v0.5.4
+[1m[92m  Downloaded[0m euclid v0.22.14
+[1m[92m  Downloaded[0m freya-query v0.5.4
+[1m[92m  Downloaded[0m zerofrom-derive v0.1.8
+[1m[92m  Downloaded[0m hyper-util v0.1.21
+[1m[92m  Downloaded[0m tiff v0.11.3
+[1m[92m  Downloaded[0m htmd v0.5.5
+[1m[92m  Downloaded[0m equator v0.4.2
+[1m[92m  Downloaded[0m image-webp v0.2.4
+[1m[92m  Downloaded[0m sqlx v0.9.0
+[1m[92m  Downloaded[0m tokio-util v0.7.19
+[1m[92m  Downloaded[0m emojis v0.6.4
+[1m[92m  Downloaded[0m sqlx-core v0.9.0
+[1m[92m  Downloaded[0m sysinfo v0.39.6
+[1m[92m  Downloaded[0m sqlx-mysql v0.9.0
+[1m[92m  Downloaded[0m zerocopy-derive v0.8.59
+[1m[92m  Downloaded[0m shlex v2.0.1
+[1m[92m  Downloaded[0m icu_properties v2.3.0
+[1m[92m  Downloaded[0m freya-skia-bindings v0.104.0
+[1m[92m  Downloaded[0m stringprep v0.1.5
+[1m[92m  Downloaded[0m crossbeam-epoch v0.9.21
+[1m[92m  Downloaded[0m image v0.25.10
+[1m[92m  Downloaded[0m local-waker v0.1.4
+[1m[92m  Downloaded[0m regex-automata v0.4.18
+[1m[92m  Downloaded[0m rustls v0.23.45
+[1m[92m  Downloaded[0m exr v1.74.2
+[1m[92m  Downloaded[0m gl v0.14.0
+[1m[92m  Downloaded[0m litemap v0.8.3
+[1m[92m  Downloaded[0m freya-edit v0.5.4
+[1m[92m  Downloaded[0m khronos_api v3.1.0
+[1m[92m  Downloaded[0m windows-future v0.3.2
+[1m[92m  Downloaded[0m core_detect v1.0.0
+[1m[92m  Downloaded[0m rustix v1.1.5
+[1m[92m  Downloaded[0m sentry-actix v0.49.3
+[1m[92m  Downloaded[0m hashbrown v0.16.1
+[1m[92m  Downloaded[0m hotpath v0.30.3
+[1m[92m  Downloaded[0m sqlx-sqlite v0.9.0
+[1m[92m  Downloaded[0m tracing v0.1.44
+[1m[92m  Downloaded[0m sentry-core v0.49.3
+[1m[92m  Downloaded[0m thread_local v1.1.10
+[1m[92m  Downloaded[0m compression-codecs v0.4.43
+[1m[92m  Downloaded[0m icu_normalizer v2.3.0
+[1m[92m  Downloaded[0m string_cache_codegen v0.6.1
+[1m[92m  Downloaded[0m futures-channel v0.3.34
+[1m[92m  Downloaded[0m sha1 v0.10.6
+[1m[92m  Downloaded[0m siphasher v1.0.4
+[1m[92m  Downloaded[0m semver v1.0.28
+[1m[92m  Downloaded[0m zerovec v0.11.8
+[1m[92m  Downloaded[0m hashbrown v0.17.1
+[1m[92m  Downloaded[0m windows_x86_64_msvc v0.48.5
+[1m[92m  Downloaded[0m minisign-verify v0.2.5
+[1m[92m  Downloaded[0m windows-interface v0.59.3
+[1m[92m  Downloaded[0m pxfm v0.1.30
+[1m[92m  Downloaded[0m rust-embed v8.12.0
+[1m[92m  Downloaded[0m sentry-debug-images v0.49.3
+[1m[92m  Downloaded[0m whoami v2.1.3
+[1m[92m  Downloaded[0m windows_x86_64_msvc v0.52.6
+[1m[92m  Downloaded[0m freya-markdown v0.5.4
+[1m[92m  Downloaded[0m discord-rich-presence v1.1.0
+[1m[92m  Downloaded[0m simdutf8 v0.1.5
+[1m[92m  Downloaded[0m futures-sink v0.3.34
+[1m[92m  Downloaded[0m zstd-sys v2.1.0+zstd.1.5.7
+[1m[92m  Downloaded[0m zerofrom v0.1.8
+[1m[92m  Downloaded[0m freya-router v0.5.4
+[1m[92m  Downloaded[0m libc v0.2.189
+[1m[92m  Downloaded[0m tokio v1.53.1
+[1m[92m  Downloaded[0m hex v0.4.3
+[1m[92m  Downloaded[0m maybe-rayon v0.1.1
+[1m[92m  Downloaded[0m winapi v0.3.9
+[1m[92m  Downloaded[0m digest v0.10.7
+[1m[92m  Downloaded[0m digest v0.11.3
+[1m[92m  Downloaded[0m dirs-sys v0.5.0
+[1m[92m  Downloaded[0m matchers v0.2.0
+[1m[92m  Downloaded[0m weezl v0.1.12
+[1m[92m  Downloaded[0m sqlx-macros-core v0.9.0
+[1m[92m  Downloaded[0m http v1.5.0
+[1m[92m  Downloaded[0m rav1e v0.8.1
+[1m[92m  Downloaded[0m ring v0.17.14
+[1m[92m  Downloaded[0m freya-metrics-plugin v0.5.4
+[1m[92m  Downloaded[0m y4m v0.8.0
+[1m[92m  Downloaded[0m windows-collections v0.3.2
+[1m[92m  Downloaded[0m errno v0.3.14
+[1m[92m  Downloaded[0m freya-core v0.5.4
+[1m[92m  Downloaded[0m gif v0.14.2
+[1m[92m  Downloaded[0m static_assertions v1.1.0
+[1m[92m  Downloaded[0m hyper v1.11.1
+[1m[92m  Downloaded[0m interfrost v1.5.0
+[1m[92m  Downloaded[0m findshlibs v0.10.2
+[1m[92m  Downloaded[0m windows-sys v0.60.2
+[1m[92m  Downloaded[0m windows-sys v0.61.2
+[1m[92m  Downloaded[0m libflate_lz77 v2.3.0
+[1m[92m  Downloaded[0m encode_unicode v1.0.0
+[1m[92m  Downloaded[0m windows-sys v0.48.0
+[1m[92m  Downloaded[0m getrandom v0.4.3
+[1m[92m  Downloaded[0m dirs v5.0.1
+[1m[92m  Downloaded[0m windows-sys v0.52.0
+[1m[92m  Downloaded[0m foldhash v0.2.0
+[1m[92m  Downloaded[0m flume v0.12.0
+[1m[92m  Downloaded[0m http-body v1.1.0
+[1m[92m  Downloaded[0m serde_repr v0.1.21
+[1m[92m  Downloaded[0m freya-sdk v0.5.4
+[1m[92m  Downloaded[0m imgref v1.12.3
+[1m[92m  Downloaded[0m include-flate v0.3.4
+[1m[92m  Downloaded[0m yoke v0.8.3
+[1m[92m  Downloaded[0m string_cache v0.9.0
+[1m[92m  Downloaded[0m itertools v0.14.0
+[1m[92m  Downloaded[0m simd-adler32 v0.3.10
+[1m[92m  Downloaded[0m encoding_rs v0.8.42
+[1m[92m  Downloaded[0m derive_more v2.1.1
+[1m[92m  Downloaded[0m libsqlite3-sys v0.37.0
+[1m[92m  Downloaded[0m aws-lc-sys v0.45.0
+[1m[92m  Downloaded[0m windows v0.62.2
+[1m[92m   Compiling[0m proc-macro2 v1.0.107
+[1m[92m   Compiling[0m quote v1.0.47
+[1m[92m   Compiling[0m unicode-ident v1.0.26
+[1m[92m   Compiling[0m cfg-if v1.0.5
+[1m[92m   Compiling[0m windows-link v0.2.1
+[1m[92m   Compiling[0m serde_core v1.0.229
+[1m[92m   Compiling[0m getrandom v0.4.3
+[1m[92m   Compiling[0m shlex v2.0.1
+[1m[92m   Compiling[0m find-msvc-tools v0.1.14
+[1m[92m   Compiling[0m jobserver v0.1.35
+[1m[92m   Compiling[0m memchr v2.8.3
+[1m[92m   Compiling[0m cc v1.5.1
+[1m[92m   Compiling[0m syn v3.0.6
+[1m[92m   Compiling[0m syn v2.0.117
+[1m[92m   Compiling[0m serde v1.0.229
+[1m[92m   Compiling[0m log v0.4.34
+[1m[92m   Compiling[0m windows-sys v0.61.2
+[1m[92m   Compiling[0m smallvec v1.16.2
+[1m[92m   Compiling[0m pin-project-lite v0.2.17
+[1m[92m   Compiling[0m parking_lot_core v0.9.12
+[1m[92m   Compiling[0m scopeguard v1.2.0
+[1m[92m   Compiling[0m autocfg v1.5.1
+[1m[92m   Compiling[0m foldhash v0.2.0
+[1m[92m   Compiling[0m lock_api v0.4.14
+[1m[92m   Compiling[0m synstructure v0.14.0
+[1m[92m   Compiling[0m equivalent v1.0.2
+[1m[92m   Compiling[0m parking_lot v0.12.5
+[1m[92m   Compiling[0m serde_derive v1.0.229
+[1m[92m   Compiling[0m zerofrom-derive v0.1.8
+[1m[92m   Compiling[0m yoke-derive v0.8.3
+[1m[92m   Compiling[0m zerovec-derive v0.11.6
+[1m[92m   Compiling[0m zmij v1.0.23
+[1m[92m   Compiling[0m once_cell v1.21.4
+[1m[92m   Compiling[0m displaydoc v0.2.7
+[1m[92m   Compiling[0m futures-core v0.3.34
+[1m[92m   Compiling[0m tracing-attributes v0.1.31
+[1m[92m   Compiling[0m libm v0.2.16
+[1m[92m   Compiling[0m stable_deref_trait v1.2.1
+[1m[92m   Compiling[0m bytes v1.12.1
+[1m[92m   Compiling[0m num-traits v0.2.19
+[1m[92m   Compiling[0m tracing-core v0.1.36
+[1m[92m   Compiling[0m futures-io v0.3.34
+[1m[92m   Compiling[0m pkg-config v0.3.34
+[1m[92m   Compiling[0m icu_normalizer_data v2.3.0
+[1m[92m   Compiling[0m icu_properties_data v2.3.0
+[1m[92m   Compiling[0m tracing v0.1.44
+[1m[92m   Compiling[0m bitflags v2.13.2
+[1m[92m   Compiling[0m itoa v1.0.18
+[1m[92m   Compiling[0m thiserror-impl v2.0.21
+[1m[92m   Compiling[0m percent-encoding v2.3.2
+[1m[92m   Compiling[0m futures-sink v0.3.34
+[1m[92m   Compiling[0m rand_core v0.10.1
+[1m[92m   Compiling[0m zerofrom v0.1.8
+[1m[92m   Compiling[0m byteorder v1.5.0
+[1m[92m   Compiling[0m iovec v0.1.4
+[1m[92m   Compiling[0m bytes v0.4.12
+[1m[92m   Compiling[0m yoke v0.8.3
+[1m[92m   Compiling[0m hashbrown v0.17.1
+[1m[92m   Compiling[0m slab v0.4.12
+[1m[92m   Compiling[0m futures v0.1.31
+[1m[92m   Compiling[0m futures-macro v0.3.34
+[1m[92m   Compiling[0m futures-task v0.3.34
+[1m[92m   Compiling[0m zerovec v0.11.8
+[1m[92m   Compiling[0m thiserror v2.0.21
+[1m[92m   Compiling[0m tokio-io v0.1.13
+[1m[92m   Compiling[0m crossbeam-utils v0.8.23
+[1m[92m   Compiling[0m futures-util v0.3.34
+[1m[92m   Compiling[0m version_check v0.9.5
+[1m[92m   Compiling[0m indexmap v2.14.2
+[1m[92m   Compiling[0m mio v1.2.3
+[1m[92m   Compiling[0m socket2 v0.6.5
+[1m[92m   Compiling[0m uuid v1.26.1
+[1m[92m   Compiling[0m tokio-macros v2.7.2
+[1m[92m   Compiling[0m windows-strings v0.5.1
+[1m[92m   Compiling[0m windows-result v0.4.1
+[1m[92m   Compiling[0m tinystr v0.8.4
+[1m[92m   Compiling[0m litemap v0.8.3
+[1m[92m   Compiling[0m writeable v0.6.4
+[1m[92m   Compiling[0m tokio v1.53.1
+[1m[92m   Compiling[0m potential_utf v0.1.6
+[1m[92m   Compiling[0m icu_locale_core v2.3.0
+[1m[92m   Compiling[0m zerotrie v0.2.5
+[1m[92m   Compiling[0m ring v0.17.14
+[1m[92m   Compiling[0m utf8_iter v1.0.4
+[1m[92m   Compiling[0m icu_provider v2.3.1
+[1m[92m   Compiling[0m icu_collections v2.3.0
+[1m[92m   Compiling[0m serde_json v1.0.151
+[1m[92m   Compiling[0m icu_properties v2.3.0
+[1m[92m   Compiling[0m icu_normalizer v2.3.0
+[1m[92m   Compiling[0m idna_adapter v1.2.2
+[1m[92m   Compiling[0m form_urlencoded v1.2.2
+[1m[92m   Compiling[0m parking v2.2.1
+[1m[92m   Compiling[0m libc v0.2.189
+[1m[92m   Compiling[0m crc32fast v1.5.2
+[1m[92m   Compiling[0m idna v1.1.0
+[1m[92m   Compiling[0m heck v0.5.0
+[1m[92m   Compiling[0m url v2.5.8
+[1m[92m   Compiling[0m futures-channel v0.3.34
+[1m[92m   Compiling[0m windows-implement v0.60.2
+[1m[92m   Compiling[0m windows-interface v0.59.3
+[1m[92m   Compiling[0m cmake v0.1.58
+[1m[92m   Compiling[0m fs_extra v1.3.0
+[1m[92m   Compiling[0m atomic-waker v1.1.2
+[1m[92m   Compiling[0m simd-adler32 v0.3.10
+[1m[92m   Compiling[0m dunce v1.0.5
+[1m[92m   Compiling[0m aws-lc-sys v0.45.0
+[1m[92m   Compiling[0m windows-core v0.62.2
+[1m[92m   Compiling[0m hashbrown v0.15.5
+[1m[92m   Compiling[0m either v1.18.0
+[1m[92m   Compiling[0m tokio-util v0.7.19
+[1m[92m   Compiling[0m getrandom v0.2.17
+[1m[92m   Compiling[0m zeroize v1.9.0
+[1m[92m   Compiling[0m allocator-api2 v0.2.21
+[1m[92m   Compiling[0m typenum v1.20.1
+[1m[92m   Compiling[0m adler2 v2.0.1
+[1m[92m   Compiling[0m hashbrown v0.16.1
+[1m[92m   Compiling[0m windows-threading v0.2.1
+[1m[92m   Compiling[0m fastrand v2.5.0
+[1m[92m   Compiling[0m windows_x86_64_msvc v0.52.6
+[1m[92m   Compiling[0m base64 v0.23.1
+[1m[92m   Compiling[0m aws-lc-rs v1.18.1
+[1m[92m   Compiling[0m windows-future v0.3.2
+[1m[92m   Compiling[0m rustls-pki-types v1.15.1
+[1m[92m   Compiling[0m windows-numerics v0.3.1
+[1m[92m   Compiling[0m windows-collections v0.3.2
+[1m[92m   Compiling[0m windows v0.62.2
+[1m[92m   Compiling[0m miniz_oxide v0.9.1
+[1m[92m   Compiling[0m generic-array v0.14.7
+[1m[92m   Compiling[0m untrusted v0.9.0
+[1m[92m   Compiling[0m flate2 v1.1.10
+[1m[92m   Compiling[0m http v1.5.0
+[1m[92m   Compiling[0m rustls v0.23.45
+[1m[92m   Compiling[0m zerocopy v0.8.59
+[1m[92m   Compiling[0m rustc-hash v2.1.3
+[1m[92m   Compiling[0m futures-lite v2.6.1
+[1m[92m   Compiling[0m zerocopy-derive v0.8.59
+[1m[92m   Compiling[0m subtle v2.6.1
+[1m[92m   Compiling[0m alloc-no-stdlib v2.0.4
+[1m[92m   Compiling[0m alloc-stdlib v0.2.4
+[1m[92m   Compiling[0m aho-corasick v1.1.5
+[1m[92m   Compiling[0m httparse v1.10.1
+[1m[92m   Compiling[0m regex-syntax v0.8.11
+[1m[92m   Compiling[0m regex-automata v0.4.18
+[1m[92m   Compiling[0m brotli-decompressor v5.0.3
+[1m[92m   Compiling[0m event-listener v5.4.2
+[1m[92m   Compiling[0m schannel v0.1.29
+[1m[92m   Compiling[0m paste v1.0.15
+[1m[92m   Compiling[0m rustls-native-certs v0.8.4
+[1m[92m   Compiling[0m brotli v8.0.4
+[1m[92m   Compiling[0m http-body v1.1.0
+[1m[92m   Compiling[0m deflate64 v0.1.12
+[1m[92m   Compiling[0m rustversion v1.0.23
+[1m[92m   Compiling[0m compression-core v0.4.33
+[1m[92m   Compiling[0m winnow v1.0.4
+[1m[92m   Compiling[0m cpufeatures v0.3.1
+[1m[92m   Compiling[0m glob v0.3.4
+[1m[92m   Compiling[0m clang-sys v1.9.1
+[1m[92m   Compiling[0m toml_parser v1.1.3+spec-1.1.0
+[1m[92m   Compiling[0m compression-codecs v0.4.43
+[1m[92m   Compiling[0m itertools v0.14.0
+[1m[92m   Compiling[0m toml_datetime v1.1.1+spec-1.1.0
+[1m[92m   Compiling[0m serde_spanned v1.1.1
+[1m[92m   Compiling[0m toml_writer v1.1.2+spec-1.1.0
+[1m[92m   Compiling[0m try-lock v0.2.5
+[1m[92m   Compiling[0m fnv v1.0.7
+[1m[92m   Compiling[0m tower-service v0.3.3
+[1m[92m   Compiling[0m prettyplease v0.3.0
+[1m[92m   Compiling[0m h2 v0.4.19
+[1m[92m   Compiling[0m want v0.3.1
+[1m[92m   Compiling[0m toml v1.1.6+spec-1.1.0
+[1m[92m   Compiling[0m async-compression v0.4.48
+[1m[92m   Compiling[0m minimal-lexical v0.2.1
+[1m[92m   Compiling[0m bytemuck v1.25.2
+[1m[92m   Compiling[0m nom v7.1.3
+[1m[92m   Compiling[0m hyper v1.11.1
+[1m[92m   Compiling[0m windows-registry v0.6.1
+[1m[92m   Compiling[0m libloading v0.8.9
+[1m[92m   Compiling[0m sync_wrapper v1.0.2
+[1m[92m   Compiling[0m tower-layer v0.3.3
+[1m[92m   Compiling[0m bindgen v0.73.2
+[1m[92m   Compiling[0m new_debug_unreachable v1.0.6
+[1m[92m   Compiling[0m ipnet v2.12.2
+[1m[92m   Compiling[0m hyper-util v0.1.21
+[1m[92m   Compiling[0m tower v0.5.3
+[1m[92m   Compiling[0m cexpr v0.6.0
+[1m[92m   Compiling[0m http-body-util v0.1.5
+[1m[92m   Compiling[0m regex v1.13.1
+[1m[92m   Compiling[0m webpki-roots v1.0.9
+[1m[92m   Compiling[0m filetime v0.2.29
+[1m[92m   Compiling[0m crossbeam-epoch v0.9.21
+[1m[92m   Compiling[0m unicase v2.9.0
+[1m[92m   Compiling[0m ryu v1.0.23
+[1m[92m   Compiling[0m serde_urlencoded v0.7.1
+[1m[92m   Compiling[0m tar v0.4.46
+[1m[92m   Compiling[0m tower-http v0.6.11
+[1m[92m   Compiling[0m windows-targets v0.52.6
+[1m[92m   Compiling[0m no_std_io2 v0.9.4
+[1m[92m   Compiling[0m crossbeam-deque v0.8.8
+[1m[92m   Compiling[0m khronos_api v3.1.0
+[1m[92m   Compiling[0m pure-rust-locales v0.8.2
+[1m[92m   Compiling[0m cfg_aliases v0.2.2
+[1m[92m   Compiling[0m freya-skia-bindings v0.104.0
+[1m[92m   Compiling[0m chrono v0.4.45
+[1m[92m   Compiling[0m windows-sys v0.52.0
+[1m[92m   Compiling[0m hybrid-array v0.4.15
+[1m[92m   Compiling[0m concurrent-queue v2.5.0
+[1m[92m   Compiling[0m winapi v0.3.9
+[1m[92m   Compiling[0m rayon-core v1.13.0
+[1m[92m   Compiling[0m android-build v0.1.4
+[1m[92m   Compiling[0m event-listener-strategy v0.5.4
+[1m[92m   Compiling[0m accesskit v0.25.2
+[1m[92m   Compiling[0m zstd-sys v2.1.0+zstd.1.5.7
+[1m[92m   Compiling[0m equator-macro v0.4.2
+[1m[92m   Compiling[0m xml-rs v0.8.29
+[1m[92m   Compiling[0m rustix v1.1.5
+[1m[92m   Compiling[0m siphasher v1.0.4
+[1m[92m   Compiling[0m anyhow v1.0.104
+[1m[92m   Compiling[0m unicode-segmentation v1.13.3
+[1m[92m   Compiling[0m cursor-icon v1.2.0
+[1m[92m   Compiling[0m gl_generator v0.14.0
+[1m[92m   Compiling[0m phf_shared v0.13.1
+[1m[92m   Compiling[0m equator v0.4.2
+[1m[92m   Compiling[0m mundy v0.2.3
+[1m[92m   Compiling[0m block-buffer v0.12.1
+[1m[92m   Compiling[0m crypto-common v0.2.2
+[1m[92m   Compiling[0m errno v0.3.14
+[1m[92m   Compiling[0m euclid v0.22.14
+[1m[92m   Compiling[0m num-integer v0.1.47
+[1m[92m   Compiling[0m keyboard-types v0.8.3
+[1m[92m   Compiling[0m freya-skia-svg-macros v0.104.0
+[1m[92m   Compiling[0m async-io v2.6.0
+[1m[92m   Compiling[0m vcpkg v0.2.15
+[1m[92m   Compiling[0m option-ext v0.2.0
+[1m[92m   Compiling[0m hotpath v0.30.3
+[1m[92m   Compiling[0m const-oid v0.10.2
+[1m[92m   Compiling[0m phf_generator v0.13.1
+[1m[92m   Compiling[0m digest v0.11.3
+[1m[92m   Compiling[0m freya-skia-safe v0.104.0
+[1m[92m   Compiling[0m num-bigint v0.4.8
+[1m[92m   Compiling[0m aligned-vec v0.6.4
+[1m[92m   Compiling[0m async-channel v2.5.0
+[1m[92m   Compiling[0m block-buffer v0.10.4
+[1m[92m   Compiling[0m crypto-common v0.1.7
+[1m[92m   Compiling[0m polling v3.11.0
+[1m[92m   Compiling[0m piper v0.2.5
+[1m[92m   Compiling[0m tokio-stream v0.1.19
+[1m[92m   Compiling[0m hotpath-macros v0.30.3
+[1m[92m   Compiling[0m beul v1.0.0
+[1m[92m   Compiling[0m async-task v4.7.1
+[1m[92m   Compiling[0m base64 v0.22.1
+[1m[92m   Compiling[0m arrayvec v0.7.8
+[1m[92m   Compiling[0m freya-engine v0.5.4
+[1m[92m   Compiling[0m blocking v1.7.0
+[1m[92m   Compiling[0m digest v0.10.7
+[1m[92m   Compiling[0m num-rational v0.4.2
+[1m[92m   Compiling[0m v_frame v0.3.9
+[1m[92m   Compiling[0m ragnarok v0.5.4
+[1m[92m   Compiling[0m torin v0.5.4
+[1m[92m   Compiling[0m rayon v1.12.0
+[1m[92m   Compiling[0m mime_guess v2.0.5
+[1m[92m   Compiling[0m encoding_rs v0.8.42
+[1m[92m   Compiling[0m tiny-cache v0.5.4
+[1m[92m   Compiling[0m tiny-diff v0.5.4
+[1m[92m   Compiling[0m generational-box v0.7.10
+[1m[92m   Compiling[0m as-slice v0.2.1
+[1m[92m   Compiling[0m binrw_derive v0.15.2
+[1m[92m   Compiling[0m tiny-notify v0.5.4
+[1m[92m   Compiling[0m portable-atomic v1.15.0
+[1m[92m   Compiling[0m pathgraph v0.5.4
+[1m[92m   Compiling[0m built v0.8.1
+[1m[92m   Compiling[0m av-scenechange v0.14.1
+[1m[92m   Compiling[0m cpufeatures v0.2.17
+[1m[92m   Compiling[0m ntapi v0.4.3
+[1m[92m   Compiling[0m rav1e v0.8.1
+[1m[92m   Compiling[0m freya-core v0.5.4
+[1m[92m   Compiling[0m aligned v0.4.3
+[1m[92m   Compiling[0m chacha20 v0.10.2
+[1m[92m   Compiling[0m pulp v0.22.3
+[1m[92m   Compiling[0m arg_enum_proc_macro v0.3.4
+[1m[92m   Compiling[0m pin-project-internal v1.1.13
+[1m[92m   Compiling[0m profiling-procmacros v1.0.18
+[1m[92m   Compiling[0m nom v8.0.0
+[1m[92m   Compiling[0m y4m v0.8.0
+[1m[92m   Compiling[0m multiversion_no_op v1.0.0
+[1m[92m   Compiling[0m zstd-safe v7.3.0
+[1m[92m   Compiling[0m quick-error v2.0.1
+[1m[92m   Compiling[0m mime v0.3.17
+[1m[92m   Compiling[0m simdutf8 v0.1.5
+[1m[92m   Compiling[0m owo-colors v4.4.0
+[1m[92m   Compiling[0m pastey v0.1.1
+[1m[92m   Compiling[0m core_detect v1.0.0
+[1m[92m   Compiling[0m binrw v0.15.2
+[1m[92m   Compiling[0m av1-grain v0.2.5
+[1m[92m   Compiling[0m pin-project v1.1.13
+[1m[92m   Compiling[0m profiling v1.0.18
+[1m[92m   Compiling[0m rand v0.10.3
+[1m[92m   Compiling[0m maybe-rayon v0.1.1
+[1m[92m   Compiling[0m sha2 v0.11.0
+[1m[92m   Compiling[0m dirs-sys v0.5.0
+[1m[92m   Compiling[0m bitstream-io v4.10.0
+[1m[92m   Compiling[0m num-complex v0.4.6
+[1m[92m   Compiling[0m half v2.7.1
+[1m[92m   Compiling[0m miniz_oxide v0.8.9
+[1m[92m   Compiling[0m strum_macros v0.28.0
+[1m[92m   Compiling[0m raw-cpuid v11.6.0
+[1m[92m   Compiling[0m num-derive v0.4.2
+[1m[92m   Compiling[0m simd_helpers v0.1.0
+[1m[92m   Compiling[0m time-core v0.1.9
+[1m[92m   Compiling[0m raw-window-handle v0.6.2
+[1m[92m   Compiling[0m deranged v0.5.8
+[1m[92m   Compiling[0m pulp-wasm-simd-flag v0.1.1
+[1m[92m   Compiling[0m noop_proc_macro v0.3.0
+[1m[92m   Compiling[0m powerfmt v0.2.0
+[1m[92m   Compiling[0m zune-core v0.5.3
+[1m[92m   Compiling[0m imgref v1.12.3
+[1m[92m   Compiling[0m array-init v2.1.0
+[1m[92m   Compiling[0m weezl v0.1.12
+[1m[92m   Compiling[0m num-conv v0.2.2
+[1m[92m   Compiling[0m reborrow v0.5.5
+[1m[92m   Compiling[0m time v0.3.55
+[1m[92m   Compiling[0m loop9 v0.1.5
+[1m[92m   Compiling[0m zune-jpeg v0.5.15
+[1m[92m   Compiling[0m strum v0.28.0
+[1m[92m   Compiling[0m sysinfo v0.39.6
+[1m[92m   Compiling[0m directories v6.0.0
+[1m[92m   Compiling[0m rustls-webpki v0.103.15
+[1m[92m   Compiling[0m avif-serialize v0.8.9
+[1m[92m   Compiling[0m string_cache_codegen v0.6.1
+[1m[92m   Compiling[0m phf_codegen v0.13.1
+[1m[92m   Compiling[0m libsqlite3-sys v0.37.0
+[1m[92m   Compiling[0m interfrost v1.5.0
+[1m[92m   Compiling[0m fdeflate v0.3.7
+[1m[92m   Compiling[0m zune-inflate v0.2.54
+[1m[92m   Compiling[0m fax v0.2.7
+[1m[92m   Compiling[0m pxfm v0.1.30
+[1m[92m   Compiling[0m color_quant v1.1.0
+[1m[92m   Compiling[0m bit_field v0.10.3
+[1m[92m   Compiling[0m getrandom v0.3.4
+[1m[92m   Compiling[0m windows_x86_64_msvc v0.53.1
+[1m[92m   Compiling[0m lebe v0.5.3
+[1m[92m   Compiling[0m error-code v3.4.0
+[1m[92m   Compiling[0m byteorder-lite v0.1.0
+[1m[92m   Compiling[0m crc-catalog v2.5.0
+[1m[92m   Compiling[0m rgb v0.8.53
+[1m[92m   Compiling[0m ravif v0.13.0
+[1m[92m   Compiling[0m image-webp v0.2.4
+[1m[92m   Compiling[0m moxcms v0.8.1
+[1m[92m   Compiling[0m crc v3.4.0
+[1m[92m   Compiling[0m exr v1.74.2
+[1m[92m   Compiling[0m clipboard-win v5.4.1
+[1m[92m   Compiling[0m sha2 v0.10.9
+[1m[92m   Compiling[0m gif v0.14.2
+[1m[92m   Compiling[0m tglauncher_common v2.13.0 (D:\a\OneLauncher\OneLauncher\packages\tglauncher_common)
+[1m[92m   Compiling[0m tiff v0.11.3
+[1m[92m   Compiling[0m png v0.18.1
+[1m[92m   Compiling[0m web_atoms v0.2.6
+[1m[92m   Compiling[0m crossbeam-queue v0.3.14
+[1m[92m   Compiling[0m futures-intrusive v0.5.0
+[1m[92m   Compiling[0m async_zip v0.0.19
+[1m[92m   Compiling[0m astral-tokio-tar v0.7.0
+[1m[92m   Compiling[0m sanitize-filename v0.6.0
+[1m[92m   Compiling[0m spin v0.9.9
+[1m[92m   Compiling[0m sha1 v0.11.0
+[1m[92m   Compiling[0m phf_macros v0.13.1
+[1m[92m   Compiling[0m hashlink v0.11.1
+[1m[92m   Compiling[0m qoi v0.4.1
+[1m[92m   Compiling[0m async-tempfile v0.8.0
+[1m[92m   Compiling[0m debugid v0.8.0
+[1m[92m   Compiling[0m junction v2.1.0
+[1m[92m   Compiling[0m hex v0.4.3
+[1m[92m   Compiling[0m precomputed-hash v0.1.1
+[1m[92m   Compiling[0m dpi v0.1.2
+[1m[92m   Compiling[0m string_cache v0.9.0
+[1m[92m   Compiling[0m sqlx-core v0.9.0
+[1m[92m   Compiling[0m sentry-types v0.49.3
+[1m[92m   Compiling[0m polyio v2.13.0 (D:\a\OneLauncher\OneLauncher\packages\polyio)
+[1m[92m   Compiling[0m image v0.25.10
+[1m[92m   Compiling[0m phf v0.13.1
+[1m[92m   Compiling[0m flume v0.12.0
+[1m[92m   Compiling[0m futures-executor v0.3.32
+[1m[92m   Compiling[0m atoi v2.0.0
+[1m[92m   Compiling[0m glutin_wgl_sys v0.6.1
+[1m[92m   Compiling[0m glutin_egl_sys v0.7.1
+[1m[92m   Compiling[0m winit v0.30.13
+[1m[92m   Compiling[0m arc-swap v1.9.2
+[1m[92m   Compiling[0m tglauncher_events v2.13.0 (D:\a\OneLauncher\OneLauncher\packages\tglauncher_events)
+[1m[92m   Compiling[0m async-trait v0.1.92
+[1m[92m   Compiling[0m tokio-rustls v0.26.6
+[1m[92m   Compiling[0m hyper-rustls v0.27.10
+[1m[92m   Compiling[0m rustls-platform-verifier v0.7.1
+[1m[92m   Compiling[0m reqwest v0.13.5
+[1m[92m   Compiling[0m tglauncher_net v2.13.0 (D:\a\OneLauncher\OneLauncher\packages\tglauncher_net)
+[1m[92m   Compiling[0m sqlx-sqlite v0.9.0
+[1m[92m   Compiling[0m windows-targets v0.53.5
+[1m[92m   Compiling[0m rand_core v0.9.5
+[1m[92m   Compiling[0m sentry-core v0.49.3
+[1m[92m   Compiling[0m copypasta v0.10.2
+[1m[92m   Compiling[0m glutin v0.32.3
+[1m[92m   Compiling[0m tendril v0.5.1
+[1m[92m   Compiling[0m ppv-lite86 v0.2.21
+[1m[92m   Compiling[0m ash v0.38.0+1.3.281
+[1m[92m   Compiling[0m dotenvy v0.15.7
+[1m[92m   Compiling[0m str_indices v0.4.4
+[1m[92m   Compiling[0m smol_str v0.2.2
+[1m[92m   Compiling[0m windows_x86_64_msvc v0.48.5
+[1m[92m   Compiling[0m rle-decode-fast v1.0.3
+[1m[92m   Compiling[0m muda v0.21.2
+[1m[92m   Compiling[0m sqlx-macros-core v0.9.0
+[1m[92m   Compiling[0m libflate_lz77 v2.3.0
+[1m[92m   Compiling[0m ropey v1.6.1
+[1m[92m   Compiling[0m rand_chacha v0.9.0
+[1m[92m   Compiling[0m markup5ever v0.38.0
+[1m[92m   Compiling[0m freya-clipboard v0.5.4
+[1m[92m   Compiling[0m windows-sys v0.60.2
+[1m[92m   Compiling[0m reqwest v0.12.28
+[1m[92m   Compiling[0m gl v0.14.0
+[1m[92m   Compiling[0m accesskit_consumer v0.39.2
+[1m[92m   Compiling[0m glutin-winit v0.5.0
+[1m[92m   Compiling[0m freya-router-macro v0.5.4
+[1m[92m   Compiling[0m crossbeam-channel v0.5.17
+[1m[92m   Compiling[0m easer v0.3.0
+[1m[92m   Compiling[0m rfd v0.17.2
+[1m[92m   Compiling[0m adler32 v1.2.0
+[1m[92m   Compiling[0m urlencoding v2.1.3
+[1m[92m   Compiling[0m semver v1.0.28
+[1m[92m   Compiling[0m tray-icon v0.26.1
+[1m[92m   Compiling[0m dary_heap v0.3.9
+[1m[92m   Compiling[0m static_assertions v1.1.0
+[1m[92m   Compiling[0m accesskit_windows v0.35.2
+[1m[92m   Compiling[0m libflate v2.3.2
+[1m[92m   Compiling[0m rustc_version v0.4.1
+[1m[92m   Compiling[0m freya-router v0.5.4
+[1m[92m   Compiling[0m freya-animation v0.5.4
+[1m[92m   Compiling[0m zstd v0.13.3
+[1m[92m   Compiling[0m freya-edit v0.5.4
+[1m[92m   Compiling[0m rand v0.9.5
+[1m[92m   Compiling[0m sqlx-macros v0.9.0
+[1m[92m   Compiling[0m freya-sdk v0.5.4
+[1m[92m   Compiling[0m sha1 v0.10.6
+[1m[92m   Compiling[0m async-lock v3.4.2
+[1m[92m   Compiling[0m winapi-util v0.1.11
+[1m[92m   Compiling[0m findshlibs v0.10.2
+[1m[92m   Compiling[0m proc-macro-error-attr3 v3.1.1
+[1m[92m   Compiling[0m rustc-demangle v0.1.28
+[1m[92m   Compiling[0m data-encoding v2.11.1
+[1m[92m   Compiling[0m utf-8 v0.7.6
+[1m[92m   Compiling[0m sqlx v0.9.0
+[1m[92m   Compiling[0m tungstenite v0.28.0
+[1m[92m   Compiling[0m backtrace v0.3.76
+[1m[92m   Compiling[0m proc-macro-error3 v3.1.1
+[1m[92m   Compiling[0m same-file v1.0.6
+[1m[92m   Compiling[0m freya-components v0.5.4
+[1m[92m   Compiling[0m windows-targets v0.48.5
+[1m[92m   Compiling[0m include-flate-compress v0.3.4
+[1m[92m   Compiling[0m ash-window v0.13.0
+[1m[92m   Compiling[0m sentry-contexts v0.49.3
+[1m[92m   Compiling[0m accesskit_winit v0.34.2
+[1m[92m   Compiling[0m html5ever v0.38.0
+[1m[92m   Compiling[0m xml5ever v0.38.0
+[1m[92m   Compiling[0m softbuffer v0.4.8
+[1m[92m   Compiling[0m open v5.4.4
+[1m[92m   Compiling[0m bstr v1.13.1
+[1m[92m   Compiling[0m serde_repr v0.1.21
+[1m[92m   Compiling[0m pulldown-cmark v0.13.6
+[1m[92m   Compiling[0m lazy_static v1.5.0
+[1m[92m   Compiling[0m sharded-slab v0.1.7
+[1m[92m   Compiling[0m globset v0.4.20
+[1m[92m   Compiling[0m freya-winit v0.5.4
+[1m[92m   Compiling[0m markup5ever_rcdom v0.38.0+unofficial
+[1m[92m   Compiling[0m include-flate-codegen v0.3.4
+[1m[92m   Compiling[0m windows-sys v0.48.0
+[1m[92m   Compiling[0m walkdir v2.5.0
+[1m[92m   Compiling[0m async-tungstenite v0.32.1
+[1m[92m   Compiling[0m sentry-backtrace v0.49.3
+[1m[92m   Compiling[0m tglauncher_db v2.13.0 (D:\a\OneLauncher\OneLauncher\packages\tglauncher_db)
+[1m[92m   Compiling[0m md-5 v0.11.0
+[1m[92m   Compiling[0m sentry v0.49.3
+[1m[92m   Compiling[0m matchers v0.2.0
+[1m[92m   Compiling[0m uuid v0.8.2
+[1m[92m   Compiling[0m nu-ansi-term v0.50.3
+[1m[92m   Compiling[0m os_info v3.15.0
+[1m[92m   Compiling[0m tracing-log v0.2.0
+[1m[92m   Compiling[0m tracing-serde v0.2.0
+[1m[92m   Compiling[0m hostname v0.4.2
+[1m[92m   Compiling[0m thread_local v1.1.10
+[1m[92m   Compiling[0m unicode-width v0.2.2
+[1m[92m   Compiling[0m encode_unicode v1.0.0
+[1m[92m   Compiling[0m thiserror v1.0.69
+[1m[92m   Compiling[0m console v0.16.6
+[1m[92m   Compiling[0m tracing-subscriber v0.3.23
+[1m[92m   Compiling[0m discord-rich-presence v1.1.0
+[1m[92m   Compiling[0m tglauncher_auth v2.13.0 (D:\a\OneLauncher\OneLauncher\packages\tglauncher_auth)
+[1m[92m   Compiling[0m sentry-panic v0.49.3
+[1m[92m   Compiling[0m reqwest-websocket v0.6.0
+[1m[92m   Compiling[0m sentry-debug-images v0.49.3
+[1m[92m   Compiling[0m dirs-sys v0.4.1
+[1m[92m   Compiling[0m rust-embed-utils v8.12.0
+[1m[92m   Compiling[0m include-flate v0.3.4
+[1m[92m   Compiling[0m htmd v0.5.5
+[1m[92m   Compiling[0m phf_shared v0.11.3
+[1m[92m   Compiling[0m trash v5.2.9
+[1m[92m   Compiling[0m winresource v0.1.31
+[1m[92m   Compiling[0m thiserror-impl v1.0.69
+[1m[92m   Compiling[0m ctor v0.2.9
+[1m[92m   Compiling[0m async-stream-impl v0.3.6
+[1m[92m   Compiling[0m httpdate v1.0.3
+[1m[92m   Compiling[0m unit-prefix v0.5.2
+[1m[92m   Compiling[0m indicatif v0.18.6
+[1m[92m   Compiling[0m async-stream v0.3.6
+[1m[92m   Compiling[0m cargo-packager-utils v0.1.1
+[1m[92m   Compiling[0m tglauncher_app v2.13.0 (D:\a\OneLauncher\OneLauncher\packages\tglauncher_app)
+[1m[92m   Compiling[0m tglauncher_cluster v2.13.0 (D:\a\OneLauncher\OneLauncher\packages\tglauncher_cluster)
+[1m[92m   Compiling[0m tglauncher_content v2.13.0 (D:\a\OneLauncher\OneLauncher\packages\tglauncher_content)
+[1m[92m   Compiling[0m phf v0.11.3
+[1m[92m   Compiling[0m tglauncher_polyplus v2.13.0 (D:\a\OneLauncher\OneLauncher\packages\tglauncher_polyplus)
+[1m[91merror[E0728][0m[1m[97m: `await` is only allowed inside `async` functions and blocks[0m
+   [1m[96m--> [0mpackages\tglauncher_content\src\bundles\manager.rs:242:90
+    [1m[96m|[0m
+[1m[96m241[0m [1m[96m|[0m             .filter(|b| {
+    [1m[96m|[0m                     [1m[96m---[0m [1m[96mthis is not `async`[0m
+[1m[96m242[0m [1m[96m|[0m                 !b.sha1.is_empty() && !tglauncher_net::matches_on_disk(&b.path, &b.sha1).await
+    [1m[96m|[0m                                                                                          [1m[91m^^^^^[0m [1m[91monly allowed inside `async` functions and blocks[0m
+
+[1m[91merror[E0599][0m[1m[97m: no method named `as_str` found for enum `GameLoader` in the current scope[0m
+   [1m[96m--> [0mpackages\tglauncher_content\src\bundles\manager.rs:234:34
+    [1m[96m|[0m
+[1m[96m234[0m [1m[96m|[0m                 loader: b.loader.as_str().to_string(),
+    [1m[96m|[0m                                  [1m[91m^^^^^^[0m [1m[91mmethod not found in `GameLoader`[0m
+
+[1m[91merror[E0599][0m[1m[97m: no method named `as_str` found for enum `GameLoader` in the current scope[0m
+   [1m[96m--> [0mpackages\tglauncher_content\src\bundles\manager.rs:250:38
+    [1m[96m|[0m
+[1m[96m250[0m [1m[96m|[0m                     loader: b.loader.as_str().to_string(),
+    [1m[96m|[0m                                      [1m[91m^^^^^^[0m [1m[91mmethod not found in `GameLoader`[0m
+
+[1m[92m   Compiling[0m rust-embed-impl v8.12.0
+[1m[92m   Compiling[0m dirs v5.0.1
+[1m[92m   Compiling[0m tglauncher_discord v2.13.0 (D:\a\OneLauncher\OneLauncher\packages\tglauncher_discord)
+[1m[92m   Compiling[0m sentry-tracing v0.49.3
+[1m[92m   Compiling[0m freya-borderless-plugin v0.5.4
+[1m[92m   Compiling[0m freya-metrics-plugin v0.5.4
+[1m[92m   Compiling[0m tglauncher_java v2.13.0 (D:\a\OneLauncher\OneLauncher\packages\tglauncher_java)
+[1m[97mSome errors have detailed explanations: E0599, E0728.[0m
+[1m[97mFor more information about an error, try `rustc --explain E0599`.[0m
+[1m[91merror[0m: could not compile `tglauncher_content` (lib) due to 3 previous errors
+[1m[93mwarning[0m: build failed, waiting for other jobs to finish...
