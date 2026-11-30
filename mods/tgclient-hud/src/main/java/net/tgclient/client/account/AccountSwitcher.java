@@ -48,7 +48,12 @@ public final class AccountSwitcher extends AccountScreenBase {
                try {
                   LauncherAccounts connection = LauncherAccounts.fromEnvironment();
                   List<LauncherAccounts.Account> available = connection.list();
-                  this.field_22787.execute(() -> {
+                  final LauncherAccounts.Grant selectedF = selected;
+final AccountIdentity.Prepared pendingF = pending;
+final HudSession replacementF = replacement;
+final HudSession authenticatedF = authenticated;
+final String outcomeF = outcome;
+this.field_22787.execute(() -> {{{
                      if (!this.operations.isClosed()) {
                         this.broker = connection;
                         this.accounts = available;
