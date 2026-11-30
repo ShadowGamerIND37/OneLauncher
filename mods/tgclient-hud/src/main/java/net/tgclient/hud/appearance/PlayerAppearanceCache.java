@@ -263,7 +263,7 @@ public final class PlayerAppearanceCache<T> implements AutoCloseable {
       Path skinDirectory = this.cacheDirectory.resolve("skins");
       Path primary = skinDirectory.resolve(key + ".png");
       Path primaryMissing = skinDirectory.resolve(key + ".missing");
-      String primaryUrl = refs == null ? "https://files.tgclient.net/textures/skins/" + exactUsername + ".png" : refs.skinUrl();
+      String primaryUrl = refs == null ? (net.tgclient.client.TgClientCoreClient.isBackendEnabled() ? "https://files.tgclient.net/textures/skins/" + exactUsername + ".png" : null) : refs.skinUrl();
       if (primaryUrl != null && !primaryUrl.isBlank()) {
          Candidate cachedPrimary = this.cachedCandidate(PlayerAppearanceCache.TextureKind.SKIN, primary, primaryUrl, false);
          if (cachedPrimary != null) {
@@ -277,7 +277,7 @@ public final class PlayerAppearanceCache<T> implements AutoCloseable {
             } else {
                Path fallback = skinDirectory.resolve(key + "-slim.png");
                Path fallbackMissing = skinDirectory.resolve(key + "-slim.missing");
-               String fallbackUrl = "https://files.tgclient.net/textures/skins/" + exactUsername + "-slim.png";
+               String fallbackUrl = net.tgclient.client.TgClientCoreClient.isBackendEnabled() ? "https://files.tgclient.net/textures/skins/" + exactUsername + "-slim.png" : null;
                Candidate cachedFallback = this.cachedCandidate(PlayerAppearanceCache.TextureKind.SKIN, fallback, fallbackUrl, true);
                if (cachedFallback != null) {
                   return cachedFallback;
@@ -300,7 +300,7 @@ public final class PlayerAppearanceCache<T> implements AutoCloseable {
       Path capeDirectory = this.cacheDirectory.resolve("capes");
       Path cape = capeDirectory.resolve(key + ".png");
       Path missing = capeDirectory.resolve(key + ".missing");
-      String url = refs == null ? "https://files.tgclient.net/textures/capes/" + exactUsername + ".png" : refs.capeUrl();
+      String url = refs == null ? (net.tgclient.client.TgClientCoreClient.isBackendEnabled() ? "https://files.tgclient.net/textures/capes/" + exactUsername + ".png" : null) : refs.capeUrl();
       if (url != null && !url.isBlank()) {
          Candidate cached = this.cachedCandidate(PlayerAppearanceCache.TextureKind.CAPE, cape, url, false);
          if (cached != null) {

@@ -34,8 +34,10 @@ import org.slf4j.LoggerFactory;
 public final class TgClientCoreClient implements ClientModInitializer {
    public static final String MOD_ID = "tgclientcore";
    public static final Logger LOGGER = LoggerFactory.getLogger("tgclientcore");
-   // TG-operated backend endpoint (functional dependency)
-   private static final String DEFAULT_BACKEND_URL = "https://api.tgclient.net";
+   // No remote backend by default: the mod runs fully local (no network calls).
+   // A self-hosted backend is opt-in via -Dtgclient.backend.url=... or
+   // config/tgclientcore/backend_url.txt in the game directory.
+   private static final String DEFAULT_BACKEND_URL = "";
    private static final int EMOTE_KEY = 71;
    private static HttpProvider provider;
    private static PlayerCosmeticCache cache;
@@ -57,7 +59,11 @@ public final class TgClientCoreClient implements ClientModInitializer {
    }
 
    public static String storefrontApiBaseUrl() {
-      return hudSession == null ? null : hudSession.apiBaseUrl();
+      if (hudSession == null || hudSession.apiBaseUrl() == null || hudSession.apiBaseUrl().isBlank()) {
+         return null;
+      } else {
+         return hudSession.apiBaseUrl();
+      }
    }
 
    private static String resolveBackendUrl(Path modConfigDir) {
@@ -77,8 +83,12 @@ public final class TgClientCoreClient implements ClientModInitializer {
             }
          }
 
-         return "https://api.tgclient.net";
+         return "";
       }
+   }
+
+   public static boolean isBackendEnabled() {
+      return hudSession != null && hudSession.apiBaseUrl() != null && !hudSession.apiBaseUrl().isBlank();
    }
 
    public static PlayerCosmeticCache cache() {

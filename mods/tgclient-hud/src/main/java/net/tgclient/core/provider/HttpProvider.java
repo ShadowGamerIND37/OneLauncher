@@ -73,6 +73,7 @@ public final class HttpProvider implements CosmeticProvider {
    private static final int MAX_MEMORY_ASSETS = 512;
    private static final int MAX_ASSET_BYTES = 1048576;
    private final String baseUrl;
+   private final boolean localMode;
    private final URI baseUri;
    private final HttpClient http;
    private final Semaphore assetAdmission;
@@ -211,9 +212,13 @@ public final class HttpProvider implements CosmeticProvider {
       for(b = baseUrl == null ? "" : baseUrl.trim(); b.endsWith("/"); b = b.substring(0, b.length() - 1)) {
       }
 
-      URI parsed = validateBackendUri(b);
+      URI parsed = b.isBlank() ? null : validateBackendUri(b);
+      this.localMode = parsed == null;
       this.baseUrl = b;
       this.baseUri = parsed;
+      if (this.localMode) {
+         LOGGER.info("No TgClient backend configured - running in local mode (no network calls)");
+      }
       this.assetCacheDir = assetCacheDir;
       this.session = session;
       this.cosmeticsEnabled = cosmeticsEnabled;
@@ -263,6 +268,8 @@ public final class HttpProvider implements CosmeticProvider {
       if (players != null && !players.isEmpty()) {
          if (players.size() > 100) {
             throw new IllegalArgumentException("Cosmetic resolve batches are limited to 100 players");
+         } else if (this.localMode) {
+            return new CosmeticProvider.BatchResult(List.of(), 120);
          } else {
             List<PlayerCosmeticsLookupDto> lookups = players.stream().map((playerx) -> new PlayerCosmeticsLookupDto(playerx.uuid(), playerx.knownRevision())).toList();
             PlayerCosmeticsBatchRequest payload = new PlayerCosmeticsBatchRequest(lookups);
@@ -561,7 +568,7 @@ public final class HttpProvider implements CosmeticProvider {
    }
 
    public void heartbeat(UUID uuid, String username, boolean onlineAccount, String server) {
-      if (uuid != null && username != null) {
+      if (uuid != null && username != null && !this.localMode) {
          String badgeUrl = this.baseUrl + "/api/tgclient/presence";
 
          try {
@@ -595,7 +602,7 @@ public final class HttpProvider implements CosmeticProvider {
    }
 
    public List<CatalogEntry> catalog() {
-      if (!this.cosmeticsEnabled) {
+      if (!this.cosmeticsEnabled || this.localMode) {
          return List.of();
       } else {
          String url = this.baseUrl + "/api/v1/store/catalog";
@@ -624,7 +631,7 @@ public final class HttpProvider implements CosmeticProvider {
    }
 
    public CosmeticProvider.Ownership ownership(UUID uuid) {
-      if (this.cosmeticsEnabled && this.session != null && this.session.authenticated()) {
+      if (this.cosmeticsEnabled && !this.localMode && this.session != null && this.session.authenticated()) {
          Optional var10000 = this.session.minecraftUuid();
          Objects.requireNonNull(uuid);
          if (!var10000.filter(uuid::equals).isEmpty()) {
@@ -664,7 +671,7 @@ public final class HttpProvider implements CosmeticProvider {
    }
 
    public boolean replaceLoadout(Set<String> cosmeticIds) {
-      if (!this.canEquipOwn()) {
+      if (!this.canEquipOwn() || this.localMode) {
          return false;
       } else {
          String url = this.baseUrl + "/api/v1/hud-sessions/loadout";
@@ -778,6 +785,9 @@ public final class HttpProvider implements CosmeticProvider {
    private byte[] fetchBytes(String ref) {
       if (!this.closed && this.cosmeticsEnabled && ref != null && !ref.isBlank()) {
          String url = ref.trim();
+         if (this.localMode && (url.startsWith("http://") || url.startsWith("https://"))) {
+            return null;
+         }
 
          String key;
          try {
@@ -1054,7 +1064,7 @@ public final class HttpProvider implements CosmeticProvider {
 
    private URI validateAssetUri(String value) {
       URI uri = URI.create(value);
-      if (sameOrigin(this.baseUri, uri) && uri.getUserInfo() == null && uri.getFragment() == null) {
+      if (this.baseUri != null && sameOrigin(this.baseUri, uri) && uri.getUserInfo() == null && uri.getFragment() == null) {
          return uri;
       } else {
          throw new IllegalArgumentException("Asset URL must use the configured backend origin");
