@@ -9,6 +9,7 @@ on:
     paths:
       - 'mods/tgclient-hud/**'
       - '.github/workflows/tgclient_mod_build.yml'
+  workflow_dispatch:
 
 permissions:
   contents: write
