@@ -10,6 +10,9 @@ on:
       - 'mods/tgclient-hud/**'
       - '.github/workflows/tgclient_mod_build.yml'
 
+permissions:
+  contents: write
+
 concurrency:
   group: mod-build-${{ github.ref }}
 
