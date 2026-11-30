@@ -93,7 +93,7 @@ impl Component for OnboardingAccount {
             content,
             onboarding_nav(
                 Some(Route::OnboardingLanguage {}),
-                Route::OnboardingBundlePicker {},
+                Route::OnboardingBundles {},
                 has_account,
             ),
         );
