@@ -36,7 +36,9 @@ jobs:
       - name: Build mod
         shell: bash
         run: |
+          set -o pipefail
           gradle -p mods/tgclient-hud build --no-daemon --stacktrace 2>&1 | tee build.log
+          cp build.log /tmp/build.log
           ls -la mods/tgclient-hud/build/libs/ || true
 
       - name: Push jar to mod-drop branch
@@ -66,7 +68,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -f "${{ github.ref_name }}"
           echo "run ${{ github.run_id }} sha ${{ github.sha }}" > run.txt
-          cp build.log build.log 2>/dev/null || true
+          cp /tmp/build.log build.log 2>/dev/null || cp build.log build.log 2>/dev/null || true
           git add run.txt build.log 2>/dev/null || git add run.txt
           git commit -qm "debug run ${{ github.run_id }}" || true
           git push --force origin HEAD:refs/heads/mod-debug
