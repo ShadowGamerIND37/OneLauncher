@@ -34,7 +34,14 @@ jobs:
         shell: bash
         run: |
           gradle -p mods/tgclient-hud build --no-daemon --stacktrace 2>&1 | tee build.log
-          ls -la mods/tgclient-hud/build/libs/
+          ls -la mods/tgclient-hud/build/libs/ || true
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mod-build-log
+          path: build.log
 
       - name: Debug log on failure
         if: failure()
