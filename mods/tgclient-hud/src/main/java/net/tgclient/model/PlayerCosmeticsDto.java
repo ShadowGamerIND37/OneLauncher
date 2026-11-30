@@ -1,0 +1,37 @@
+package net.tgclient.model;
+
+import java.util.List;
+
+public record PlayerCosmeticsDto(List<ModelCosmeticDto> hats, List<ModelCosmeticDto> face, List<ModelCosmeticDto> arm, List<ModelCosmeticDto> boots, List<ModelCosmeticDto> back, List<ShieldSkinDto> shields, List<WingCosmeticDto> wings, CapeCosmeticDto cape, List<PetCosmeticDto> pets, List<AuraCosmeticDto> auras, List<EmoteCosmeticDto> emotes) {
+   public PlayerCosmeticsDto(List<ModelCosmeticDto> hats, List<ModelCosmeticDto> face, List<ModelCosmeticDto> arm, List<ModelCosmeticDto> boots, List<ModelCosmeticDto> back, List<ShieldSkinDto> shields, List<WingCosmeticDto> wings, CapeCosmeticDto cape, List<PetCosmeticDto> pets, List<AuraCosmeticDto> auras, List<EmoteCosmeticDto> emotes) {
+      hats = nonNull(hats);
+      face = nonNull(face);
+      arm = nonNull(arm);
+      boots = nonNull(boots);
+      shields = nonNull(shields);
+      back = nonNull(back);
+      wings = nonNull(wings);
+      pets = nonNull(pets);
+      auras = nonNull(auras);
+      emotes = nonNull(emotes);
+      this.hats = hats;
+      this.face = face;
+      this.arm = arm;
+      this.boots = boots;
+      this.back = back;
+      this.shields = shields;
+      this.wings = wings;
+      this.cape = cape;
+      this.pets = pets;
+      this.auras = auras;
+      this.emotes = emotes;
+   }
+
+   public static PlayerCosmeticsDto empty() {
+      return new PlayerCosmeticsDto((List)null, (List)null, (List)null, (List)null, (List)null, (List)null, (List)null, (CapeCosmeticDto)null, (List)null, (List)null, (List)null);
+   }
+
+   private static <T> List<T> nonNull(List<T> list) {
+      return list == null ? List.of() : List.copyOf(list);
+   }
+}

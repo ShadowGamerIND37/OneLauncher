@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "tgclient-hud",
+  "version": "1.0.72",
+  "name": "TG Client HUD",
+  "description": "TG Client HUD - customizable HUD modules and visual enhancements (derived from fastclient-hud; rights held by the TG Launcher authors).",
+  "authors": [
+    "TG"
+  ],
+  "contact": {
+    "homepage": "https://github.com/ShadowGamerIND37/OneLauncher",
+    "sources": "https://github.com/ShadowGamerIND37/OneLauncher/tree/main/mods/tgclient-hud"
+  },
+  "license": "All-Rights-Reserved",
+  "icon": "assets/tgclient-hud/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.tgclient.hud.TgClientHUD"
+    ],
+    "client": [
+      "net.tgclient.hud.TgClientHUDClient"
+    ]
+  },
+  "accessWidener": "tgclient-hud.accesswidener",
+  "mixins": [
+    {
+      "config": "tgclientcore.client.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "tgclient-traffic.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "tgclient-reconnect.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "tgclient-accounts.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "tgclient-accounts-recent.mixins.json",
+      "environment": "client"
+    },
+    "tgclient-hud.mixins.json",
+    {
+      "config": "tgclient-hud.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
