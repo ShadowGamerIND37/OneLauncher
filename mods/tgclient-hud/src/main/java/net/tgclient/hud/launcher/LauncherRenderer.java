@@ -285,7 +285,7 @@ public final class LauncherRenderer {
       } else {
          reg("joindiscord1", x, y, width, height);
          boolean hover = isHovered(x, y, width, height, mouseX, mouseY);
-         int cardR = Math.max(4, Math.round((float)width * 0.085F));
+         int cardR = Math.max(4, Math.min(19, Math.round((float)width * 0.085F)));
          fillRoundedRect(g, x + 4, y + 6, width, height, cardR + 4, 1073741824);
          fillRoundedRect(g, x, y, width, height, cardR, hover ? 340695039 : 268435456);
          g.method_25302(class_10799.field_56883, titleId(hover ? "joindiscord1_hover" : "joindiscord1"), x, y, 0.0F, 0.0F, width, height, width, height, width, height);
@@ -366,16 +366,16 @@ public final class LauncherRenderer {
 
    private static void drawLogoGlow(class_332 g, int x, int y, int w, int h) {
       int reach = Math.max(20, w / 6);
-      int layers = 8;
+      int layers = 14;
       for(int i = 0; i < layers; ++i) {
          float t = (float)(i + 1) / (float)layers;
          int inset = Math.round((float)reach * (1.0F - t));
-         int alpha = Math.round(46.0F * t * t);
+         int alpha = Math.round(40.0F * t * t);
          if (alpha <= 0) {
             continue;
          }
 
-         fillRoundedRect(g, x - inset, y - inset, w + inset * 2, h + inset * 2, Math.min(20, reach), (alpha << 24) | 5150719);
+         fillRoundedRect(g, x - inset, y - inset, w + inset * 2, h + inset * 2, Math.min(19, reach), (alpha << 24) | 5150719);
       }
 
    }

@@ -130,8 +130,8 @@ public class LoadingOverlayMixin {
    }
 
    private static void drawBackground(class_332 graphics, int screenW, int screenH, int opacity, long now) {
-      int top = 657434;
-      int bot = 1383734;
+      int top = 922664;
+      int bot = 1845065;
       for(int yy = 0; yy < screenH; yy += 2) {
          float t = screenH <= 1 ? 1.0F : (float)yy / (float)(screenH - 1);
          int tr = top >> 16 & 255;
@@ -150,10 +150,10 @@ public class LoadingOverlayMixin {
       int reach = Math.max(120, Math.min(screenW, screenH) / 2);
       int cx1 = (int)((double)screenW * (0.5 + 0.28 * Math.sin(t * 0.21)));
       int cy1 = (int)((double)screenH * (0.32 + 0.10 * Math.cos(t * 0.17)));
-      drawRadialGlow(graphics, cx1, cy1, reach, Math.round((float)opacity * 0.16F), 5150719);
+      drawRadialGlow(graphics, cx1, cy1, reach, Math.round((float)opacity * 0.24F), 5150719);
       int cx2 = (int)((double)screenW * (0.5 + 0.28 * Math.sin(t * 0.13 + 2.1)));
       int cy2 = (int)((double)screenH * (0.72 + 0.10 * Math.sin(t * 0.19 + 1.2)));
-      drawRadialGlow(graphics, cx2, cy2, reach, Math.round((float)opacity * 0.13F), 9067519);
+      drawRadialGlow(graphics, cx2, cy2, reach, Math.round((float)opacity * 0.20F), 9067519);
    }
 
    private static void drawRadialGlow(class_332 g, int cx, int cy, int reach, int maxAlpha, int rgb) {
@@ -177,7 +177,7 @@ public class LoadingOverlayMixin {
       for(int i = 0; i < layers; ++i) {
          float t = (float)(i + 1) / (float)layers;
          int inset = Math.round((float)reach * (1.0F - t));
-         int alpha = Math.round((float)opacity * t * t / 9.0F);
+         int alpha = Math.round((float)opacity * t * t / 6.0F);
          if (alpha > 0) {
             fillRounded(g, x - inset, y - inset, w + inset * 2, h + inset * 2, Math.min(24, reach), (alpha << 24) | rgb);
          }
@@ -189,7 +189,7 @@ public class LoadingOverlayMixin {
       int steps = 7;
       int band = 14;
       for(int i = 0; i < steps; ++i) {
-         int alpha = Math.round((float)opacity * 0.34F * (1.0F - (float)i / (float)steps));
+         int alpha = Math.round((float)opacity * 0.22F * (1.0F - (float)i / (float)steps));
          if (alpha <= 0) {
             break;
          }
