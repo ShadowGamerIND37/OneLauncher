@@ -36,8 +36,8 @@ import org.lwjgl.glfw.GLFW;
 @Environment(EnvType.CLIENT)
 public class HudOverlayScreen extends class_437 {
    private static final class_2960 LOGO_TEXTURE = class_2960.method_60655("tgclient-hud", "textures/gui/logo.png");
-   private static final class_2960 FAST_SETTINGS_ICON = class_2960.method_60655("tgclient-hud", "textures/gui/fasticon_white.png");
-   private static final int FAST_SETTINGS_ICON_TEXTURE_SIZE = 96;
+   private static final class_2960 TG_SETTINGS_ICON = class_2960.method_60655("tgclient-hud", "textures/gui/tgicon_white.png");
+   private static final int TG_SETTINGS_ICON_TEXTURE_SIZE = 96;
    private static final int LOGO_SIZE = 58;
    private static final int BUTTON_WIDTH = 180;
    private static final int BUTTON_HEIGHT = 30;
@@ -253,7 +253,7 @@ public class HudOverlayScreen extends class_437 {
       int centerY = y + height / 2;
       int color = TgClientUI.withAlpha(-723724, alpha);
       int iconY = centerY - iconWidth / 2;
-      graphics.method_25293(class_10799.field_56883, DisplaySpace.texture(FAST_SETTINGS_ICON), contentX, iconY, 0.0F, 0.0F, iconWidth, iconWidth, 96, 96, 96, 96, color);
+      graphics.method_25293(class_10799.field_56883, DisplaySpace.texture(TG_SETTINGS_ICON), contentX, iconY, 0.0F, 0.0F, iconWidth, iconWidth, 96, 96, 96, 96, color);
       this.drawScaledText(graphics, label, contentX + iconWidth + gap + labelWidth / 2, centerY, scale, color, false);
    }
 

@@ -30,8 +30,8 @@ public final class LauncherRenderer {
    private static final int PILL_PAD_L = 14;
    private static final int PILL_PAD_R = 18;
    private static final int AVATAR_TEXT_GAP = 14;
-   private static final class_2960 FAST_SETTINGS_ICON = class_2960.method_60655("tgclient-hud", "textures/gui/fasticon_white.png");
-   private static final int FAST_SETTINGS_ICON_TEXTURE_SIZE = 96;
+   private static final class_2960 TG_SETTINGS_ICON = class_2960.method_60655("tgclient-hud", "textures/gui/tgicon_white.png");
+   private static final int TG_SETTINGS_ICON_TEXTURE_SIZE = 96;
    private static final String SKIN_TOGGLE_ID = "launcher_skin_toggle";
    private static final int FLASHBACK_ICON_TEXTURE_SIZE = 16;
    private static final class_2960 FLASHBACK_REPLAYS_ICON = class_2960.method_60655("flashback", "icon_pixelated.png");
@@ -261,7 +261,7 @@ public final class LauncherRenderer {
       int iconSize = Math.max(12, Math.round((float)size * 0.58F));
       int iconX = x + (size - iconSize) / 2;
       int iconY = y + (size - iconSize) / 2;
-      g.method_25302(class_10799.field_56883, DisplaySpace.texture(FAST_SETTINGS_ICON), iconX, iconY, 0.0F, 0.0F, iconSize, iconSize, 96, 96, 96, 96);
+      g.method_25302(class_10799.field_56883, DisplaySpace.texture(TG_SETTINGS_ICON), iconX, iconY, 0.0F, 0.0F, iconSize, iconSize, 96, 96, 96, 96);
       if (hover) {
          String tooltip = tgClientEnabled ? "Use Minecraft UI" : "Use TgClient UI";
          renderTopBarTooltip(g, font, tooltip, x, y + size + Math.max(5, size / 5));
@@ -421,19 +421,19 @@ public final class LauncherRenderer {
       boolean storePaused = "\uea12".equals(symbol);
       int textColor = storePaused ? -7829368 : -460552;
       renderButtonSurface(g, x, y, w, h, hover && !storePaused, accentButton && !storePaused);
-      boolean useFastIcon = "\ue566".equals(symbol);
-      class_2561 icon = symbol != null && !useFastIcon ? TgClientFonts.filledMaterialSymbol(symbol) : null;
+      boolean useTgIcon = "\ue566".equals(symbol);
+      class_2561 icon = symbol != null && !useTgIcon ? TgClientFonts.filledMaterialSymbol(symbol) : null;
       class_2561 label = TgClientFonts.strong(labelText);
       float textScale = 2.0F;
-      int iconWidth = useFastIcon ? Math.max(18, Math.round((float)h * 0.5F)) : (icon == null ? 0 : Math.max(1, Math.round((float)font.method_27525(icon) * textScale)));
+      int iconWidth = useTgIcon ? Math.max(18, Math.round((float)h * 0.5F)) : (icon == null ? 0 : Math.max(1, Math.round((float)font.method_27525(icon) * textScale)));
       int labelWidth = Math.max(1, Math.round((float)font.method_27525(label) * textScale));
       int gap = iconWidth == 0 ? 0 : Math.max(5, Math.round((float)h * 0.08F));
       int contentWidth = iconWidth + gap + labelWidth;
       int contentX = x + (w - contentWidth) / 2;
       int centerY = y + h / 2;
-      if (useFastIcon) {
+      if (useTgIcon) {
          int iconY = centerY - iconWidth / 2;
-         g.method_25302(class_10799.field_56883, DisplaySpace.texture(FAST_SETTINGS_ICON), contentX, iconY, 0.0F, 0.0F, iconWidth, iconWidth, 96, 96, 96, 96);
+         g.method_25302(class_10799.field_56883, DisplaySpace.texture(TG_SETTINGS_ICON), contentX, iconY, 0.0F, 0.0F, iconWidth, iconWidth, 96, 96, 96, 96);
       } else if (icon != null) {
          int iconVisualCenterY = centerY + Math.round(2.0F * textScale);
          drawCenteredLauncherComponent(g, font, icon, contentX + iconWidth / 2, iconVisualCenterY, textScale, textColor, false);
