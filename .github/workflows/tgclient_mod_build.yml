@@ -33,9 +33,8 @@ jobs:
       - name: Build mod
         shell: bash
         run: |
-          cd mods/tgclient-hud
-          gradle build --no-daemon --stacktrace 2>&1 | tee -a build.log
-          ls -la build/libs/
+          gradle -p mods/tgclient-hud build --no-daemon --stacktrace 2>&1 | tee build.log
+          ls -la mods/tgclient-hud/build/libs/
 
       - name: Debug log on failure
         if: failure()
