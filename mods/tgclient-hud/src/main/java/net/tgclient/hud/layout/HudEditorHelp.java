@@ -51,7 +51,7 @@ public final class HudEditorHelp {
       canvas.button(this.x, this.y, this.size, hovered, this.pressed && hovered);
       if (this.open) {
          HudPanel.draw((bx, by, w, h, color) -> canvas.box(bx, by, w, h, 0, color), this.x, this.panelY, this.panelWidth, this.panelHeight, -183496171, -183496171, Math.max(2, Math.round(3.0F * this.scale)));
-         canvas.text("SHORTCUTS & MOVEMENT", this.px(14), this.py(14), 1.3F * this.scale, -1471970);
+         canvas.text("SHORTCUTS & MOVEMENT", this.px(14), this.py(14), 1.3F * this.scale, -11633665);
          canvas.box(this.px(169), this.py(43), 1, Math.round(268.0F * this.scale), 0, -13092032);
 
          for(int i = 0; i < ROWS.length; ++i) {

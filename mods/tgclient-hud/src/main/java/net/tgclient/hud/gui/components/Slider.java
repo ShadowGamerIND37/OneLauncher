@@ -66,7 +66,7 @@ public class Slider extends UIComponent {
       String displayLabel = this.fitText(mc, Theme.formatSettingName(this.label), this.width / 2 - 24);
       int labelColor = TgClientUI.blend(-7303024, -723724, this.hoverProgress);
       this.drawUiText(graphics, mc, displayLabel, this.x + 12, this.centeredTextY(mc, this.y, this.height), labelColor);
-      int valueColor = this.dragging ? -1471970 : -7303024;
+      int valueColor = this.dragging ? -11633665 : -7303024;
       this.valueEditor.beginFrame();
       int valueX = this.x + this.width - Math.max(40, this.valueWidth) - 12;
       this.drawUiText(graphics, mc, this.valueEditor.display(valueX, this.y + 4, Math.max(40, this.valueWidth), this.height - 8, (rx, ry, rw, rh, c) -> TgClientUI.rect(graphics, rx, ry, rw, rh, c), (text) -> this.uiTextWidth(mc, text)), valueX, this.centeredTextY(mc, this.y, this.height), valueColor);

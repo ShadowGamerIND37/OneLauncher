@@ -360,7 +360,7 @@ public class HudOverlayScreen extends class_437 {
          int currentWidth = (int)(160.0F * panelAnim);
          TgClientUI.squareRect(graphics, panelX, panelY, currentWidth, panelHeight, 5, -234025715);
          TgClientUI.outline(graphics, panelX, panelY, currentWidth, panelHeight, -13421773);
-         graphics.method_25294(panelX, panelY, panelX + currentWidth, panelY + 2, -1471970);
+         graphics.method_25294(panelX, panelY, panelX + currentWidth, panelY + 2, -11633665);
          if (panelAnim > 0.5F) {
             class_2561 title = TgClientFonts.moduleName(this.configTarget.module.getDisplayName());
             graphics.method_51439(this.field_22793, title, panelX + 10, panelY + 10, -723724, false);
@@ -372,7 +372,7 @@ public class HudOverlayScreen extends class_437 {
             actionY += 22;
             graphics.method_51439(this.field_22793, TgClientFonts.filledMaterialSymbolLabel("\ue011", "Center Vertical"), panelX + 10, actionY, -7303024, false);
             actionY += 28;
-            graphics.method_51439(this.field_22793, TgClientFonts.filledMaterialSymbolLabel("\ue8b8", "Full Settings..."), panelX + 10, actionY, -1471970, false);
+            graphics.method_51439(this.field_22793, TgClientFonts.filledMaterialSymbolLabel("\ue8b8", "Full Settings..."), panelX + 10, actionY, -11633665, false);
          }
 
       }
@@ -384,7 +384,7 @@ public class HudOverlayScreen extends class_437 {
       int infoX = Math.max(4, (this.screenWidth() - textWidth) / 2);
       int infoY = this.screenHeight() - 34;
       TgClientUI.squareRect(graphics, infoX - 5, infoY - 3, textWidth + 10, 14, 3, -434760170);
-      graphics.method_51433(this.field_22793, posText, infoX, infoY, -1471970, false);
+      graphics.method_51433(this.field_22793, posText, infoX, infoY, -11633665, false);
    }
 
    private boolean isHovered(DraggableModule dm, int mouseX, int mouseY) {

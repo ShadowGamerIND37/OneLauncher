@@ -37,9 +37,9 @@ public class PingOverlay extends Module {
       } else if (latency < 150) {
          return -8323328;
       } else if (latency < 300) {
-         return -1471970;
+         return -11633665;
       } else {
-         return latency < 600 ? -1471970 : -49088;
+         return latency < 600 ? -11633665 : -49088;
       }
    }
 

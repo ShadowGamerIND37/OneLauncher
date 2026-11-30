@@ -136,7 +136,7 @@ abstract class AccountScreenBase extends class_437 {
             if (this instanceof FriendsScreen) {
                FriendsScreen chat = (FriendsScreen)this;
                if (chat.isAvatar(button)) {
-                  graphics.method_25294(x, y, x + w, y + h, -1471970);
+                  graphics.method_25294(x, y, x + w, y + h, -11633665);
                   class_327 var22 = this.field_22793;
                   int var25 = x + (w - this.field_22793.method_1727(label)) / 2;
                   Objects.requireNonNull(this.field_22793);
@@ -160,11 +160,11 @@ abstract class AccountScreenBase extends class_437 {
                boolean selected = label.equals(current) || label.equals(current + " (Local)");
                TgClientUI.button(graphics, x, y, w, h, false, hover);
                if (selected) {
-                  graphics.method_25294(x + 1, y + 1, x + 3, y + h - 1, -1471970);
+                  graphics.method_25294(x + 1, y + 1, x + 3, y + h - 1, -11633665);
                }
 
                if (button.method_25370() && button.field_22763) {
-                  graphics.method_25294(x + 2, y + h - 3, x + w - 2, y + h - 2, -1471970);
+                  graphics.method_25294(x + 2, y + h - 3, x + w - 2, y + h - 2, -11633665);
                }
 
                List<class_5481> lines = this.field_22793.method_1728(TgClientFonts.body(label), Math.max(1, w - 16));

@@ -42,7 +42,7 @@ public class MemoryHUD extends Module {
       }
 
       String text = var10000;
-      int color = (Boolean)this.colorByUsage.getValue() ? (percent >= 90 ? -43691 : (percent >= 70 ? -1471970 : -8323200)) : this.getHudAppearance().textColor();
+      int color = (Boolean)this.colorByUsage.getValue() ? (percent >= 90 ? -43691 : (percent >= 70 ? -11633665 : -8323200)) : this.getHudAppearance().textColor();
       if (this.background.isEnabled()) {
          this.drawHudText(graphics, text, x, y, color);
       } else {

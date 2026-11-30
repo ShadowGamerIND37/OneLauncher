@@ -104,7 +104,7 @@ public class WaypointsScreen extends class_437 {
       this.method_25420(graphics, pxMouseX, pxMouseY, delta);
       TgClientUI.squareRect(graphics, this.panelX, this.panelY, this.panelWidth, this.panelHeight, 7, -234025715);
       TgClientUI.outline(graphics, this.panelX, this.panelY, this.panelWidth, this.panelHeight, -13421773);
-      graphics.method_25294(this.panelX, this.panelY, this.panelX + this.panelWidth, this.panelY + 3, -1471970);
+      graphics.method_25294(this.panelX, this.panelY, this.panelX + this.panelWidth, this.panelY + 3, -11633665);
       this.drawTitleText(graphics, "WAYPOINTS", this.panelX + 24, this.panelY + 18, -723724);
       this.drawBodyText(graphics, "Dimension-aware markers are stored locally and save automatically.", this.panelX + 24, this.panelY + 47, -7303024);
       this.drawButton(graphics, this.panelX + this.panelWidth - 54, this.panelY + 18, 30, 30, "X", pxMouseX, pxMouseY, false);
@@ -155,7 +155,7 @@ public class WaypointsScreen extends class_437 {
          int rowY = listTop + i * 58 - this.scroll;
          if (rowY + 58 >= listTop && rowY <= listBottom) {
             TgClientUI.squareRect(graphics, this.listX, rowY, this.listWidth, 52, 5, waypoint.enabled ? -652863978 : -434760170);
-            TgClientUI.outline(graphics, this.listX, rowY, this.listWidth, 52, this.selectedId != null && this.selectedId.equals(waypoint.id) ? -1471970 : -13421773);
+            TgClientUI.outline(graphics, this.listX, rowY, this.listWidth, 52, this.selectedId != null && this.selectedId.equals(waypoint.id) ? -11633665 : -13421773);
             graphics.method_25294(this.listX, rowY, this.listX + 4, rowY + 58 - 6, waypoint.color | -16777216);
             this.drawBodyText(graphics, this.fit(waypoint.name, this.listWidth - 145), this.listX + 13, rowY + 7, waypoint.enabled ? -723724 : -9934744);
             String detail = String.format(Locale.ROOT, "%.0f, %.0f, %.0f  -  %s", waypoint.x, waypoint.y, waypoint.z, waypoint.dimension);

@@ -345,7 +345,7 @@ public class ClickGUIScreen extends class_437 {
       int searchHeight = 41;
       this.drawActionButton(graphics, layout.resetX, layout.searchY, layout.resetW, searchHeight, "Reset", this.actionDialog == ClickGUIScreen.ActionDialog.RESET, mouseX, mouseY, alpha);
       int searchBg = this.searchFocused ? TgClientUI.withAlpha(-265935322, alpha) : TgClientUI.withAlpha(-434760170, alpha);
-      TgClientUI.borderedSquareRect(graphics, layout.searchX, layout.searchY, layout.searchW, searchHeight, 3, searchBg, this.searchFocused ? TgClientUI.withAlpha(-1471970, alpha) : TgClientUI.withAlpha(-13421773, alpha));
+      TgClientUI.borderedSquareRect(graphics, layout.searchX, layout.searchY, layout.searchW, searchHeight, 3, searchBg, this.searchFocused ? TgClientUI.withAlpha(-11633665, alpha) : TgClientUI.withAlpha(-13421773, alpha));
       this.drawCenteredMaterialSymbol(graphics, "\uef7a", layout.searchX + 14, layout.searchY + searchHeight / 2, 1.0F, TgClientUI.withAlpha(-7303024, alpha));
       int textX = layout.searchX + 27;
       int textY = layout.searchY + (searchHeight - this.uiLineHeight()) / 2 + 1;
@@ -453,7 +453,7 @@ public class ClickGUIScreen extends class_437 {
    }
 
    private int presetAccent(int index) {
-      int[] accents = new int[]{-1471970, -11020659, -9193473, -11930, -3704321, -2564638};
+      int[] accents = new int[]{-11633665, -11020659, -9193473, -11930, -3704321, -2564638};
       return accents[index % accents.length];
    }
 

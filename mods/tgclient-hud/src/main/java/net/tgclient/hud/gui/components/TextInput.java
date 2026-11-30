@@ -36,7 +36,7 @@ public class TextInput extends UIComponent {
       int inputY = this.y + 2;
       int inputHeight = this.height - 4;
       TgClientUI.squareRect(graphics, inputX, inputY, inputWidth, inputHeight, 4, this.focused ? -265935322 : -434760170);
-      TgClientUI.outline(graphics, inputX, inputY, inputWidth, inputHeight, this.focused ? -1471970 : -13421773);
+      TgClientUI.outline(graphics, inputX, inputY, inputWidth, inputHeight, this.focused ? -11633665 : -13421773);
       String visibleValue = this.fitFromEnd(mc, this.value, inputWidth - 18);
       if (this.focused && System.currentTimeMillis() / 500L % 2L == 0L) {
          visibleValue = visibleValue + "|";

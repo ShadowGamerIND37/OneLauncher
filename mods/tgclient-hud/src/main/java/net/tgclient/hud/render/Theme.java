@@ -3,19 +3,19 @@ package net.tgclient.hud.render;
 import java.util.Locale;
 
 public final class Theme {
-   public static final int PRIMARY = -1471970;
-   public static final int PRIMARY_LIGHT = -1471970;
-   public static final int PRIMARY_DARK = -4426718;
-   public static final int PRIMARY_GLOW = 1089047070;
-   public static final int PRIMARY_BUTTON_START = -940535517;
-   public static final int PRIMARY_BUTTON_END = -1110809839;
-   public static final int PRIMARY_BUTTON_HOVER_START = -520577486;
-   public static final int PRIMARY_BUTTON_HOVER_END = -690327273;
-   public static final int PRIMARY_BUTTON_BORDER = -1879069109;
-   public static final int PRIMARY_BUTTON_HOVER_BORDER = -939538560;
+   public static final int PRIMARY = -11633665;
+   public static final int PRIMARY_LIGHT = -11633665;
+   public static final int PRIMARY_DARK = -13938728;
+   public static final int PRIMARY_GLOW = 1078885375;
+   public static final int PRIMARY_BUTTON_START = -951157761;
+   public static final int PRIMARY_BUTTON_END = -1115009537;
+   public static final int PRIMARY_BUTTON_HOVER_START = -529624065;
+   public static final int PRIMARY_BUTTON_HOVER_END = -694128641;
+   public static final int PRIMARY_BUTTON_BORDER = -1884765953;
+   public static final int PRIMARY_BUTTON_HOVER_BORDER = -943073025;
    public static final int PRIMARY_BUTTON_HIGHLIGHT = 788529151;
    public static final int PRIMARY_BUTTON_HOVER_HIGHLIGHT = 956301311;
-   public static final int ACCENT = -1471970;
+   public static final int ACCENT = -11633665;
    public static final int ACCENT_CYAN = -16721409;
    public static final int BACKGROUND = -1609757427;
    public static final int BACKGROUND_LIGHT = -1609165290;
@@ -28,11 +28,11 @@ public final class Theme {
    public static final int TEXT_SECONDARY = -2236963;
    public static final int TEXT_TERTIARY = -6052957;
    public static final int TEXT_DISABLED = -9934744;
-   public static final int TEXT_HIGHLIGHT = -1471970;
+   public static final int TEXT_HIGHLIGHT = -11633665;
    public static final int TEXT_SUCCESS = -11870592;
    public static final int TEXT_ERROR = -38037;
    public static final int SUCCESS = -11870592;
-   public static final int WARNING = -1471970;
+   public static final int WARNING = -11633665;
    public static final int ERROR = -38037;
    public static final int CARD_BACKGROUND = -1609165290;
    public static final int CARD_BACKGROUND_HOVER = -1340203490;
@@ -41,19 +41,19 @@ public final class Theme {
    public static final int BUTTON_PRESSED = -1877074402;
    public static final int TOGGLE_OFF = -12961222;
    public static final int TOGGLE_OFF_HANDLE = -6052957;
-   public static final int TOGGLE_ON = -1471970;
+   public static final int TOGGLE_ON = -11633665;
    public static final int TOGGLE_ON_HANDLE = -1;
    public static final int SLIDER_TRACK = -434760170;
-   public static final int SLIDER_FILL = -1471970;
+   public static final int SLIDER_FILL = -11633665;
    public static final int SLIDER_HANDLE = -1;
    public static final int BORDER = -12961222;
    public static final int BORDER_LIGHT = -11908534;
    public static final int SCROLLBAR = -12961222;
    public static final int SCROLLBAR_THUMB = -9934744;
-   public static final int SCROLLBAR_THUMB_HOVER = -1471970;
-   public static final int CATEGORY_HUD = -1471970;
-   public static final int CATEGORY_RENDER = -6596170;
-   public static final int CATEGORY_UTILITY = -1471970;
+   public static final int SCROLLBAR_THUMB_HOVER = -11633665;
+   public static final int CATEGORY_HUD = -11633665;
+   public static final int CATEGORY_RENDER = -7643914;
+   public static final int CATEGORY_UTILITY = -11633665;
 
    private Theme() {
    }
@@ -62,7 +62,7 @@ public final class Theme {
       renderer.fill(x, y, width, height, -434760170);
       int filledWidth = (int)((double)width * Math.max((double)0.0F, Math.min((double)1.0F, progress)));
       if (filledWidth > 0) {
-         renderer.fill(x, y, filledWidth, height, -1471970);
+         renderer.fill(x, y, filledWidth, height, -11633665);
       }
 
       return filledWidth;
@@ -70,10 +70,10 @@ public final class Theme {
 
    public static void primaryButton(RectangleRenderer renderer, int x, int y, int w, int h, boolean hovered) {
       if (w >= 3 && h >= 3) {
-         int start = hovered ? -520577486 : -940535517;
-         int end = hovered ? -690327273 : -1110809839;
-         int border = hovered ? -939538560 : -1879069109;
-         renderer.fill(x + 1, y + h, w - 2, 2, hovered ? 954299672 : 652309784);
+         int start = hovered ? -529624065 : -951157761;
+         int end = hovered ? -694128641 : -1115009537;
+         int border = hovered ? -943073025 : -1884765953;
+         renderer.fill(x + 1, y + h, w - 2, 2, hovered ? 943545064 : 641555176);
          int stepX = Math.max(1, (w - 2 + 31) / 32);
          int stepY = Math.max(1, (h - 2 + 15) / 16);
 
@@ -124,10 +124,10 @@ public final class Theme {
    public static int getCategoryColor(String categoryId) {
       int var10000;
       switch (categoryId.toLowerCase(Locale.ROOT)) {
-         case "hud" -> var10000 = -1471970;
-         case "render" -> var10000 = -6596170;
-         case "utility" -> var10000 = -1471970;
-         default -> var10000 = -1471970;
+         case "hud" -> var10000 = -11633665;
+         case "render" -> var10000 = -7643914;
+         case "utility" -> var10000 = -11633665;
+         default -> var10000 = -11633665;
       }
 
       return var10000;

@@ -30,7 +30,7 @@ public final class TgClientUI {
    public static final int CARD_HOVER = -434233826;
    public static final int BUTTON = -434760170;
    public static final int BUTTON_HOVER = -265935322;
-   public static final int RED = -1471970;
+   public static final int RED = -11633665;
    public static final int RED_HOVER = -4426718;
    public static final int GREEN = -15511009;
    public static final int GREEN_HOVER = -15243738;

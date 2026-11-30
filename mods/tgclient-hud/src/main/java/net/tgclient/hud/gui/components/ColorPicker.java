@@ -82,7 +82,7 @@ public class ColorPicker extends UIComponent {
       }
 
       graphics.method_25294(previewX, previewY, previewX + previewSize, previewY + previewSize, this.color.getRGB() | -16777216);
-      int borderColor = TgClientUI.blend(-13421773, -1471970, this.hoverProgress);
+      int borderColor = TgClientUI.blend(-13421773, -11633665, this.hoverProgress);
       TgClientUI.outline(graphics, previewX - 1, previewY - 1, previewSize + 2, previewSize + 2, borderColor);
       String hexValue = String.format("#%02X%02X%02X", this.color.getRed(), this.color.getGreen(), this.color.getBlue());
       int hexX = previewX - this.uiTextWidth(mc, hexValue) - 8;
@@ -100,7 +100,7 @@ public class ColorPicker extends UIComponent {
       int animatedHeight = (int)(150.0F * this.expandProgress);
       int alpha = (int)(255.0F * this.expandProgress);
       TgClientUI.squareRect(graphics, pickerX - 4, pickerY - 4, 188, animatedHeight + 8, 5, TgClientUI.withAlpha(-434760170, alpha));
-      graphics.method_25294(pickerX - 4, pickerY - 4, pickerX + 180 + 4, pickerY - 2, TgClientUI.withAlpha(-1471970, alpha));
+      graphics.method_25294(pickerX - 4, pickerY - 4, pickerX + 180 + 4, pickerY - 2, TgClientUI.withAlpha(-11633665, alpha));
       if (!(this.expandProgress < 0.3F)) {
          int sbWidth = 180;
          int sbHeight = 100;

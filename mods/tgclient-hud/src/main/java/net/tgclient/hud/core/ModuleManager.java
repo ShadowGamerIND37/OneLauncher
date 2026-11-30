@@ -339,15 +339,15 @@ public class ModuleManager {
             this.enable("Keystrokes", left, lowerCluster, 1.75F);
             this.setting("Keystrokes", "key_size", (double)24.0F);
             this.setting("Keystrokes", "spacing", (double)3.0F);
-            this.setting("Keystrokes", "pressed_color", new Color(-1471970, true));
+            this.setting("Keystrokes", "pressed_color", new Color(-11633665, true));
             this.setting("Keystrokes", "normal_color", new Color(16, 21, 24));
             this.enable("CPSCounter", left, lowerCluster + 166, 1.55F);
             this.enable("ArmorHUD", Math.max(left, centerX - 210), lowHud, 1.5F);
             this.setting("ArmorHUD", "horizontal", true);
             this.setting("ArmorHUD", "display_mode", "percentage");
             this.enable("ComboCounter", Math.max(left, centerX - 82), Math.max(110, screenH - 330), 1.7F);
-            this.setting("ComboCounter", "mid_color", new Color(-1471970, true));
-            this.setting("ComboCounter", "high_color", new Color(-1471970, true));
+            this.setting("ComboCounter", "mid_color", new Color(-11633665, true));
+            this.setting("ComboCounter", "high_color", new Color(-11633665, true));
             this.enable("PotionHUD", rightWide, top + 44, 1.45F);
             this.setting("PotionHUD", "opacity", (double)95.0F);
             this.enable("DamageIndicator", 0, 0, 1.0F);
@@ -422,7 +422,7 @@ public class ModuleManager {
             this.setting("Block Overlay", "show_coords", true);
             this.setting("Block Overlay", "hud_position", "Top Center");
             this.setting("Block Overlay", "hud_offset_y", (double)58.0F);
-            this.setting("Block Overlay", "hud_mod_color", new Color(-1471970, true));
+            this.setting("Block Overlay", "hud_mod_color", new Color(-11633665, true));
             this.setting("Block Overlay", "fill_transparency", (double)36.0F);
             this.setting("Block Overlay", "outline_transparency", (double)220.0F);
             this.enable("Clock", rightMedium, top, 1.25F);

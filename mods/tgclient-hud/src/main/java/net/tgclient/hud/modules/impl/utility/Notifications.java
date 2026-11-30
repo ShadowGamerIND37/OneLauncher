@@ -83,8 +83,8 @@ public class Notifications extends Module {
                int var10000;
                switch (n.type.ordinal()) {
                   case 1 -> var10000 = -13721533;
-                  case 2 -> var10000 = -1471970;
-                  case 3 -> var10000 = -1471970;
+                  case 2 -> var10000 = -11633665;
+                  case 3 -> var10000 = -11633665;
                   default -> var10000 = 1725422816;
                }
 
