@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "net.tgclient.client.reconnect.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ReconnectConnectMixin", "ReconnectDisconnectedMixin", "ReconnectMenuMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

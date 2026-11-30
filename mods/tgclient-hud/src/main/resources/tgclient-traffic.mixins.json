@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "net.tgclient.client.analytics.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["PartnerListMixin", "PartnerConnectMixin", "PartnerJoinMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

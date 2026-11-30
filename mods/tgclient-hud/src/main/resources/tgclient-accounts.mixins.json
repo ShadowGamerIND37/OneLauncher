@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "net.tgclient.client.account.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MinecraftAccountMixin",
+    "RealmsAvailabilityAccessor",
+    "AccountSkinCacheMixin",
+    "SplashUserAccessor",
+    "MultiplayerAccountMixin",
+    "MultiplayerHeaderMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}
