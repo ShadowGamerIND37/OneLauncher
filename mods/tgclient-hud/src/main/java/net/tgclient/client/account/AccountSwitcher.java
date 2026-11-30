@@ -48,12 +48,7 @@ public final class AccountSwitcher extends AccountScreenBase {
                try {
                   LauncherAccounts connection = LauncherAccounts.fromEnvironment();
                   List<LauncherAccounts.Account> available = connection.list();
-                  final LauncherAccounts.Grant selectedF = selected;
-final AccountIdentity.Prepared pendingF = pending;
-final HudSession replacementF = replacement;
-final HudSession authenticatedF = authenticated;
-final String outcomeF = outcome;
-this.field_22787.execute(() -> {{{
+                  this.field_22787.execute(() -> {
                      if (!this.operations.isClosed()) {
                         this.broker = connection;
                         this.accounts = available;
@@ -128,29 +123,32 @@ this.field_22787.execute(() -> {{{
 
                      pending = identity.tgclient$prepareIdentity(selected);
                      replacement = HudSession.guest(selected.apiBaseUrl, UUID.fromString(selected.uuid));
-                     this.field_22787.execute(() -> {
-                        if (!this.operations.isClosed() && VersionAccountServices.currentScreen(this.field_22787) == this && identity.tgclient$isDisconnected() && selected.expiresAt > Instant.now().getEpochSecond()) {
+                     final LauncherAccounts.Grant selectedF = selected;
+final AccountIdentity.Prepared pendingF = pending;
+final HudSession replacementF = replacement;
+this.field_22787.execute(() -> {
+                        if (!this.operations.isClosed() && VersionAccountServices.currentScreen(this.field_22787) == this && identity.tgclient$isDisconnected() && selectedF.expiresAt > Instant.now().getEpochSecond()) {
                            try {
-                              AccountSwitchGuard.commit(identity.tgclient$isDisconnected(), VersionAccountServices.currentScreen(this.field_22787) == this, selected.expiresAt, () -> this.broker.installLocalIdentity(selected, () -> {
-                                    pending.commit();
-                                    TgClientCoreClient.replaceAccountSession(replacement);
+                              AccountSwitchGuard.commit(identity.tgclient$isDisconnected(), VersionAccountServices.currentScreen(this.field_22787) == this, selectedF.expiresAt, () -> this.broker.installLocalIdentity(selectedF, () -> {
+                                    pendingF.commit();
+                                    TgClientCoreClient.replaceAccountSession(replacementF);
                                  }));
                               this.status = "Switched — guest HUD; restoring cosmetics…";
                               this.identityInstalled = true;
                               this.method_41843();
-                              this.completeHud(selected, replacement);
+                              this.completeHud(selectedF, replacementF);
                            } catch (RuntimeException var9) {
-                              replacement.clear();
-                              this.cancel(selected);
+                              replacementF.clear();
+                              this.cancel(selectedF);
                               this.fail("Account installation failed — remain disconnected");
                            } finally {
-                              pending.close();
+                              pendingF.close();
                            }
 
                         } else {
-                           replacement.clear();
-                           pending.close();
-                           this.cancel(selected);
+                           replacementF.clear();
+                           pendingF.close();
+                           this.cancel(selectedF);
                            this.fail("Switch cancelled — stay disconnected and try again");
                         }
                      });
@@ -204,24 +202,26 @@ this.field_22787.execute(() -> {{{
          } catch (Exception var7) {
          }
 
-         this.field_22787.execute(() -> {
+         final HudSession authenticatedF = authenticated;
+final String outcomeF = outcome;
+this.field_22787.execute(() -> {
             if (!TgClientCoreClient.usesAccountSession(guest)) {
-               if (authenticated != null) {
-                  authenticated.clear();
+               if (authenticatedF != null) {
+                  authenticatedF.clear();
                }
 
             } else {
-               if (authenticated != null) {
-                  if (this.operations.isClosed() || VersionAccountServices.currentScreen(this.field_22787) != this || !((AccountIdentity)this.field_22787).tgclient$isDisconnected() || !authenticated.matchesAccount(this.field_22787.method_1548().method_44717())) {
-                     authenticated.clear();
+               if (authenticatedF != null) {
+                  if (this.operations.isClosed() || VersionAccountServices.currentScreen(this.field_22787) != this || !((AccountIdentity)this.field_22787).tgclient$isDisconnected() || !authenticatedF.matchesAccount(this.field_22787.method_1548().method_44717())) {
+                     authenticatedF.clear();
                      this.fail("Switched — cosmetics unavailable until disconnected");
                      return;
                   }
 
-                  TgClientCoreClient.replaceAccountSession(authenticated);
+                  TgClientCoreClient.replaceAccountSession(authenticatedF);
                }
 
-               this.fail(outcome);
+               this.fail(outcomeF);
             }
          });
       }, false);
