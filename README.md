@@ -73,7 +73,7 @@ yay -S tglauncher-bin        # or your AUR helper of choice
 
 ### Mods
 
-Optional TG mod jars live in [`dist/mods/`](dist/mods) (`TGPolyPlus`, `TGOneConfig`, `tgvanillahud`).
+Optional TG mod jars live in [`dist/mods/`](dist/mods) (`TGPolyPlus`, `TGOneConfig`, `tgvanillahud`, `tgclient-hud` — the rebranded TG Client HUD, built from `mods/tgclient-hud/`).
 The launcher does **not** install them on its own — drop them into your instance's mods folder
 (or use the in-app mod browser) if you want them.
 
