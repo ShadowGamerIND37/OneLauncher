@@ -57,7 +57,7 @@ jobs:
           echo "run ${{ github.run_id }} sha ${{ github.sha }}" > run.txt
           git add build.log run.txt
           git commit -qm "debug log run ${{ github.run_id }}" || true
-          git push origin HEAD:refs/heads/mod-debug
+          git push --force origin HEAD:refs/heads/mod-debug
 
       - name: Push jar to mod-drop branch
         shell: bash
