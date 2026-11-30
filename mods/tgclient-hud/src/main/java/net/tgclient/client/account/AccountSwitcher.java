@@ -10,6 +10,7 @@ import net.tgclient.client.TgClientCoreClient;
 import net.tgclient.core.account.AccountOperations;
 import net.tgclient.core.account.AccountSwitchGuard;
 import net.tgclient.core.account.LauncherAccounts;
+import net.tgclient.core.account.LocalAuthStore;
 import net.tgclient.core.session.HudSession;
 import net.minecraft.class_2561;
 import net.minecraft.class_310;
@@ -57,8 +58,24 @@ public final class AccountSwitcher extends AccountScreenBase {
                         this.method_41843();
                      }
                   });
-               } catch (Exception var3) {
-                  this.field_22787.execute(() -> this.fail("Account bridge unavailable — check the launcher"));
+               } catch (Exception bridgeMissing) {
+                  try {
+                     List<LauncherAccounts.Account> local = LocalAuthStore.listAccounts();
+                     this.field_22787.execute(() -> {
+                        if (!this.operations.isClosed()) {
+                           if (local.isEmpty()) {
+                              this.fail("No saved accounts found — sign in once via TG Launcher");
+                           } else {
+                              this.accounts = local;
+                              this.busy = false;
+                              this.status = "Choose a saved account (local launcher file)";
+                              this.method_41843();
+                           }
+                        }
+                     });
+                  } catch (Exception var3) {
+                     this.field_22787.execute(() -> this.fail("No saved accounts found — sign in once via TG Launcher"));
+                  }
                }
 
             }, false);
@@ -115,9 +132,12 @@ public final class AccountSwitcher extends AccountScreenBase {
                   LauncherAccounts.Grant selected = null;
 
                   try {
-                     selected = this.broker.select(account);
+                     selected = this.broker != null ? this.broker.select(account) : LocalAuthStore.grantFor(account);
                      if (this.operations.isClosed()) {
-                        this.broker.cancel(selected);
+                        if (this.broker != null) {
+                           this.broker.cancel(selected);
+                        }
+
                         return;
                      }
 
@@ -129,14 +149,26 @@ final HudSession replacementF = replacement;
 this.field_22787.execute(() -> {
                         if (!this.operations.isClosed() && VersionAccountServices.currentScreen(this.field_22787) == this && identity.tgclient$isDisconnected() && selectedF.expiresAt > Instant.now().getEpochSecond()) {
                            try {
-                              AccountSwitchGuard.commit(identity.tgclient$isDisconnected(), VersionAccountServices.currentScreen(this.field_22787) == this, selectedF.expiresAt, () -> this.broker.installLocalIdentity(selectedF, () -> {
+                              AccountSwitchGuard.commit(identity.tgclient$isDisconnected(), VersionAccountServices.currentScreen(this.field_22787) == this, selectedF.expiresAt, () -> {
+                                 if (this.broker != null) {
+                                    this.broker.installLocalIdentity(selectedF, () -> {
+                                       pendingF.commit();
+                                       TgClientCoreClient.replaceAccountSession(replacementF);
+                                    });
+                                 } else {
                                     pendingF.commit();
                                     TgClientCoreClient.replaceAccountSession(replacementF);
-                                 }));
-                              this.status = "Switched — guest HUD; restoring cosmetics…";
-                              this.identityInstalled = true;
-                              this.method_41843();
-                              this.completeHud(selectedF, replacementF);
+                                 }
+                              });
+                              if (this.broker != null) {
+                                 this.status = "Switched — guest HUD; restoring cosmetics…";
+                                 this.identityInstalled = true;
+                                 this.method_41843();
+                                 this.completeHud(selectedF, replacementF);
+                              } else {
+                                 this.identityInstalled = true;
+                                 this.fail("Switched to " + selectedF.username + " (local account file) — guest HUD, no backend");
+                              }
                            } catch (RuntimeException var9) {
                               replacementF.clear();
                               this.cancel(selectedF);
@@ -153,7 +185,7 @@ this.field_22787.execute(() -> {
                         }
                      });
                   } catch (LinkageError | Exception rejected) {
-                     if (selected != null) {
+                     if (selected != null && this.broker != null) {
                         this.cancel(selected);
                      }
 
@@ -177,6 +209,10 @@ this.field_22787.execute(() -> {
    }
 
    private void cancel(LauncherAccounts.Grant grant) {
+      if (this.broker == null) {
+         return;
+      }
+
       this.operations.submit(() -> {
          try {
             this.broker.cancel(grant);

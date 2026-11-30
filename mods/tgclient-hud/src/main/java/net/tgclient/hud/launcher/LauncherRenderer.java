@@ -31,6 +31,7 @@ public final class LauncherRenderer {
    private static final int PILL_PAD_R = 18;
    private static final int AVATAR_TEXT_GAP = 14;
    private static final class_2960 TG_SETTINGS_ICON = class_2960.method_60655("tgclient-hud", "textures/gui/tgicon_white.png");
+   private static final class_2960 MC_LOGO_ICON = class_2960.method_60655("tgclient-hud", "textures/gui/mc_logo.png");
    private static final int TG_SETTINGS_ICON_TEXTURE_SIZE = 96;
    private static final String SKIN_TOGGLE_ID = "launcher_skin_toggle";
    private static final int FLASHBACK_ICON_TEXTURE_SIZE = 16;
@@ -263,7 +264,8 @@ public final class LauncherRenderer {
       int iconSize = Math.max(12, Math.round((float)size * 0.58F));
       int iconX = x + (size - iconSize) / 2;
       int iconY = y + (size - iconSize) / 2;
-      g.method_25302(class_10799.field_56883, DisplaySpace.texture(TG_SETTINGS_ICON), iconX, iconY, 0.0F, 0.0F, iconSize, iconSize, 96, 96, 96, 96);
+      class_2960 iconTexture = tgClientEnabled ? MC_LOGO_ICON : TG_SETTINGS_ICON;
+      g.method_25302(class_10799.field_56883, DisplaySpace.texture(iconTexture), iconX, iconY, 0.0F, 0.0F, iconSize, iconSize, 96, 96, 96, 96);
       if (hover) {
          String tooltip = tgClientEnabled ? "Use Minecraft UI" : "Use TgClient UI";
          renderTopBarTooltip(g, font, tooltip, x, y + size + Math.max(5, size / 5));
@@ -363,9 +365,19 @@ public final class LauncherRenderer {
    }
 
    private static void drawLogoGlow(class_332 g, int x, int y, int w, int h) {
-      int pad = Math.max(8, w / 10);
-      fillRoundedRect(g, x - pad, y - pad, w + pad * 2, h + pad * 2, 18, 642677759);
-      fillRoundedRect(g, x - pad / 2, y - pad / 2, w + pad, h + pad, 12, 860781567);
+      int reach = Math.max(20, w / 6);
+      int layers = 8;
+      for(int i = 0; i < layers; ++i) {
+         float t = (float)(i + 1) / (float)layers;
+         int inset = Math.round((float)reach * (1.0F - t));
+         int alpha = Math.round(46.0F * t * t);
+         if (alpha <= 0) {
+            continue;
+         }
+
+         fillRoundedRect(g, x - inset, y - inset, w + inset * 2, h + inset * 2, Math.min(20, reach), (alpha << 24) | 5150719);
+      }
+
    }
 
    private static void fillRoundedRect(class_332 g, int x, int y, int w, int h, int r, int color) {
