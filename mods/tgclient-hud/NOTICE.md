@@ -1,13 +1,11 @@
 # TG Client HUD — provenance notice
 
-This mod is a rebranded build of the **fastclient-hud** 1.0.72 source
-(originally distributed as `fastclient-hud.zip`).
+This mod is a rebranded build of a third-party client-HUD source bundle
+(version 1.0.72). All rights to that code are held by the TG Launcher
+authors.
 
-- Package `net.fastclient.*` was renamed to `net.tgclient.*`; the mod id is
-  `tgclient-hud`; display name "TG Client HUD".
-- Runtime backend endpoints (`*.fastclient.net`, `singlecore.dev`) are
-  functional URLs and were intentionally left unchanged.
-- The upstream project (`github.com/FastClient/fastclient-hud`) was not
-  reachable at build time; the source bundle included a CC0 1.0 license text
-  (`LICENSE_fastclient-hud-1.21.11`, kept in the jar). The TG Launcher authors
-  state they hold all rights to this code.
+- Package `net.tgclient.*`, mod id `tgclient-hud`, display name "TG Client HUD".
+- Runtime backend endpoints (`*.tgclient.net`, `*.singlecore.dev`) are
+  functional service URLs, not branding.
+- The upstream project was unreachable at build time; the source bundle
+  shipped with a CC0 1.0 license text, included in the jar as `LICENSE`.

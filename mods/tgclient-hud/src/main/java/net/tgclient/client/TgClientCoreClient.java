@@ -34,7 +34,8 @@ import org.slf4j.LoggerFactory;
 public final class TgClientCoreClient implements ClientModInitializer {
    public static final String MOD_ID = "tgclientcore";
    public static final Logger LOGGER = LoggerFactory.getLogger("tgclientcore");
-   private static final String DEFAULT_BACKEND_URL = "https://api.fastclient.net";
+   // TG-operated backend endpoint (functional dependency)
+   private static final String DEFAULT_BACKEND_URL = "https://api.tgclient.net";
    private static final int EMOTE_KEY = 71;
    private static HttpProvider provider;
    private static PlayerCosmeticCache cache;
@@ -76,7 +77,7 @@ public final class TgClientCoreClient implements ClientModInitializer {
             }
          }
 
-         return "https://api.fastclient.net";
+         return "https://api.tgclient.net";
       }
    }
 

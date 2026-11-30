@@ -29,8 +29,8 @@ public final class StorefrontUrl {
          URI api = publicOrigin(apiBaseUrl);
          if ("https".equalsIgnoreCase(api.getScheme()) && (api.getPort() == -1 || api.getPort() == 443)) {
             String host = api.getHost().toLowerCase(Locale.ROOT);
-            if ("api.fastclient.net".equals(host)) {
-               return URI.create("https://fastclient.net/store");
+            if ("api.tgclient.net".equals(host)) {
+               return URI.create("https://tgclient.net/store");
             } else if ("api.staging.singlecore.dev".equals(host)) {
                return URI.create("https://staging.singlecore.dev/store");
             } else if ("api.singlecore.dev".equals(host)) {
