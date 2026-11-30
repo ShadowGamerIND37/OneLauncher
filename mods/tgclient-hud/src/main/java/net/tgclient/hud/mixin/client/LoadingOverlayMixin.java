@@ -14,6 +14,8 @@ import net.minecraft.class_1043;
 import net.minecraft.class_1060;
 import net.minecraft.class_10799;
 import net.minecraft.class_2960;
+import net.minecraft.class_310;
+import net.minecraft.class_327;
 import net.minecraft.class_332;
 import net.minecraft.class_4011;
 import net.minecraft.class_425;
@@ -101,16 +103,70 @@ public class LoadingOverlayMixin {
       cancellable = true
    )
    private void tgclient$draw(class_332 graphics, int left, int top, int right, int bottom, float alpha, CallbackInfo ci) {
-      int width = Math.max(30, Math.min(graphics.method_51421() * 3 / 10, graphics.method_51443() * 3 / 4));
+      int screenW = graphics.method_51421();
+      int screenH = graphics.method_51443();
+      int opacity = Math.max(0, Math.min(255, Math.round(alpha * 255.0F)));
+      drawBackgroundGradient(graphics, screenW, screenH, opacity);
+      int width = Math.max(30, Math.min(screenW * 3 / 10, screenH * 3 / 4));
       int height = Math.max(1, Math.round((float)width * 161.0F / 510.0F));
-      int x = (graphics.method_51421() - width) / 2;
-      int y = graphics.method_51443() / 2 - height * 3 / 4;
-      int opacity = Math.max(0, Math.min(255, Math.round(alpha * 255.0F))) << 24;
-      graphics.method_25293(class_10799.field_56883, TGCLIENT_LOGO, x, y, 0.0F, 0.0F, width, height, 510, 161, 510, 161, opacity | 16777215);
+      int x = (screenW - width) / 2;
+      int y = screenH / 2 - height * 3 / 4;
+      int glowPad = Math.max(10, width / 12);
+      int glowAlpha = Math.round((float)opacity * 0.35F);
+      fillRounded(graphics, x - glowPad, y - glowPad, width + glowPad * 2, height + glowPad * 2, Math.min(18, glowPad), (glowAlpha << 24) | 5150719);
+      fillRounded(graphics, x - glowPad / 2, y - glowPad / 2, width + glowPad, height + glowPad, Math.min(12, glowPad / 2), (Math.round((float)opacity * 0.5F) << 24) | 5150719);
+      graphics.method_25293(class_10799.field_56883, TGCLIENT_LOGO, x, y, 0.0F, 0.0F, width, height, 510, 161, 510, 161, (opacity << 24) | 16777215);
       int barY = y + height + Math.max(8, width / 9);
-      int barHeight = Math.max(2, width / 42);
+      int barHeight = Math.max(3, width / 42);
       float progress = this.tgclient$progress.update(this.field_17767.method_18229(), this.field_17767.method_18787(), System.nanoTime());
-      LoadingBar.draw((px, py, color) -> graphics.method_25294(px, py, px + 1, py + 1, color), x, barY, width, barHeight, progress, opacity >>> 24);
+      int barGlow = Math.round((float)opacity * 0.30F);
+      fillRounded(graphics, x - 3, barY - 3, width + 6, barHeight + 6, barHeight + 3, (barGlow << 24) | 5150719);
+      LoadingBar.draw((px, py, color) -> graphics.method_25294(px, py, px + 1, py + 1, color), x, barY, width, barHeight, progress, opacity, -14472906, -11633665, -7713281);
+      drawStatusText(graphics, x, barY + barHeight + Math.max(6, width / 40), width, progress, opacity);
       ci.cancel();
+   }
+
+   private static void drawBackgroundGradient(class_332 graphics, int screenW, int screenH, int opacity) {
+      int top = 724764;
+      int bot = 1383734;
+      for(int yy = 0; yy < screenH; ++yy) {
+         float t = screenH <= 1 ? 1.0F : (float)yy / (float)(screenH - 1);
+         int tr = top >> 16 & 255;
+         int tg = top >> 8 & 255;
+         int tb = top & 255;
+         int br = bot >> 16 & 255;
+         int bg = bot >> 8 & 255;
+         int bb = bot & 255;
+         int r = Math.round((float)tr + ((float)br - (float)tr) * t);
+         int g = Math.round((float)tg + ((float)bg - (float)tg) * t);
+         int b = Math.round((float)tb + ((float)bb - (float)tb) * t);
+         graphics.method_25294(0, yy, screenW, yy + 1, (opacity << 24) | r << 16 | g << 8 | b);
+      }
+
+   }
+
+   private static void fillRounded(class_332 g, int x, int y, int w, int h, int r, int color) {
+      if (r <= 0 || h < r * 2) {
+         g.method_25294(x, y, x + w, y + h, color);
+      } else {
+         for(int i = 0; i < r; ++i) {
+            int d = r - i;
+            int inset = Math.max(0, r - (int)Math.ceil(Math.sqrt((double)(r * r - d * d))));
+            g.method_25294(x + inset, y + i, x + w - inset, y + i + 1, color);
+            g.method_25294(x + inset, y + h - 1 - i, x + w - inset, y + h - i, color);
+         }
+
+         g.method_25294(x, y + r, x + w, y + h - r, color);
+      }
+   }
+
+   private static void drawStatusText(class_332 graphics, int x, int y, int width, float progress, int opacity) {
+      class_327 font = class_310.method_1551().field_1772;
+      if (font != null) {
+         String label = String.format(java.util.Locale.ROOT, "Loading\u2026 %.0f%%", (double)Math.max(0.0F, Math.min(1.0F, progress)) * 100.0F);
+         int tw = font.method_1727(label);
+         int color = (Math.round((float)opacity * 0.55F) << 24) | 9081768;
+         graphics.method_51433(font, label, x + (width - tw) / 2, y, color, false);
+      }
    }
 }

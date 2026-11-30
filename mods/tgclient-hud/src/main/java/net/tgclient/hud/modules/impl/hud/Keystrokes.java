@@ -18,7 +18,7 @@ public class Keystrokes extends Module {
    private final NumberSetting spacing = (NumberSetting)this.register(new NumberSetting("spacing", "Gap between keys", (double)2.0F, (double)0.0F, (double)10.0F, (double)1.0F));
    private final BooleanSetting showMouse = (BooleanSetting)this.register(new BooleanSetting("show_mouse", "Show mouse buttons", true));
    private final BooleanSetting showSpace = (BooleanSetting)this.register(new BooleanSetting("show_space", "Show spacebar", true));
-   private final ColorSetting pressedColor = (ColorSetting)this.register(new ColorSetting("pressed_color", "Pressed key background color", -1471970));
+   private final ColorSetting pressedColor = (ColorSetting)this.register(new ColorSetting("pressed_color", "Pressed key background color", -11633665));
 
    public Keystrokes() {
       super("Keystrokes", "Shows pressed keys visually", Category.HUD);

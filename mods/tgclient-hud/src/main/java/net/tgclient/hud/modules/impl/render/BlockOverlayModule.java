@@ -24,8 +24,8 @@ import net.minecraft.class_239.class_240;
 
 @Environment(EnvType.CLIENT)
 public class BlockOverlayModule extends Module {
-   private final ColorSetting overlayColor = (ColorSetting)this.register(new ColorSetting("color", "Overlay color", -1471970));
-   private final ColorSetting outlineColor = (ColorSetting)this.register(new ColorSetting("outline_color", "Outline color", -1471970));
+   private final ColorSetting overlayColor = (ColorSetting)this.register(new ColorSetting("color", "Overlay color", -11633665));
+   private final ColorSetting outlineColor = (ColorSetting)this.register(new ColorSetting("outline_color", "Outline color", -11633665));
    private final NumberSetting fillTransparency = (NumberSetting)this.register(new NumberSetting("fill_transparency", "Fill opacity: 0 is invisible and 255 is fully opaque", (double)48.0F, (double)0.0F, (double)255.0F, (double)1.0F));
    private final NumberSetting outlineTransparency = (NumberSetting)this.register(new NumberSetting("outline_transparency", "Border opacity: 0 is invisible and 255 is fully opaque", (double)220.0F, (double)0.0F, (double)255.0F, (double)1.0F));
    private final BooleanSetting showOutline = (BooleanSetting)this.register(new BooleanSetting("show_outline", "Show outline", true));

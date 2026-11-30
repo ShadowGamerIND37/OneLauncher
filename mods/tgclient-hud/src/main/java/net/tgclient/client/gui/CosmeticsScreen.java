@@ -36,7 +36,7 @@ public class CosmeticsScreen extends class_437 {
    private static final int ROW_HOVER = -14277082;
    private static final int TEXT = -1;
    private static final int MUTED = -6052957;
-   private static final int ACCENT = -1471970;
+   private static final int ACCENT = -11633665;
    private static final int GREEN = -11751570;
    private static final int HEADER_H = 32;
    private static final int MODE_H = 32;
@@ -147,7 +147,7 @@ public class CosmeticsScreen extends class_437 {
 
    private void renderModeButton(class_332 g, int mouseX, int mouseY, int[] rect, String label, boolean active) {
       boolean hover = in(rect, (double)mouseX, (double)mouseY);
-      g.method_25294(rect[0], rect[1], rect[0] + rect[2], rect[1] + rect[3], active ? -1471970 : (hover ? -14277082 : -15329770));
+      g.method_25294(rect[0], rect[1], rect[0] + rect[2], rect[1] + rect[3], active ? -11633665 : (hover ? -14277082 : -15329770));
       this.drawText(g, label, rect[0] + (rect[2] - this.field_22793.method_1727(label)) / 2, rect[1] + 7, !active && !hover ? -6052957 : -1);
    }
 
@@ -175,7 +175,7 @@ public class CosmeticsScreen extends class_437 {
             boolean hover = mouseX >= hitX && mouseX < hitX + hitW && mouseY >= y && mouseY < y + 24;
             if (sel) {
                g.method_25294(tx, y, tx + tabW[i], y + 24, -14277082);
-               g.method_25294(tx, y + 24 - 2, tx + tabW[i], y + 24, -1471970);
+               g.method_25294(tx, y + 24 - 2, tx + tabW[i], y + 24, -11633665);
             } else if (hover) {
                g.method_25294(tx, y, tx + tabW[i], y + 24, -15329770);
             }
@@ -202,7 +202,7 @@ public class CosmeticsScreen extends class_437 {
       int h = 18;
       g.method_25294(x, y, x + w, y + h, -15329770);
       if (this.searchFocused) {
-         this.drawOutline(g, x, y, w, h, -1471970);
+         this.drawOutline(g, x, y, w, h, -11633665);
       }
 
       boolean placeholder = this.searchText.isEmpty() && !this.searchFocused;
@@ -239,13 +239,13 @@ public class CosmeticsScreen extends class_437 {
                boolean active = this.mode == CosmeticsScreen.Mode.DRESS ? TgClientCoreClient.localEquip().isPreviewActive(cat.key(), e.entry().id()) : TgClientCoreClient.localEquip().isActive(cat.key(), e.entry().id());
                g.method_25294(x, ry, x + rowW, ry + 20, hover ? -14277082 : -15329770);
                if (active) {
-                  g.method_25294(x, ry, x + 2, ry + 20, this.mode == CosmeticsScreen.Mode.DRESS ? -1471970 : -11751570);
+                  g.method_25294(x, ry, x + 2, ry + 20, this.mode == CosmeticsScreen.Mode.DRESS ? -11633665 : -11751570);
                }
 
-               this.drawText(g, e.entry().label(), x + 10, ry + 6, !actionable ? -6052957 : (active ? (this.mode == CosmeticsScreen.Mode.DRESS ? -1471970 : -11751570) : -1));
+               this.drawText(g, e.entry().label(), x + 10, ry + 6, !actionable ? -6052957 : (active ? (this.mode == CosmeticsScreen.Mode.DRESS ? -11633665 : -11751570) : -1));
                String status = this.mode == CosmeticsScreen.Mode.DRESS ? (active ? "trying on" : (e.owned() ? "owned" : "preview")) : (active ? "equipped" : (TgClientCoreClient.canEquipOwn() ? "" : "sign in"));
                if (!status.isEmpty()) {
-                  this.drawText(g, status, x + rowW - 6 - this.field_22793.method_1727(status), ry + 6, active ? (this.mode == CosmeticsScreen.Mode.DRESS ? -1471970 : -11751570) : -6052957);
+                  this.drawText(g, status, x + rowW - 6 - this.field_22793.method_1727(status), ry + 6, active ? (this.mode == CosmeticsScreen.Mode.DRESS ? -11633665 : -11751570) : -6052957);
                }
 
                this.rowRects.add(new Object[]{x, ry, rowW, 20, e});

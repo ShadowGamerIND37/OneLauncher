@@ -57,7 +57,7 @@ public class ModuleCard {
       graphics.method_25294(this.x, this.y, this.x + this.width, this.y + this.height, cardColor);
       TgClientUI.outline(graphics, this.x, this.y, this.width, this.height, TgClientUI.blend(-13421773, 1717331565, this.hoverProgress));
       if (this.module.isEnabled()) {
-         graphics.method_25294(this.x + 1, this.y + 1, this.x + this.width - 1, this.y + 3, TgClientUI.withAlpha(-1471970, 210));
+         graphics.method_25294(this.x + 1, this.y + 1, this.x + this.width - 1, this.y + 3, TgClientUI.withAlpha(-11633665, 210));
       }
 
       this.drawTitle(graphics, mc);

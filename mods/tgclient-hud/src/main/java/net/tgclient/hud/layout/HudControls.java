@@ -4,7 +4,7 @@ public final class HudControls {
    public static final int SIZE = 20;
    public static final int GAP = 4;
    public static final int HANDLE_SIZE = 10;
-   public static final int SELECTION = -1471970;
+   public static final int SELECTION = -11633665;
 
    private HudControls() {
    }
@@ -48,7 +48,7 @@ public final class HudControls {
    public static void selectionHandles(SquarePanel.Fill renderer, int[] bounds) {
       for(int corner = 0; corner < 4; ++corner) {
          int[] handle = handle(bounds, corner);
-         renderer.rect(handle[0], handle[1], handle[2], handle[3], -1471970);
+         renderer.rect(handle[0], handle[1], handle[2], handle[3], -11633665);
       }
 
    }
@@ -58,7 +58,7 @@ public final class HudControls {
       int y = bounds[1];
       int w = bounds[2];
       int h = bounds[3];
-      int color = HudPanel.thinStroke(selected ? -1471970 : (hovered ? -1595307490 : 1440210144));
+      int color = HudPanel.thinStroke(selected ? -11633665 : (hovered ? -1595307490 : 1440210144));
       renderer.rect(x, y, w, 1, color);
       renderer.rect(x, y + h - 1, w, 1, color);
       renderer.rect(x, y + 1, 1, Math.max(0, h - 2), color);

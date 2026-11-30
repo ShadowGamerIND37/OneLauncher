@@ -191,7 +191,7 @@ public class HudEditorScreen extends class_437 {
       int toolbarY = 6;
       int currentHeight = (int)(28.0F + 38.0F * animVal);
       graphics.method_25294(toolbarX, toolbarY, toolbarX + toolbarWidth, toolbarY + currentHeight, Theme.withAlpha(-1341321971, 160));
-      graphics.method_25294(toolbarX, toolbarY, toolbarX + toolbarWidth, toolbarY + 1, Theme.withAlpha(-1471970, 120));
+      graphics.method_25294(toolbarX, toolbarY, toolbarX + toolbarWidth, toolbarY + 1, Theme.withAlpha(-11633665, 120));
       graphics.method_51433(this.field_22793, "HUD Editor", toolbarX + 8, toolbarY + 6, Theme.withAlpha(-1, 180), false);
       int var10000 = this.gridSize;
       String gridInfo = var10000 + "px";
@@ -239,7 +239,7 @@ public class HudEditorScreen extends class_437 {
          int panelHeight = 150;
          int currentWidth = (int)(160.0F * panelAnim);
          graphics.method_25294(panelX, panelY, panelX + currentWidth, panelY + panelHeight, Theme.withAlpha(-1341321971, 240));
-         graphics.method_25294(panelX, panelY, panelX + currentWidth, panelY + 2, -1471970);
+         graphics.method_25294(panelX, panelY, panelX + currentWidth, panelY + 2, -11633665);
          if (panelAnim > 0.5F) {
             String title = this.configTarget.module.getDisplayName();
             graphics.method_51433(this.field_22793, title, panelX + 8, panelY + 10, -1, true);
@@ -251,7 +251,7 @@ public class HudEditorScreen extends class_437 {
             actionY += 22;
             graphics.method_51433(this.field_22793, "↕ Center Vertical", panelX + 8, actionY, -2236963, false);
             actionY += 28;
-            graphics.method_51433(this.field_22793, "⚙ Full Settings...", panelX + 8, actionY, -1471970, false);
+            graphics.method_51433(this.field_22793, "⚙ Full Settings...", panelX + 8, actionY, -11633665, false);
          }
 
       }

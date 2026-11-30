@@ -66,8 +66,8 @@ public class KeybindButton extends UIComponent {
       TgClientUI.button(graphics, btnX, btnY, btnWidth, btnHeight, this.listening, this.hovered);
       if (this.listening) {
          int glowAlpha = (int)(40.0F * this.pulseProgress);
-         graphics.method_25294(btnX - 2, btnY - 2, btnX + btnWidth + 2, btnY, TgClientUI.withAlpha(-1471970, glowAlpha));
-         graphics.method_25294(btnX - 2, btnY + btnHeight, btnX + btnWidth + 2, btnY + btnHeight + 2, TgClientUI.withAlpha(-1471970, glowAlpha));
+         graphics.method_25294(btnX - 2, btnY - 2, btnX + btnWidth + 2, btnY, TgClientUI.withAlpha(-11633665, glowAlpha));
+         graphics.method_25294(btnX - 2, btnY + btnHeight, btnX + btnWidth + 2, btnY + btnHeight + 2, TgClientUI.withAlpha(-11633665, glowAlpha));
       }
 
       int textColor;
@@ -80,7 +80,7 @@ public class KeybindButton extends UIComponent {
          textColor = -9934744;
       } else {
          keyText = this.getKeyName();
-         textColor = -1471970;
+         textColor = -11633665;
       }
 
       keyText = this.fitText(mc, keyText, btnWidth - 12);

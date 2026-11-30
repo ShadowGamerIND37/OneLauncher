@@ -53,9 +53,9 @@ public final class LauncherRenderer {
    private static final float LAUNCHER_TEXT_SCALE = 2.0F;
    private static final int BUTTON_BG = -15329770;
    private static final int BUTTON_BORDER = -13421773;
-   private static final int BUTTON_HOVER_LEFT = -265935322;
+   private static final int BUTTON_HOVER_LEFT = -533046564;
    private static final int BUTTON_HOVER_RIGHT = -15329770;
-   private static final int BUTTON_HOVER_BORDER = 1308622847;
+   private static final int BUTTON_HOVER_BORDER = 1716419583;
    private static final int BUTTON_TEXT = -460552;
    private static final float MATERIAL_SYMBOL_VISUAL_Y_OFFSET = 2.0F;
    private static final float TOP_BAR_ICON_SCALE = 2.35F;
@@ -113,6 +113,7 @@ public final class LauncherRenderer {
       class_2960 logoId = DisplaySpace.texture(class_2960.method_60655("tgclient-hud", "textures/gui/title-tgclient-logo.png"));
       int logoW = buttonDrawW(108, s);
       int logoH = buttonDrawH(36, s);
+      drawLogoGlow(g, centerX - logoW / 2, centerY - buttonDrawH(95, s), logoW, logoH);
       g.method_25302(class_10799.field_56883, logoId, centerX - logoW / 2, centerY - buttonDrawH(95, s), 0.0F, 0.0F, logoW, logoH, 510, 161, 510, 161);
       int mainBtnW = buttonDrawW(120, s);
       int mainBtnH = buttonDrawH(23, s);
@@ -171,6 +172,7 @@ public final class LauncherRenderer {
       class_2960 logoId = DisplaySpace.texture(class_2960.method_60655("tgclient-hud", "textures/gui/title-tgclient-logo.png"));
       int logoW = buttonDrawW(108, s);
       int logoH = buttonDrawH(36, s);
+      drawLogoGlow(g, centerX - logoW / 2, centerY - buttonDrawH(99, s), logoW, logoH);
       g.method_25302(class_10799.field_56883, logoId, centerX - logoW / 2, centerY - buttonDrawH(99, s), 0.0F, 0.0F, logoW, logoH, 510, 161, 510, 161);
       int mainBtnW = buttonDrawW(120, s);
       int mainBtnH = buttonDrawH(23, s);
@@ -326,7 +328,7 @@ public final class LauncherRenderer {
       boolean hover = isHovered(bx, y, sq, sq, mouseX, mouseY);
       MenuIconButton.draw((rx, ry, w, h, c) -> TgClientUI.rect(g, rx, ry, w, h, c), bx, y, sq, hover, hover && class_310.method_1551().field_1729.method_1608());
       if ("chat".equals(name) && SocialNotifications.count() > 0) {
-         g.method_25294(bx + sq - 9, y + 3, bx + sq - 3, y + 9, -1471970);
+         g.method_25294(bx + sq - 9, y + 3, bx + sq - 3, y + 9, -11633665);
       }
 
       String symbol = (String)topBarSymbols.get(name);
@@ -355,6 +357,12 @@ public final class LauncherRenderer {
 
          return ci;
       }
+   }
+
+   private static void drawLogoGlow(class_332 g, int x, int y, int w, int h) {
+      int pad = Math.max(8, w / 10);
+      fillRoundedRect(g, x - pad, y - pad, w + pad * 2, h + pad * 2, 18, 642677759);
+      fillRoundedRect(g, x - pad / 2, y - pad / 2, w + pad, h + pad, 12, 860781567);
    }
 
    private static void fillRoundedRect(class_332 g, int x, int y, int w, int h, int r, int color) {
@@ -446,18 +454,18 @@ public final class LauncherRenderer {
       if (accentButton) {
          TgClientUI.primaryButton(g, x, y, w, h, hover);
       } else {
-         int radius = 0;
-         fillRoundedRect(g, x, y + Math.max(1, h / 30), w, h, radius, 939524096);
-         int border = hover ? 1308622847 : -13421773;
-         fillRoundedRect(g, x, y, w, h, radius, border);
+         int radius = Math.max(2, Math.min(Math.min(w, h) / 3, 14));
          int inset = Math.max(1, Math.round((float)h / 69.0F));
          int innerX = x + inset;
          int innerY = y + inset;
          int innerW = w - inset * 2;
          int innerH = h - inset * 2;
-         int innerRadius = 0;
+         int innerRadius = Math.max(1, radius - inset);
+         fillRoundedRect(g, x, y + Math.max(1, h / 30), w, h - Math.max(1, h / 30), radius, 939524096);
+         int border = hover ? 1716419583 : -13421773;
+         fillRoundedRect(g, x, y, w, h, radius, border);
          if (hover) {
-            fillRoundedHorizontalGradient(g, innerX, innerY, innerW, innerH, innerRadius, -265935322, -15329770);
+            fillRoundedHorizontalGradient(g, innerX, innerY, innerW, innerH, innerRadius, -533046564, -15329770);
          } else {
             fillRoundedRect(g, innerX, innerY, innerW, innerH, innerRadius, -15329770);
          }

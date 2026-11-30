@@ -98,7 +98,7 @@ public class Dropdown extends UIComponent {
                if (optY + optionHeight > optionsY && optY < optionsY + totalOptionsHeight) {
                   int optBgColor;
                   if (i == this.selectedIndex) {
-                     optBgColor = TgClientUI.withAlpha(-1471970, 60);
+                     optBgColor = TgClientUI.withAlpha(-11633665, 60);
                   } else if (i == this.hoveredOption) {
                      optBgColor = -265935322;
                   } else {
@@ -107,11 +107,11 @@ public class Dropdown extends UIComponent {
 
                   graphics.method_25294(dropX + 1, optY, dropX + dropWidth - 1, optY + optionHeight, optBgColor);
                   if (i == this.selectedIndex) {
-                     this.drawUiText(graphics, mc, "✓", dropX + 6, this.centeredTextY(mc, optY, optionHeight), -1471970);
+                     this.drawUiText(graphics, mc, "✓", dropX + 6, this.centeredTextY(mc, optY, optionHeight), -11633665);
                   }
 
                   int optTextX = dropX + (i == this.selectedIndex ? 18 : 8);
-                  int optTextColor = i == this.selectedIndex ? -1471970 : -723724;
+                  int optTextColor = i == this.selectedIndex ? -11633665 : -723724;
                   this.drawUiText(graphics, mc, this.fitText(mc, this.options[i], dropWidth - 28), optTextX, this.centeredTextY(mc, optY, optionHeight), optTextColor);
                }
             }

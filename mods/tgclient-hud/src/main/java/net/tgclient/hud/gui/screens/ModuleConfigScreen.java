@@ -299,7 +299,7 @@ public class ModuleConfigScreen extends class_437 {
       DisplaySpace.enableScissor(graphics, this.previewLayout.viewportX(), contentY, this.previewLayout.rowX() + this.previewLayout.rowWidth(), contentY + contentHeight);
 
       for(Map.Entry<String, Integer> section : this.sections.entrySet()) {
-         this.drawUiText(graphics, (String)section.getKey(), this.previewLayout.rowX() + 4, (Integer)section.getValue() - (int)this.scrollOffset + 4, -1471970);
+         this.drawUiText(graphics, (String)section.getKey(), this.previewLayout.rowX() + 4, (Integer)section.getValue() - (int)this.scrollOffset + 4, -11633665);
       }
 
       for(UIComponent component : this.components) {
@@ -313,7 +313,7 @@ public class ModuleConfigScreen extends class_437 {
                this.drawSettingRowBackground(graphics, component, adjustedY);
                component.render(graphics, pxMouseX, pxMouseY, delta);
                if (this.clientSettings() && this.components.indexOf(component) == ((ClientSettings)this.module).keyboardIndex()) {
-                  TgClientUI.outline(graphics, component.getX(), component.getY(), component.getWidth(), component.getHeight(), -1471970);
+                  TgClientUI.outline(graphics, component.getX(), component.getY(), component.getWidth(), component.getHeight(), -11633665);
                }
             }
 
@@ -442,7 +442,7 @@ public class ModuleConfigScreen extends class_437 {
             statusColor = this.module.isEnabled() ? -8658034 : -7303024;
          }
 
-         graphics.method_25294(x, y, x + w, y + 2, TgClientUI.withAlpha(this.module.isEnabled() ? -1471970 : -13421773, alpha));
+         graphics.method_25294(x, y, x + w, y + 2, TgClientUI.withAlpha(this.module.isEnabled() ? -11633665 : -13421773, alpha));
          int titleWidth = this.panelWidth < 720 ? w - 116 : this.previewLayout.previewButton[0] - x - 116;
          this.drawTitleText(graphics, this.fitBodyText(this.module.getDisplayName(), titleWidth), x + 100, y + 14, TgClientUI.withAlpha(-723724, alpha));
          this.drawUiText(graphics, status, x + 100, y + 39, TgClientUI.withAlpha(statusColor, alpha));

@@ -18,8 +18,8 @@ public class ComboCounter extends Module {
    private final BooleanSetting background = (BooleanSetting)this.register(new BooleanSetting("background", "Show background", true));
    private final BooleanSetting colorByCombo = (BooleanSetting)this.register(new BooleanSetting("color_by_combo", "Use colors for combo ranges", false));
    private final ColorSetting lowColor = (ColorSetting)this.register(new ColorSetting("low_color", "Color for low combos (1-4)", 255, 255, 255));
-   private final ColorSetting midColor = (ColorSetting)this.register(new ColorSetting("mid_color", "Color for medium combos (5-9)", -1471970));
-   private final ColorSetting highColor = (ColorSetting)this.register(new ColorSetting("high_color", "Color for high combos (10+)", -1471970));
+   private final ColorSetting midColor = (ColorSetting)this.register(new ColorSetting("mid_color", "Color for medium combos (5-9)", -11633665));
+   private final ColorSetting highColor = (ColorSetting)this.register(new ColorSetting("high_color", "Color for high combos (10+)", -11633665));
    private int combo = 0;
    private long lastHitTime = 0L;
    private float lastPlayerHealth = 20.0F;

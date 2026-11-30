@@ -54,7 +54,7 @@ public final class HudEditorSupport {
       if (this.input.selection.isSelecting() && this.input.selection.wasDragged()) {
          int[] rect = this.input.selection.rectangle();
          graphics.method_25294(rect[0], rect[1], rect[0] + rect[2], rect[1] + rect[3], 820611614);
-         TgClientUI.outline(graphics, rect[0], rect[1], rect[2], rect[3], -1471970);
+         TgClientUI.outline(graphics, rect[0], rect[1], rect[2], rect[3], -11633665);
       }
 
       this.input.help.render(new HudEditorHelp.Canvas() {
