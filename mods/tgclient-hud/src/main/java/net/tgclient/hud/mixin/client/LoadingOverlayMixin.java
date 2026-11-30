@@ -111,19 +111,30 @@ public class LoadingOverlayMixin {
       int height = Math.max(1, Math.round((float)width * 161.0F / 510.0F));
       int x = (screenW - width) / 2;
       int y = screenH / 2 - height * 3 / 4;
-      int glowPad = Math.max(10, width / 12);
-      int glowAlpha = Math.round((float)opacity * 0.35F);
-      fillRounded(graphics, x - glowPad, y - glowPad, width + glowPad * 2, height + glowPad * 2, Math.min(18, glowPad), (glowAlpha << 24) | 5150719);
-      fillRounded(graphics, x - glowPad / 2, y - glowPad / 2, width + glowPad, height + glowPad, Math.min(12, glowPad / 2), (Math.round((float)opacity * 0.5F) << 24) | 5150719);
+      drawSoftGlow(graphics, x, y, width, height, Math.max(24, width / 8), opacity, 5150719);
       graphics.method_25293(class_10799.field_56883, TGCLIENT_LOGO, x, y, 0.0F, 0.0F, width, height, 510, 161, 510, 161, (opacity << 24) | 16777215);
       int barY = y + height + Math.max(8, width / 9);
       int barHeight = Math.max(3, width / 42);
       float progress = this.tgclient$progress.update(this.field_17767.method_18229(), this.field_17767.method_18787(), System.nanoTime());
-      int barGlow = Math.round((float)opacity * 0.30F);
-      fillRounded(graphics, x - 3, barY - 3, width + 6, barHeight + 6, barHeight + 3, (barGlow << 24) | 5150719);
+      drawSoftGlow(graphics, x, barY, width, barHeight, Math.max(10, barHeight * 3), opacity, 5150719);
       LoadingBar.draw((px, py, color) -> graphics.method_25294(px, py, px + 1, py + 1, color), x, barY, width, barHeight, progress, opacity, -14472906, -11633665, -7713281);
       drawStatusText(graphics, x, barY + barHeight + Math.max(6, width / 40), width, progress, opacity);
       ci.cancel();
+   }
+
+   private static void drawSoftGlow(class_332 g, int x, int y, int w, int h, int reach, int opacity, int rgb) {
+      int layers = 10;
+      for(int i = 0; i < layers; ++i) {
+         float t = (float)(i + 1) / (float)layers;
+         int inset = Math.round((float)reach * (1.0F - t));
+         int alpha = Math.round((float)opacity * t * t / 9.0F);
+         if (alpha <= 0) {
+            continue;
+         }
+
+         fillRounded(g, x - inset, y - inset, w + inset * 2, h + inset * 2, Math.min(24, reach), (alpha << 24) | rgb);
+      }
+
    }
 
    private static void drawBackgroundGradient(class_332 graphics, int screenW, int screenH, int opacity) {
