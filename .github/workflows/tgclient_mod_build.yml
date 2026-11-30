@@ -49,7 +49,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p /tmp/moddrop
-          find mods/tgclient-hud/build/libs -maxdepth 1 -name '*.jar' ! -name '*sources*' ! -name '*javadoc*' -exec cp {} /tmp/moddrop/ \\
+          find mods/tgclient-hud/build/libs -maxdepth 1 -name '*.jar' ! -name '*sources*' ! -name '*javadoc*' -exec cp {} /tmp/moddrop/ \
           ls -la /tmp/moddrop
           git checkout --orphan mod-drop
           git rm -rf --cached . -q
