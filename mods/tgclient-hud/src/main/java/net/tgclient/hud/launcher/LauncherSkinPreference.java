@@ -15,32 +15,32 @@ import net.tgclient.hud.input.ClientPreferences;
 
 @Environment(EnvType.CLIENT)
 public final class LauncherSkinPreference {
-   private static final String CONFIG_KEY = "fastClientSkinEnabled";
+   private static final String CONFIG_KEY = "tgClientSkinEnabled";
    private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("tg-client-hud").resolve("launcher.json");
    private static final Gson GSON = (new GsonBuilder()).setPrettyPrinting().create();
    private static boolean loaded;
-   private static boolean fastClientSkinEnabled = true;
+   private static boolean tgClientSkinEnabled = true;
 
    private LauncherSkinPreference() {
    }
 
    public static synchronized boolean isTgClientSkinEnabled() {
       load();
-      return fastClientSkinEnabled;
+      return tgClientSkinEnabled;
    }
 
    public static synchronized boolean toggle() {
       load();
-      fastClientSkinEnabled = !fastClientSkinEnabled;
+      tgClientSkinEnabled = !tgClientSkinEnabled;
       save();
-      return fastClientSkinEnabled;
+      return tgClientSkinEnabled;
    }
 
    public static synchronized boolean togglePause() {
       load();
-      fastClientSkinEnabled = ClientPreferences.togglePauseTheme(fastClientSkinEnabled);
+      tgClientSkinEnabled = ClientPreferences.togglePauseTheme(tgClientSkinEnabled);
       save();
-      return fastClientSkinEnabled;
+      return tgClientSkinEnabled;
    }
 
    private static void load() {
@@ -49,12 +49,12 @@ public final class LauncherSkinPreference {
          if (Files.exists(CONFIG_PATH, new LinkOption[0])) {
             try {
                JsonObject root = JsonParser.parseString(Files.readString(CONFIG_PATH)).getAsJsonObject();
-               if (root.has("fastClientSkinEnabled") && root.get("fastClientSkinEnabled").isJsonPrimitive()) {
-                  fastClientSkinEnabled = root.get("fastClientSkinEnabled").getAsBoolean();
+               if (root.has("tgClientSkinEnabled") && root.get("tgClientSkinEnabled").isJsonPrimitive()) {
+                  tgClientSkinEnabled = root.get("tgClientSkinEnabled").getAsBoolean();
                }
             } catch (Exception e) {
                TgClientHUDClient.LOGGER.warn("Failed to load launcher skin preference; using TgClient skin", e);
-               fastClientSkinEnabled = true;
+               tgClientSkinEnabled = true;
             }
 
          }
@@ -63,7 +63,7 @@ public final class LauncherSkinPreference {
 
    private static void save() {
       JsonObject root = new JsonObject();
-      root.addProperty("fastClientSkinEnabled", fastClientSkinEnabled);
+      root.addProperty("tgClientSkinEnabled", tgClientSkinEnabled);
 
       try {
          Files.createDirectories(CONFIG_PATH.getParent());

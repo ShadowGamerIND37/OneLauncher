@@ -106,8 +106,8 @@ public final class ClientPreferences {
       return flag("alignment_guides", true);
    }
 
-   public static boolean togglePauseTheme(boolean fastClientEnabled) {
-      boolean enabled = !fastClientEnabled || flag("vanilla_pause_menu", false);
+   public static boolean togglePauseTheme(boolean tgClientEnabled) {
+      boolean enabled = !tgClientEnabled || flag("vanilla_pause_menu", false);
       set("vanilla_pause_menu", !enabled);
       save();
       return enabled;

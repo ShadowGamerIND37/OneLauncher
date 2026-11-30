@@ -46,6 +46,3 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
 }
 
-jar {
-    from("LICENSE_fastclient-hud-1.21.11") { rename { "LICENSE_fastclient-hud" } }
-}

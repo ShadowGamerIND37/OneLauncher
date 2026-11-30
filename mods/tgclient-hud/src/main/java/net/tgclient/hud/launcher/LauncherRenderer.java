@@ -254,16 +254,16 @@ public final class LauncherRenderer {
       int x = bounds[0];
       int y = bounds[1];
       int size = bounds[2];
-      boolean fastClientEnabled = LauncherSkinPreference.isTgClientSkinEnabled();
+      boolean tgClientEnabled = LauncherSkinPreference.isTgClientSkinEnabled();
       boolean hover = isHovered(x, y, size, size, mouseX, mouseY);
       reg("launcher_skin_toggle", x, y, size, size);
-      renderButtonSurface(g, x, y, size, size, hover, fastClientEnabled);
+      renderButtonSurface(g, x, y, size, size, hover, tgClientEnabled);
       int iconSize = Math.max(12, Math.round((float)size * 0.58F));
       int iconX = x + (size - iconSize) / 2;
       int iconY = y + (size - iconSize) / 2;
       g.method_25302(class_10799.field_56883, DisplaySpace.texture(FAST_SETTINGS_ICON), iconX, iconY, 0.0F, 0.0F, iconSize, iconSize, 96, 96, 96, 96);
       if (hover) {
-         String tooltip = fastClientEnabled ? "Use Minecraft UI" : "Use TgClient UI";
+         String tooltip = tgClientEnabled ? "Use Minecraft UI" : "Use TgClient UI";
          renderTopBarTooltip(g, font, tooltip, x, y + size + Math.max(5, size / 5));
       }
 

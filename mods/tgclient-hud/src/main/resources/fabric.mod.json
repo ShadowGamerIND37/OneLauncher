@@ -3,7 +3,7 @@
   "id": "tgclient-hud",
   "version": "1.0.72",
   "name": "TG Client HUD",
-  "description": "TG Client HUD - customizable HUD modules and visual enhancements (derived from fastclient-hud; rights held by the TG Launcher authors).",
+  "description": "TG Client HUD - customizable HUD modules and visual enhancements.",
   "authors": [
     "TG"
   ],
