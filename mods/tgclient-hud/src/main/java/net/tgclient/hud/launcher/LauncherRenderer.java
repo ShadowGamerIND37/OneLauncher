@@ -162,12 +162,8 @@ public final class LauncherRenderer {
       regions.clear();
       float s = launcherScale(screenW, screenH);
       float chrome = chromeScale(s);
-      g.method_25294(0, 0, screenW, screenH, -788529152);
-      int artH = (int)((float)screenH * 0.72F);
-      int artW = Math.round((float)artH * 0.8866213F);
-      int artX = -Math.round((float)artW * 0.3F);
-      int artY = screenH - Math.round((float)artH * 0.82F);
-      g.method_25302(class_10799.field_56883, DisplaySpace.texture(class_2960.method_60655("tgclient-hud", "textures/gui/title/25.png")), artX, artY, 0.0F, 0.0F, artW, artH, 2737, 3087, 2737, 3087);
+      g.method_25294(0, 0, screenW, screenH, -1375731712);
+      drawMenuBackdrop(g, screenW, screenH);
       int centerX = screenW / 2;
       int centerY = screenH / 2;
       class_2960 logoId = DisplaySpace.texture(class_2960.method_60655("tgclient-hud", "textures/gui/title-tgclient-logo.png"));
@@ -179,7 +175,7 @@ public final class LauncherRenderer {
       int mainBtnH = buttonDrawH(23, s);
       int mainSpacing = buttonDrawH(25, s);
       int btnX = centerX - mainBtnW / 2;
-      int startY = centerY - buttonDrawH(58, s);
+      int startY = centerY - buttonDrawH(52, s);
       pauseTextBtn(g, font, "pause_backtogame", "Back to Game", "\ue5c4", false, btnX, startY, mainBtnW, mainBtnH, mouseX, mouseY);
       pauseTextBtn(g, font, "pause_tgclient_settings", "Fast Settings", "\ue566", false, btnX, startY + mainSpacing, mainBtnW, mainBtnH, mouseX, mouseY);
       pauseTextBtn(g, font, "pause_store", "Store", "\uea12", true, btnX, startY + mainSpacing * 2, mainBtnW, mainBtnH, mouseX, mouseY);
@@ -268,7 +264,7 @@ public final class LauncherRenderer {
       g.method_25302(class_10799.field_56883, DisplaySpace.texture(iconTexture), iconX, iconY, 0.0F, 0.0F, iconSize, iconSize, 96, 96, 96, 96);
       if (hover) {
          String tooltip = tgClientEnabled ? "Use Minecraft UI" : "Use TgClient UI";
-         renderTopBarTooltip(g, font, tooltip, x, y + size + Math.max(5, size / 5));
+         renderTopBarTooltip(g, font, tooltip, x + size / 2, y + size + Math.max(5, size / 5));
       }
 
    }
@@ -365,17 +361,44 @@ public final class LauncherRenderer {
    }
 
    private static void drawLogoGlow(class_332 g, int x, int y, int w, int h) {
-      int reach = Math.max(20, w / 6);
-      int layers = 14;
+      int reachX = Math.max(18, w / 3);
+      int reachY = Math.max(14, h / 2);
+      int layers = 16;
       for(int i = 0; i < layers; ++i) {
          float t = (float)(i + 1) / (float)layers;
-         int inset = Math.round((float)reach * (1.0F - t));
-         int alpha = Math.round(40.0F * t * t);
+         int insetX = Math.round((float)reachX * (1.0F - t));
+         int insetY = Math.round((float)reachY * (1.0F - t));
+         int alpha = Math.round(58.0F * t * t);
          if (alpha <= 0) {
             continue;
          }
 
-         fillRoundedRect(g, x - inset, y - inset, w + inset * 2, h + inset * 2, Math.min(19, reach), (alpha << 24) | 5150719);
+         int rx = x - insetX;
+         int ry = y - insetY;
+         int rw = w + insetX * 2;
+         int rh = h + insetY * 2;
+         int r = Math.min(Math.min(rw, rh) / 2, 19);
+         fillRoundedRect(g, rx, ry, rw, rh, r, (alpha << 24) | 5150719);
+      }
+
+   }
+
+   private static void drawMenuBackdrop(class_332 g, int screenW, int screenH) {
+      int centerX = screenW / 2;
+      int centerY = screenH / 2;
+      int reach = Math.max(screenW, screenH) / 2;
+      for(int dy = -reach; dy < reach; dy += 2) {
+         double nx = (double)dy / (double)reach;
+         if (nx <= -1.0 || nx >= 1.0) {
+            continue;
+         }
+
+         double half = Math.sqrt(1.0 - nx * nx) * (double)reach * 1.15;
+         float fade = 1.0F - Math.abs((float)nx);
+         int alpha = Math.round(26.0F * fade * fade);
+         if (alpha > 0) {
+            g.method_25294(centerX - (int)half, centerY + dy, (int)(half * 2.0), 2, (alpha << 24) | 5150719);
+         }
       }
 
    }
