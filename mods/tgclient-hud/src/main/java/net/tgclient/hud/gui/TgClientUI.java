@@ -94,8 +94,8 @@ public final class TgClientUI {
       if (primary) {
          primaryButton(graphics, x, y, w, h, hovered);
       } else {
-         rect(graphics, x, y, w, h, hovered ? -265935322 : -434760170);
-         outline(graphics, x, y, w, h, hovered ? 1308622847 : -13421773);
+         roundedRect(graphics, x, y, w, h, 4, hovered ? -265935322 : -434760170);
+         roundedOutline(graphics, x, y, w, h, 4, hovered ? 1716419583 : -13421773);
       }
 
    }

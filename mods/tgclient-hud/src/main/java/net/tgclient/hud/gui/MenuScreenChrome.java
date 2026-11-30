@@ -19,8 +19,10 @@ import net.minecraft.class_332;
 @Environment(EnvType.CLIENT)
 public final class MenuScreenChrome {
    public static void panel(class_332 graphics, int x, int y, int w, int h, int alpha) {
-      TgClientUI.rect(graphics, x, y, w, h, TgClientUI.withAlpha(-234025715, alpha * 242 / 255));
-      TgClientUI.outline(graphics, x, y, w, h, TgClientUI.withAlpha(-13421773, alpha));
+      int shadow = TgClientUI.withAlpha(0, alpha * 90 / 255);
+      TgClientUI.roundedRect(graphics, x + 3, y + 5, w, h, 10, shadow);
+      TgClientUI.roundedRect(graphics, x, y, w, h, 10, TgClientUI.withAlpha(-234025715, alpha * 242 / 255));
+      TgClientUI.roundedOutline(graphics, x, y, w, h, 10, TgClientUI.withAlpha(-13421773, alpha));
    }
 
    public static void pushSocial(class_332 graphics) {

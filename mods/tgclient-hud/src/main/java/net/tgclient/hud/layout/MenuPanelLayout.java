@@ -38,12 +38,20 @@ public final class MenuPanelLayout {
          Objects.requireNonNull(fill);
          Theme.primaryButton(fill::rect, x, y, w, h, hovered);
       } else {
-         fill.rect(x, y, w, h, hovered ? -265935322 : -434760170);
-         int border = hovered ? 1308622847 : -13421773;
-         fill.rect(x, y, w, 1, border);
-         fill.rect(x, y + h - 1, w, 1, border);
-         fill.rect(x, y + 1, 1, h - 2, border);
-         fill.rect(x + w - 1, y + 1, 1, h - 2, border);
+         int r = Math.max(0, Math.min(4, Math.min(w, h) / 2));
+         fill.rect(x + r, y, w - r * 2, h, hovered ? -265935322 : -434760170);
+         fill.rect(x, y + r, w, h - r * 2, hovered ? -265935322 : -434760170);
+         int border = hovered ? 1716419583 : -13421773;
+         for(int i = 0; i < r; ++i) {
+            int dx = r - i;
+            fill.rect(x + dx, y + i, w - dx * 2, 1, border);
+            fill.rect(x + dx, y + h - 1 - i, w - dx * 2, 1, border);
+         }
+
+         fill.rect(x + r, y, w - r * 2, 1, border);
+         fill.rect(x + r, y + h - 1, w - r * 2, 1, border);
+         fill.rect(x, y + r, 1, h - r * 2, border);
+         fill.rect(x + w - 1, y + r, 1, h - r * 2, border);
       }
    }
 
