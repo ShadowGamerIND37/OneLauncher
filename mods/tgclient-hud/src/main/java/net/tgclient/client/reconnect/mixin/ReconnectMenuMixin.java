@@ -21,7 +21,7 @@ public class ReconnectMenuMixin {
       at = {@At("HEAD")}
    )
    private void tgclient$forgetServer(CallbackInfo unusedCi) {
-      if (this instanceof class_442 || this instanceof class_500 || this instanceof class_526 || this instanceof class_4905) {
+      if ((Object)this instanceof class_442 || (Object)this instanceof class_500 || (Object)this instanceof class_526 || (Object)this instanceof class_4905) {
          ReconnectTarget.clear();
       }
 

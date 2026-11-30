@@ -296,8 +296,8 @@ public final class LauncherAccounts implements SocialModel.Transport {
                      error.write(buffer, 0, count);
                   }
 
-                  JsonObject body = (JsonObject)GSON.fromJson(new String(error.toByteArray(), StandardCharsets.UTF_8), JsonObject.class);
-                  if (body != null && "SOCIAL_CAPABILITY_EXPIRED".equals(SocialModel.text(body, "code"))) {
+                  JsonObject bodyErr = (JsonObject)GSON.fromJson(new String(error.toByteArray(), StandardCharsets.UTF_8), JsonObject.class);
+                  if (bodyErr != null && "SOCIAL_CAPABILITY_EXPIRED".equals(SocialModel.text(bodyErr, "code"))) {
                      throw new SocialSessionExpired();
                   }
                } catch (Throwable var29) {

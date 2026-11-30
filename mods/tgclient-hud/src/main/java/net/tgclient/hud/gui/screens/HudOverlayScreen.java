@@ -554,7 +554,7 @@ public class HudOverlayScreen extends class_437 {
                   this.configPanelOpen = false;
                }
 
-               for(DraggableModule dm : new ArrayList(this.draggables)) {
+               for(DraggableModule dm : new ArrayList<DraggableModule>(this.draggables)) {
                   if (this.hasSettings(dm) && this.isSettingsActionHovered(dm, (int)mouseX, (int)mouseY)) {
                      this.selected = dm;
                      class_310.method_1551().method_1507(new ModuleConfigScreen(dm.module, this));
