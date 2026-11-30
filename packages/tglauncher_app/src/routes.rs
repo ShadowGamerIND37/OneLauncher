@@ -24,7 +24,7 @@ use crate::view::{
         },
     },
     onboarding::{
-        OnboardingAccount, OnboardingBundlePicker, OnboardingBundles, OnboardingLanguage, OnboardingLocation,
+        OnboardingAccount, OnboardingBundles, OnboardingLanguage, OnboardingLocation,
         OnboardingMigration, OnboardingPreferences, OnboardingSummary, OnboardingTerms,
         OnboardingWelcome,
     },
@@ -54,8 +54,6 @@ pub enum Route {
             OnboardingAccount {},
             #[route("/onboarding/preferences")]
             OnboardingPreferences {},
-            #[route("/onboarding/bundle-picker")]
-            OnboardingBundlePicker {},
             #[route("/onboarding/bundles")]
             OnboardingBundles {},
             #[route("/onboarding/summary")]
@@ -151,9 +149,6 @@ impl Route {
             Route::OnboardingLanguage { .. } => t("tglauncher.routes.onboarding_language"),
             Route::OnboardingAccount { .. } => t("tglauncher.routes.onboarding_account"),
             Route::OnboardingPreferences { .. } => t("tglauncher.routes.onboarding_preferences"),
-            Route::OnboardingBundlePicker { .. } => {
-                t("tglauncher.routes.onboarding_bundle_picker")
-            }
             Route::OnboardingBundles { .. } => t("tglauncher.routes.onboarding_bundles"),
             Route::OnboardingSummary { .. } => t("tglauncher.routes.onboarding_summary"),
             Route::Home { .. } => t("tglauncher.routes.home"),

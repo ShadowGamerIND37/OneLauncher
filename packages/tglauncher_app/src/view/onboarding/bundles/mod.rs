@@ -187,7 +187,7 @@ impl Component for OnboardingBundles {
                     ),
             ))
             .child(onboarding_nav(
-                Some(Route::OnboardingBundlePicker {}),
+                Some(Route::OnboardingAccount {}),
                 Route::OnboardingPreferences {},
                 bundles_loaded,
             ))
