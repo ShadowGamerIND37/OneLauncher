@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin({class_437.class})
 public class ReconnectMenuMixin {
    @Inject(
-      method = {"method_25423", "init(Lnet/minecraft/client/Minecraft;II)V"},
+      method = {"method_25423", "<init>(Lnet/minecraft/class_310;II)V"},
       at = {@At("HEAD")}
    )
    private void tgclient$forgetServer(CallbackInfo unusedCi) {

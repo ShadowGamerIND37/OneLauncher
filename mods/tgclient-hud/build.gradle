@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.11-SNAPSHOT'
+    id 'fabric-loom' version '1.12-SNAPSHOT'
 }
 
 version = project.mod_version
@@ -16,19 +16,13 @@ repositories {
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    // The sources are written against intermediary names (class_*, method_*),
-    // so compile against intermediary directly.
+    // Sources are written against intermediary names (class_*, method_*).
     mappings "net.fabricmc:intermediary:${project.intermediary_version}"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     // Plain library (not modImplementation): with intermediary-only mappings,
     // loom's mod-javadoc processor would reject fabric-api's named javadoc.
     // The API is provided at runtime by the user's installation, not bundled.
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-}
-
-loom {
-    // no named mappings: the jar is already intermediary
-    runConfigs.all { it.vmArgs.remove('-Dfabric.debug.loadLate=true') }
 }
 
 processResources {
