@@ -66,11 +66,13 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/moddrop
+          find mods/tgclient-hud/build/libs -maxdepth 1 -name '*.jar' ! -name '*sources*' ! -name '*javadoc*' -exec cp {} /tmp/moddrop/ \
           git checkout --orphan mod-drop
           git rm -rf --cached . -q
-          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name drop -exec rm -rf {} +
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           mkdir -p drop
-          cp mods/tgclient-hud/build/libs/tgclient-hud-*.jar drop/ || cp mods/tgclient-hud/build/libs/*.jar drop/
+          cp /tmp/moddrop/*.jar drop/
           ls -la drop
           git add drop
           git commit -m "mod drop: TG Client HUD jar from ${{ github.sha }}"
