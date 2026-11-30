@@ -49,7 +49,7 @@ public final class CosmeticPreviewPlayer extends class_745 {
                ArrayList<class_2378<?>> values = new ArrayList();
                class_2378 var10000 = class_7923.field_41167;
                Objects.requireNonNull(values);
-               var10000.forEach(values::add);
+               var10000.forEach((v) -> values.add((class_2378<?>)v));
                values.add(copy(lookup, class_7924.field_42534));
                values.add(copy(lookup, class_7924.field_41236));
                values.add(copy(lookup, class_7924.field_41241));
@@ -65,7 +65,7 @@ public final class CosmeticPreviewPlayer extends class_745 {
       }
 
       if (registries.isDone() && !registries.isCompletedExceptionally()) {
-         class_5455.class_6890 access = (class_5455.class_6890)registries.getNow((Object)null);
+         class_5455.class_6890 access = (class_5455.class_6890)registries.getNow(null);
          GameProfile profile = client.field_1724 == null ? new GameProfile(client.method_1548().method_44717(), client.method_1548().method_1676()) : client.field_1724.method_7334();
          CompletableFuture<?> request = client.field_1724 == null ? ((CosmeticProfileAccess)client).tgclient$cosmeticProfile() : null;
          return new CosmeticPreviewPlayer(CosmeticPreviewLevel.create(client, access, profile), profile, request);
@@ -85,7 +85,7 @@ public final class CosmeticPreviewPlayer extends class_745 {
       if (this.profileRequest != null && !this.profileApplied && this.profileRequest.isDone()) {
          this.profileApplied = true;
          if (!this.profileRequest.isCompletedExceptionally() && !this.profileRequest.isCancelled()) {
-            GameProfile full = CosmeticPreviewLevel.profile(this.profileRequest.getNow((Object)null));
+            GameProfile full = CosmeticPreviewLevel.profile(this.profileRequest.getNow(null));
             if (full != null) {
                this.info = new class_640(full, false);
             }

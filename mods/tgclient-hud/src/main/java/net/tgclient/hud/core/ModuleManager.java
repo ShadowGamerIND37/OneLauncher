@@ -247,7 +247,7 @@ public class ModuleManager {
          HudRect current = new HudRect(module.getHudX(), module.getHudY(), width, height);
          boolean safelyOnScreen = current.x >= margin && current.y >= contentTop && current.right() <= screenWidth - margin && current.bottom() <= screenHeight - margin;
          if (safelyOnScreen) {
-            Stream var10000 = occupied.stream();
+            Stream<HudRect> var10000 = occupied.stream();
             Objects.requireNonNull(current);
             if (var10000.noneMatch(current::intersects)) {
                return;
@@ -261,7 +261,7 @@ public class ModuleManager {
          for(int y = contentTop; y <= maxY; y += scanStep) {
             for(int x = margin; x <= maxX; x += scanStep) {
                HudRect candidate = new HudRect(x, y, width, height);
-               Stream var24 = occupied.stream();
+               Stream<HudRect> var24 = occupied.stream();
                Objects.requireNonNull(candidate);
                long overlap = var24.mapToLong(candidate::overlapArea).sum();
                if (overlap == 0L) {
@@ -688,7 +688,7 @@ public class ModuleManager {
          }
       }
 
-      setting.setValue(value);
+      ((Setting)setting).setValue(value);
    }
 
    @Environment(EnvType.CLIENT)

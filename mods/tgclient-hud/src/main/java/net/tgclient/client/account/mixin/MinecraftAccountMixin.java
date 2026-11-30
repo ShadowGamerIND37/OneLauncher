@@ -67,12 +67,12 @@ public abstract class MinecraftAccountMixin implements AccountIdentity {
    private class_2535 field_1746;
 
    public boolean tgclient$isDisconnected() {
-      class_310 client = (class_310)this;
+      class_310 client = (class_310)(Object)this;
       return client.field_1687 == null && client.field_1724 == null && client.method_1562() == null && !client.method_1496() && this.field_1746 == null;
    }
 
    public AccountIdentity.Prepared tgclient$prepareIdentity(LauncherAccounts.Grant grant) throws Exception {
-      class_310 client = (class_310)this;
+      class_310 client = (class_310)(Object)this;
       PreparedAccount prepared = VersionAccountServices.prepare(client, grant);
 
       UserApiService.UserProperties properties;

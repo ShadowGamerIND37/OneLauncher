@@ -130,11 +130,12 @@ public class CosmeticLayer extends class_3887<class_10055, class_591> {
       vc.method_56824(pose, x, 0.0F, z).method_1336(255, 255, 255, 255).method_22913(u, v).method_22922(class_4608.field_21444).method_60803(light).method_60831(pose, 0.0F, normalY, 0.0F);
    }
 
-   public void submit(class_4587 poseStack, class_11659 collector, int packedLight, class_10055 state, float yRot, float xRot) {
+   @Override
+   public void method_4199(class_4587 poseStack, class_11659 collector, int packedLight, class_10055 state, float yRot, float xRot) {
       if (!state.field_53333 && TgClientCoreClient.isCosmeticsEnabled()) {
          PlayerCosmetics cosmetics = ((CosmeticsStateHolder)state).tgclientcore$getCosmetics();
          if (cosmetics != null) {
-            class_591 model = (class_591)this.method_17165();
+            class_591 model = (class_591)(Object)this.method_17165();
             class_310 mc = class_310.method_1551();
             boolean fullDetail = ((CosmeticsStateHolder)state).tgclientcore$isPreview() || mc.field_1724 != null && state.field_53528 == mc.field_1724.method_5628();
             boolean smallDetails = CosmeticDetail.smallDetails(state.field_53332, mc.method_22683().method_4506(), (double)(Integer)mc.field_1690.method_41808().method_41753(), fullDetail);
@@ -305,7 +306,7 @@ public class CosmeticLayer extends class_3887<class_10055, class_591> {
    private void submitAuraModel(class_4587 poseStack, class_11659 collector, int packedLight, AuraCosmetic aura, float age) {
       String id = "aura/" + aura.id();
       Map<String, BonePose> groupPose = clipPose(id, aura.animationJson(), age);
-      this.submitCosmetic(poseStack, collector, packedLight, id, aura.modelJson(), aura.texture(), aura.flags(), ((class_591)this.method_17165()).field_3391, aura.offsetX(), -restOrigin(Attach.BODY).y() / 16.0F + aura.offsetY(), aura.offsetZ(), false, 1.0F, (Quaternionf)null, 1.0F, false, 0.0F, groupPose);
+      this.submitCosmetic(poseStack, collector, packedLight, id, aura.modelJson(), aura.texture(), aura.flags(), ((class_591)(Object)this.method_17165()).field_3391, aura.offsetX(), -restOrigin(Attach.BODY).y() / 16.0F + aura.offsetY(), aura.offsetZ(), false, 1.0F, (Quaternionf)null, 1.0F, false, 0.0F, groupPose);
    }
 
    private void submitAuraRing(class_4587 poseStack, class_11659 collector, int packedLight, AuraCosmetic aura, float age) {

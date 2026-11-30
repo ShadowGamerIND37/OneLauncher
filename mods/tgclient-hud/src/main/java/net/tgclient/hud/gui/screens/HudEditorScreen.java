@@ -110,7 +110,7 @@ public class HudEditorScreen extends class_437 {
       mouseX = DisplaySpace.mouseX((double)mouseX);
       mouseY = DisplaySpace.mouseY((double)mouseY);
       DisplaySpace.push(graphics);
-      this.selected = (DraggableModule)this.draggables.stream().filter((dmx) -> dmx.module == this.editor.primary()).findFirst().orElse((Object)null);
+      this.selected = (DraggableModule)this.draggables.stream().filter((dmx) -> dmx.module == this.editor.primary()).findFirst().orElse(null);
 
       try {
          if (this.dragging == null) {
@@ -450,7 +450,7 @@ public class HudEditorScreen extends class_437 {
       if (this.editor.input.release(button)) {
          HudPosition target = this.editor.input.takeContextTarget();
          if (target != null) {
-            this.configTarget = (DraggableModule)this.draggables.stream().filter((dm) -> dm.module == target).findFirst().orElse((Object)null);
+            this.configTarget = (DraggableModule)this.draggables.stream().filter((dm) -> dm.module == target).findFirst().orElse(null);
             this.configPanelOpen = this.configTarget != null;
             this.configPanelAnimation.animateTo(this.configPanelOpen ? 1.0F : 0.0F);
          }

@@ -89,7 +89,7 @@ public final class LocalCosmetics {
       }
 
       String animationRef = var10000;
-      model = modelRef != null && !modelRef.isBlank() ? p.assetText(modelRef) : null;
+      String model = modelRef != null && !modelRef.isBlank() ? p.assetText(modelRef) : null;
       byte[] texture = textureRef != null && !textureRef.isBlank() ? p.assetBytes(textureRef) : null;
       String animation = animationRef != null && !animationRef.isBlank() ? p.assetText(animationRef) : null;
       if ((modelRef == null || modelRef.isBlank() || model != null) && (textureRef == null || textureRef.isBlank() || texture != null) && (animationRef == null || animationRef.isBlank() || animation != null)) {

@@ -56,7 +56,7 @@ public abstract class AvatarRendererMixin extends class_922<class_11890, class_1
          state.field_53328 = preview.animationAge();
       }
 
-      PlayerCosmetics cosmetics = (PlayerCosmetics)TgClientCoreClient.cache().get(entity.method_5667(), entity.method_5477().getString()).orElse((Object)null);
+      PlayerCosmetics cosmetics = (PlayerCosmetics)TgClientCoreClient.cache().get(entity.method_5667(), entity.method_5477().getString()).orElse(null);
       class_310 mc = class_310.method_1551();
       if (entity instanceof CosmeticPreviewPlayer || mc.field_1724 != null && entity.method_5667().equals(mc.field_1724.method_5667())) {
          TgClientCoreClient.localEquip().syncFromBackend(cosmetics);

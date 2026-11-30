@@ -110,7 +110,7 @@ public final class ReadableHudLayout {
       }
 
       float ratio = viewportScale(width, height);
-      left = Math.round(((float)width - 1920.0F * ratio) / 2.0F);
+      int left = Math.round(((float)width - 1920.0F * ratio) / 2.0F);
 
       for(int i = 0; i < 4; ++i) {
          rect[i] = Math.max(1, Math.round((float)rect[i] * ratio));

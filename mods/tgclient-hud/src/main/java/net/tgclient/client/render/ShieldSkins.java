@@ -43,7 +43,7 @@ public final class ShieldSkins {
    }
 
    private static @Nullable PlayerCosmetics cosmeticsFor(class_1657 player) {
-      PlayerCosmetics cosmetics = (PlayerCosmetics)TgClientCoreClient.cache().get(player.method_5667(), player.method_5477().getString()).orElse((Object)null);
+      PlayerCosmetics cosmetics = (PlayerCosmetics)TgClientCoreClient.cache().get(player.method_5667(), player.method_5477().getString()).orElse(null);
       class_310 mc = class_310.method_1551();
       if (!(player instanceof CosmeticPreviewPlayer) && (mc.field_1724 == null || !player.method_5667().equals(mc.field_1724.method_5667()))) {
          return cosmetics;

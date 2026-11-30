@@ -337,8 +337,8 @@ public final class LauncherAccounts implements SocialModel.Transport {
                         error.write(buffer, 0, count);
                      }
 
-                     JsonObject body = (JsonObject)GSON.fromJson(new String(error.toByteArray(), StandardCharsets.UTF_8), JsonObject.class);
-                     throw new AccountRequestFailure(accountFailureMessage(SocialModel.text(body, "code")));
+                     JsonObject body2 = (JsonObject)GSON.fromJson(new String(error.toByteArray(), StandardCharsets.UTF_8), JsonObject.class);
+                     throw new AccountRequestFailure(accountFailureMessage(SocialModel.text(body2, "code")));
                   } catch (Throwable var27) {
                      if (input != null) {
                         try {

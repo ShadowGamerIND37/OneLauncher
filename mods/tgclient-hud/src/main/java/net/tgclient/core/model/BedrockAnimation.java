@@ -50,14 +50,14 @@ public final class BedrockAnimation {
    }
 
    public static BedrockAnimation get(String cosmeticId, String json) {
-      return json != null && !json.isBlank() ? (BedrockAnimation)((Optional)CACHE.computeIfAbsent(cosmeticId + "#" + json.hashCode(), (key) -> Optional.ofNullable(parse(json)))).orElse((Object)null) : null;
+      return json != null && !json.isBlank() ? (BedrockAnimation)((Optional)CACHE.computeIfAbsent(cosmeticId + "#" + json.hashCode(), (key) -> Optional.ofNullable(parse(json)))).orElse(null) : null;
    }
 
    public static BedrockAnimation get(String cosmeticId, String json, String clipName) {
       if (json != null && !json.isBlank()) {
          String requested = normalizeClipName(clipName);
          String key = cosmeticId + "#" + json.hashCode() + "#" + requested;
-         return (BedrockAnimation)((Optional)CACHE.computeIfAbsent(key, (ignored) -> Optional.ofNullable(parse(json, requested)))).orElse((Object)null);
+         return (BedrockAnimation)((Optional)CACHE.computeIfAbsent(key, (ignored) -> Optional.ofNullable(parse(json, requested)))).orElse(null);
       } else {
          return null;
       }

@@ -246,7 +246,7 @@ public final class TgClientCoreClient implements ClientModInitializer {
             boolean down = GameplayInput.isKeyDown(71);
             if (down && !emoteKeyWasDown && client.field_1724 != null && client.field_1729.method_1613()) {
                UUID self = client.field_1724.method_5667();
-               PlayerCosmetics cosmetics = (PlayerCosmetics)cache.get(self, client.field_1724.method_5477().getString()).orElse((Object)null);
+               PlayerCosmetics cosmetics = (PlayerCosmetics)cache.get(self, client.field_1724.method_5477().getString()).orElse(null);
                if (cosmetics != null && !cosmetics.emotes().isEmpty()) {
                   EmoteCosmetic emote = (EmoteCosmetic)cosmetics.emotes().get(0);
                   EmoteManager.start(self, emote.id(), emote.animationJson());

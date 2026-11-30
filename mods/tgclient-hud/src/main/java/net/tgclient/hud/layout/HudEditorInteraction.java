@@ -48,7 +48,7 @@ public final class HudEditorInteraction {
       } else if (button != 0) {
          return false;
       } else {
-         for(HudPosition module : (List)this.modules.get()) {
+         for(HudPosition module : (List<HudPosition>)this.modules.get()) {
             if (this.selection.contains(module)) {
                int corner = HudControls.cornerAt(module.getHudBounds(), x, y);
                if (corner >= 0) {
@@ -180,7 +180,7 @@ public final class HudEditorInteraction {
       if (primary != null && HudControls.contains(primary.getHudBounds(), x, y)) {
          return primary;
       } else {
-         for(HudPosition module : (List)this.modules.get()) {
+         for(HudPosition module : (List<HudPosition>)this.modules.get()) {
             if (this.selection.contains(module) && HudControls.contains(module.getHudBounds(), x, y)) {
                return module;
             }

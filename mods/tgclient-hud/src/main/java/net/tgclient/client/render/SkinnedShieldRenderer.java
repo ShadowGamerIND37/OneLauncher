@@ -57,7 +57,8 @@ public final class SkinnedShieldRenderer implements class_10515<class_9323> {
       return periodMs <= 0L ? 0.0F : (float)(System.nanoTime() / 1000000L % periodMs) / 50.0F;
    }
 
-   public void submit(class_9323 data, class_811 displayContext, class_4587 poseStack, class_11659 collector, int light, int overlay, boolean hasFoil, int outlineColor) {
+   @Override
+   public void method_65694(class_9323 data, class_811 displayContext, class_4587 poseStack, class_11659 collector, int light, int overlay, boolean hasFoil, int outlineColor) {
       CosmeticModel model = this.skin.model();
       if (model == null) {
          poseStack.method_22903();
@@ -68,6 +69,11 @@ public final class SkinnedShieldRenderer implements class_10515<class_9323> {
          Map<String, BonePose> groupPose = this.skin.clip() == null ? null : BonePose.ofDegrees(this.skin.clip().pose(loopedTick(this.skin.clip().duration())));
          collector.method_73483(poseStack, class_12249.method_76000(this.skin.texture()), (pose, vertexConsumer) -> model.render(pose, vertexConsumer, light, groupPose));
       }
+   }
+
+   @Override
+   public class_9323 method_65695(class_1799 stack) {
+      return class_9323.field_49584;
    }
 
    public void method_72175(Consumer<Vector3fc> consumer) {

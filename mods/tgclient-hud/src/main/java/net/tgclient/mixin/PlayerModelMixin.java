@@ -35,7 +35,7 @@ public abstract class PlayerModelMixin {
    private void tgclientcore$applyEmotePose(class_10055 state, CallbackInfo ci) {
       Map<String, float[]> pose = ((CosmeticsStateHolder)state).tgclientcore$getEmotePose();
       if (pose != null) {
-         class_591 self = (class_591)this;
+         class_591 self = (class_591)(Object)this;
 
          for(Map.Entry<String, float[]> entry : pose.entrySet()) {
             float[] rot = (float[])entry.getValue();

@@ -86,7 +86,7 @@ public class ParticleEngineMixin {
                      tgclient_isSpawningExtra.set(true);
 
                      try {
-                        class_702 engine = (class_702)this;
+                        class_702 engine = (class_702)(Object)this;
 
                         for(int i = 0; i < extraCount; ++i) {
                            double offsetX = (tgclient_random.nextDouble() - (double)0.5F) * 0.3;

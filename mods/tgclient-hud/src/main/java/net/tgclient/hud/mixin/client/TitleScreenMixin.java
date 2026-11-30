@@ -121,7 +121,7 @@ public class TitleScreenMixin {
             cir.setReturnValue(true);
          } else if (!LauncherSkinPreference.isTgClientSkinEnabled()) {
             if (LauncherRenderer.isDiscordClicked(DisplaySpace.width(), DisplaySpace.height(), mouseX, mouseY)) {
-               class_407.method_60866((class_437)this, "https://discord.gg/RGzATq3v7J", true);
+               class_407.method_60866((class_437)(Object)this, "https://discord.gg/RGzATq3v7J", true);
                cir.setReturnValue(true);
             }
 
@@ -130,7 +130,7 @@ public class TitleScreenMixin {
             if (clicked == null) {
                cir.setReturnValue(true);
             } else {
-               class_437 self = (class_437)this;
+               class_437 self = (class_437)(Object)this;
                switch (clicked) {
                   case "profile":
                   case "skins":

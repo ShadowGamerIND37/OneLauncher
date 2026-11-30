@@ -109,11 +109,11 @@ abstract class AccountScreenBase extends class_437 {
    }
 
    protected class_4185 accountButton(class_2561 label, class_4185.class_4241 action, int x, int y, int w, int h) {
-      return (class_4185)this.method_37063(new AccountButton(this, x, y, w, h, label, action));
+      return (class_4185)(Object)this.method_37063(new AccountButton(this, x, y, w, h, label, action));
    }
 
    protected class_4185 navigationButton(class_2561 label, class_4185.class_4241 action, int x, int y, int w, int h) {
-      return (class_4185)this.method_25429(new AccountButton(this, x, y, w, h, label, action));
+      return (class_4185)(Object)this.method_25429(new AccountButton(this, x, y, w, h, label, action));
    }
 
    void paintButton(class_332 graphics, class_4185 button, int mouseX, int mouseY) {

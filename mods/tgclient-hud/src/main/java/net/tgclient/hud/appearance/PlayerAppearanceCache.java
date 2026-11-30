@@ -184,7 +184,7 @@ public final class PlayerAppearanceCache<T> implements AutoCloseable {
    }
 
    private CompletableFuture<Registered<T>> register(Candidate candidate, String key) {
-      return candidate.outcome != PlayerAppearanceCache.Outcome.SUCCESS ? CompletableFuture.completedFuture(new Registered(candidate, (Object)null)) : this.registrar.register(candidate.kind, key, candidate.file, candidate.url).thenApply((texture) -> new Registered(candidate, texture));
+      return candidate.outcome != PlayerAppearanceCache.Outcome.SUCCESS ? CompletableFuture.completedFuture(new Registered(candidate, null)) : this.registrar.register(candidate.kind, key, candidate.file, candidate.url).thenApply((texture) -> new Registered(candidate, texture));
    }
 
    private void completeSkin(Entry<T> entry, Registered<T> registered, Throwable error, long requestGeneration) {
@@ -695,7 +695,7 @@ public final class PlayerAppearanceCache<T> implements AutoCloseable {
 
    public static record Appearance<T>(T skin, boolean slim, T cape, String skinUrl) {
       private static <T> Appearance<T> empty() {
-         return new Appearance<T>((Object)null, false, (Object)null, (String)null);
+         return new Appearance<T>(null, false, null, (String)null);
       }
    }
 

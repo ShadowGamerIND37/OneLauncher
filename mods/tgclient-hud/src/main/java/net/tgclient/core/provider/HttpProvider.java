@@ -97,12 +97,12 @@ public final class HttpProvider implements CosmeticProvider {
       if (this.cosmeticsEnabled != enabled) {
          this.cosmeticsEnabled = enabled;
          ++this.assetEpoch;
-         this.resolved.values().forEach((future) -> future.complete((Object)null));
+         this.resolved.values().forEach((future) -> future.complete(null));
          this.resolved.clear();
          this.resolvedWeights.clear();
          this.assetCache.forEach((key, future) -> {
             if (!future.isDone() && this.assetCache.remove(key, future)) {
-               future.complete((Object)null);
+               future.complete(null);
             }
 
          });
@@ -162,7 +162,7 @@ public final class HttpProvider implements CosmeticProvider {
                      }
                   }
 
-                  String newEtag = (String)response.headers().firstValue("etag").orElse((Object)null);
+                  String newEtag = (String)response.headers().firstValue("etag").orElse(null);
                   return new CosmeticProvider.AppearanceSnapshot(false, newEtag, results, dto.refreshAfterSeconds());
                } else {
                   return null;
@@ -339,7 +339,7 @@ public final class HttpProvider implements CosmeticProvider {
                      for(String ref : refs) {
                         byte[] bytes = !this.closed && epoch == this.assetEpoch && this.cosmeticsEnabled ? this.fetchBytes(ref) : null;
                         if (bytes == null) {
-                           result.complete((Object)null);
+                           result.complete(null);
                            var38 = false;
                            break label579;
                         }
@@ -358,13 +358,13 @@ public final class HttpProvider implements CosmeticProvider {
                      var38 = false;
                      break label580;
                   } catch (RuntimeException var44) {
-                     result.complete((Object)null);
+                     result.complete(null);
                      var38 = false;
                   } finally {
                      if (var38) {
                         this.resolutionEpoch.remove();
                         synchronized(this) {
-                           if (result.getNow((Object)null) == null && this.resolved.remove(dto, result)) {
+                           if (result.getNow(null) == null && this.resolved.remove(dto, result)) {
                               this.resolvedWeights.remove(dto);
                            }
 
@@ -397,7 +397,7 @@ public final class HttpProvider implements CosmeticProvider {
 
                   this.resolutionEpoch.remove();
                   synchronized(this) {
-                     if (result.getNow((Object)null) == null && this.resolved.remove(dto, result)) {
+                     if (result.getNow(null) == null && this.resolved.remove(dto, result)) {
                         this.resolvedWeights.remove(dto);
                      }
 
@@ -430,7 +430,7 @@ public final class HttpProvider implements CosmeticProvider {
 
                this.resolutionEpoch.remove();
                synchronized(this) {
-                  if (result.getNow((Object)null) == null && this.resolved.remove(dto, result)) {
+                  if (result.getNow(null) == null && this.resolved.remove(dto, result)) {
                      this.resolvedWeights.remove(dto);
                   }
 
@@ -463,7 +463,7 @@ public final class HttpProvider implements CosmeticProvider {
 
             this.resolutionEpoch.remove();
             synchronized(this) {
-               if (result.getNow((Object)null) == null && this.resolved.remove(dto, result)) {
+               if (result.getNow(null) == null && this.resolved.remove(dto, result)) {
                   this.resolvedWeights.remove(dto);
                }
 
@@ -494,14 +494,14 @@ public final class HttpProvider implements CosmeticProvider {
          });
          return result;
       } else {
-         return CompletableFuture.completedFuture((Object)null);
+         return CompletableFuture.completedFuture(null);
       }
    }
 
    public synchronized void close() {
       this.closed = true;
       this.cancelAssetRequests();
-      this.resolved.values().forEach((future) -> future.complete((Object)null));
+      this.resolved.values().forEach((future) -> future.complete(null));
       this.resolved.clear();
       this.resolvedWeights.clear();
       this.assetTexts.clear();
@@ -834,7 +834,7 @@ public final class HttpProvider implements CosmeticProvider {
                      this.assetRetryAfter.remove(key);
                      this.trimAssetMemory(key);
                   } else {
-                     created.complete((Object)null);
+                     created.complete(null);
                      this.assetCache.remove(key, created);
                   }
                }
@@ -849,7 +849,7 @@ public final class HttpProvider implements CosmeticProvider {
                      this.assetRetryAfter.put(key, System.nanoTime() + TimeUnit.SECONDS.toNanos(30L));
                   }
 
-                  created.complete((Object)null);
+                  created.complete(null);
                   this.assetCache.remove(key, created);
                }
             }
@@ -1082,7 +1082,7 @@ public final class HttpProvider implements CosmeticProvider {
       long bytes = 0L;
 
       for(CompletableFuture<byte[]> future : this.assetCache.values()) {
-         byte[] value = (byte[])future.getNow((Object)null);
+         byte[] value = (byte[])future.getNow(null);
          if (value != null) {
             bytes += (long)value.length;
          }
@@ -1096,7 +1096,7 @@ public final class HttpProvider implements CosmeticProvider {
 
             if (!((String)entry.getKey()).equals(currentUrl) && ((CompletableFuture)entry.getValue()).isDone() && this.assetCache.remove(entry.getKey(), entry.getValue())) {
                --excess;
-               byte[] value = (byte[])((CompletableFuture)entry.getValue()).getNow((Object)null);
+               byte[] value = (byte[])((CompletableFuture)entry.getValue()).getNow(null);
                if (value != null) {
                   bytes -= (long)value.length;
                }

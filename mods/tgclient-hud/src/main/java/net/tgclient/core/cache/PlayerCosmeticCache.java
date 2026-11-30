@@ -166,7 +166,7 @@ public final class PlayerCosmeticCache {
             } else {
                long expectedCacheEpoch = this.cacheEpoch.get();
                long cutoff = this.clock.millis() - 2000L;
-               List<UUID> nearby = this.lastAccess.entrySet().stream().filter((entry) -> (Long)entry.getValue() >= cutoff).sorted(Entry.comparingByValue().reversed()).limit(64L).map(Map.Entry::getKey).sorted().toList();
+               List<UUID> nearby = this.lastAccess.entrySet().stream().filter((entry) -> (Long)entry.getValue() >= cutoff).sorted(Map.Entry.<UUID, Long>comparingByValue().reversed()).limit(64L).map(Map.Entry::getKey).sorted().toList();
                if (nearby.isEmpty()) {
                   etag = null;
                   interest = List.of();
@@ -316,7 +316,7 @@ public final class PlayerCosmeticCache {
                   try {
                      future = descriptor.prepareCosmetics();
                      if (future == null) {
-                        future = CompletableFuture.completedFuture((Object)null);
+                        future = CompletableFuture.completedFuture(null);
                      }
                   } catch (RuntimeException failure) {
                      future = CompletableFuture.failedFuture(failure);

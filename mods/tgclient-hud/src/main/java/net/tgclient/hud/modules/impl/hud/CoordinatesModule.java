@@ -155,7 +155,8 @@ public class CoordinatesModule extends Module {
          return "Unknown";
       } else {
          String var10000;
-         switch (mc.field_1687.method_27983().method_29177().method_12832()) {
+         String dimension = mc.field_1687.method_27983().method_29177().method_12832();
+         switch (dimension) {
             case "overworld" -> var10000 = "Overworld";
             case "the_nether" -> var10000 = "Nether";
             case "the_end" -> var10000 = "End";

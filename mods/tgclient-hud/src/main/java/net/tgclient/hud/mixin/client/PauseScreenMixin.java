@@ -42,7 +42,7 @@ public class PauseScreenMixin {
    )
    private void onInit(CallbackInfo ci) {
       if (this.showsMenu()) {
-         class_433 screen = (class_433)this;
+         class_433 screen = (class_433)(Object)this;
          ScreenMouseEvents.allowMouseClick(screen).register((ScreenMouseEvents.AllowMouseClick)(ignored, event) -> !this.handlePauseClick(event.comp_4798(), event.comp_4799(), event.method_74245()));
          if (LauncherSkinPreference.isTgClientSkinEnabled() && !ClientPreferences.flag("vanilla_pause_menu", false)) {
             ci.cancel();
@@ -106,7 +106,7 @@ public class PauseScreenMixin {
             if (clicked == null) {
                return true;
             } else {
-               class_437 self = (class_437)this;
+               class_437 self = (class_437)(Object)this;
                switch (clicked) {
                   case "joindiscord1":
                      class_407.method_60866(self, "https://discord.gg/RGzATq3v7J", true);
@@ -178,7 +178,7 @@ public class PauseScreenMixin {
                return true;
             }
          } else if (LauncherRenderer.isDiscordClicked(DisplaySpace.width(), DisplaySpace.height(), pxMouseX, pxMouseY)) {
-            class_407.method_60866((class_437)this, "https://discord.gg/RGzATq3v7J", true);
+            class_407.method_60866((class_437)(Object)this, "https://discord.gg/RGzATq3v7J", true);
             return true;
          } else {
             return false;
@@ -222,6 +222,6 @@ public class PauseScreenMixin {
    }
 
    private boolean showsMenu() {
-      return ((class_433)this).method_53558();
+      return ((class_433)(Object)this).method_53558();
    }
 }

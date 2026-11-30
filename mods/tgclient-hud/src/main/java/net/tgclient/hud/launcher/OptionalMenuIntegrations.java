@@ -160,7 +160,7 @@ public final class OptionalMenuIntegrations {
          return openInstalledMods(parent, 0);
       } else {
          try {
-            Object result = modMenuCreateScreenMethod.invoke((Object)null, parent);
+            Object result = modMenuCreateScreenMethod.invoke(null, parent);
             if (result instanceof class_437) {
                class_437 screen = (class_437)result;
                class_310.method_1551().method_1507(screen);
@@ -200,7 +200,7 @@ public final class OptionalMenuIntegrations {
       } else {
          try {
             class_310 minecraft = class_310.method_1551();
-            List<String> incompatibleMods = (List)flashbackIncompatibleModsMethod.invoke((Object)null);
+            List<String> incompatibleMods = (List)flashbackIncompatibleModsMethod.invoke(null);
             if (!minecraft.method_74187() && incompatibleMods != null && !incompatibleMods.isEmpty()) {
                String mods = String.join(", ", incompatibleMods);
                class_2561 description = class_2561.method_43471("flashback.incompatible_with_viewing_description").method_10852(class_2561.method_43470(mods).method_27692(class_124.field_1061));
@@ -229,10 +229,10 @@ public final class OptionalMenuIntegrations {
          return OptionalMenuIntegrations.FlashbackRecordingState.HIDDEN;
       } else {
          try {
-            if ((Boolean)flashbackIsInReplayMethod.invoke((Object)null)) {
+            if ((Boolean)flashbackIsInReplayMethod.invoke(null)) {
                return OptionalMenuIntegrations.FlashbackRecordingState.HIDDEN;
             } else {
-               Object recorder = flashbackRecorderField.get((Object)null);
+               Object recorder = flashbackRecorderField.get(null);
                if (recorder == null) {
                   return OptionalMenuIntegrations.FlashbackRecordingState.READY;
                } else {
@@ -303,7 +303,7 @@ public final class OptionalMenuIntegrations {
          return false;
       } else {
          try {
-            method.invoke((Object)null, arguments);
+            method.invoke(null, arguments);
             return true;
          } catch (Throwable error) {
             disableFlashbackRecording("performing a recording action failed", error);

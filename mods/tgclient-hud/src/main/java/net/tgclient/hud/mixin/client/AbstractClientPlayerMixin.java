@@ -23,7 +23,7 @@ public abstract class AbstractClientPlayerMixin {
    )
    private void tgclient$resolveAppearance(CallbackInfoReturnable<class_8685> callback) {
       if (TgClientSkinsModule.isActive()) {
-         class_742 player = (class_742)this;
+         class_742 player = (class_742)(Object)this;
          if (player != class_310.method_1551().field_1724 || TgClientCoreClient.canRenderOwnAppearance()) {
             callback.setReturnValue(PlayerAppearanceService.getInstance().resolve((class_8685)callback.getReturnValue(), player.method_5667(), player.method_7334().name()));
          }

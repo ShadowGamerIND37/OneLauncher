@@ -8,7 +8,7 @@ import java.util.Locale;
 public final class TpsTracker {
    public static final TpsTracker SERVER = new TpsTracker();
    public static final long STALE_NANOS = 10000000000L;
-   private WeakReference<Object> connection = new WeakReference((Object)null);
+   private WeakReference<Object> connection = new WeakReference(null);
    private long ticks;
    private long received;
    private double estimate = Double.NaN;

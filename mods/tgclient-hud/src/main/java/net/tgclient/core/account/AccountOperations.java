@@ -38,7 +38,7 @@ public final class AccountOperations implements AutoCloseable {
                   work.run();
                }
 
-               result.complete((Object)null);
+               result.complete(null);
             } catch (Throwable failure) {
                result.completeExceptionally(failure);
             } finally {
