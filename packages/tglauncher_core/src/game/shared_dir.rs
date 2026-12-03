@@ -3897,7 +3897,7 @@ mod tests {
 
     #[cfg(unix)]
     #[tokio::test]
-    async fn a_copy_of_a_linked_shared_pack_is_dropped() {
+    async fn a_copy_the_shared_folder_already_plays_is_left_alone() {
         let root = polyio::testing::ScratchDir::new("adopt_linked_copy");
         let (own, global) = (root.path().join("own"), root.path().join("global"));
         polyio::create_dir_all(own.join("resourcepacks"))
@@ -3908,6 +3908,14 @@ mod tests {
             .unwrap();
         let cached = root.path().join("cached.zip");
         polyio::write(&cached, b"mine".as_slice()).await.unwrap();
+        // first run: the cluster's copy is adopted into the shared folder
+        polyio::write(own.join("resourcepacks/pack.zip"), b"mine".as_slice())
+            .await
+            .unwrap();
+        adopt_into_global(&own, &global).await;
+        assert!(!own.join("resourcepacks/pack.zip").exists());
+        // the user then points the shared copy at a cache file, and the game
+        // writes the same content into the cluster again
         std::os::unix::fs::symlink(&cached, global.join("resourcepacks/pack.zip")).unwrap();
         polyio::write(own.join("resourcepacks/pack.zip"), b"mine".as_slice())
             .await

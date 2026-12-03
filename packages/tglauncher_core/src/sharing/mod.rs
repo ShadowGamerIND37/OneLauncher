@@ -12,7 +12,9 @@ use tglauncher_auth::AuthService;
 use tglauncher_content::modpacks::{self, SHARE_EXTENSION, SHARE_FORMAT, ShareExportReport};
 use tglauncher_events::GroupedProgressSession;
 
-pub use code::{APP_LINK_HOST, CODE_LENGTH, SHARE_LINK_BASE, SHARE_LINK_HOSTS, ShareCode};
+pub use code::{
+    APP_LINK_HOST, CODE_LENGTH, SHARE_LINK_BASE, SHARE_LINK_HOSTS, SHARE_LINK_PATH, ShareCode,
+};
 pub use http::HttpShareStore;
 pub use ledger::{LedgerEntry, PushState, ShareLedger};
 pub(crate) use linked::strip_linked;

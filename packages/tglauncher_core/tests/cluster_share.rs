@@ -376,7 +376,7 @@ fn bundle_content_is_counted_with_the_instances_own_mods() {
     let share: ClusterShare = serde_json::from_value(serde_json::json!({
         "format": 1,
         "name": "Mine",
-        "kind": "one_client",
+        "kind": "t_g_launcher",
         "mc_version": "1.21.1",
         "mc_loader": "Fabric"
     }))
@@ -444,7 +444,7 @@ async fn a_shared_tglauncher_instance_counts_its_bundle_mods() {
     let share = serde_json::json!({
         "format": 1,
         "name": "Bundled",
-        "kind": "one_client",
+        "kind": "t_g_launcher",
         "mc_version": group.mc_version,
         "mc_loader": loader
     });
