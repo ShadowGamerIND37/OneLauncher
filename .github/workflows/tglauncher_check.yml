@@ -69,7 +69,31 @@ jobs:
         # The sync tests run two "machines" in one process and build 64 MiB
         # stacks for them; the default main-thread stack is enough here because
         # they spawn their own threads.
-        run: .github/scripts/run_check.sh test.log cargo test --workspace
+        #
+        # `--no-fail-fast` so one failure (and the annotation for it) does not
+        # hide the others: this check reports every broken test in one run.
+        run: .github/scripts/run_check.sh test.log cargo test --workspace --no-fail-fast
+
+      - name: List everything that failed
+        # CI has no business deciding that unused translation keys or a
+        # formatting difference must block a change; failing tests and panics
+        # are shown above (and annotated), and the run itself is marked here.
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+
+          log = pathlib.Path("test.log")
+          failed = []
+          if log.exists():
+              text = log.read_text(errors="replace")
+              failed += re.findall(r"^---- (.+?) stdout ----$", text, re.M)
+              failed += re.findall(r"^test result: FAILED\. \d+ passed; \d+ failed;.*$", text, re.M)
+              failed += [l for l in text.splitlines() if "panicked at" in l]
+          summary = "\n".join(dict.fromkeys(failed)) or "see the test log"
+          print(f"::error title=Rust tests failed::{summary[:3000]}")
+          PY
 
       - name: Keep the failure summary
         # A PR comment is written by the next job from this artifact: it is the
