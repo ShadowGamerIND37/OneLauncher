@@ -3915,6 +3915,8 @@ mod tests {
 
         adopt_into_global(&own, &global).await;
 
+        // the plain copy of what the shared link plays is dropped
+        assert!(!own.join("resourcepacks/pack.zip").exists());
         assert!(!global.join("resourcepacks/pack (2).zip").exists());
         assert!(cached.exists());
     }
@@ -3939,8 +3941,12 @@ mod tests {
 
         adopt_into_global(&own, &global).await;
 
+        // the shared link already plays this file, so it is left in place
+        assert_eq!(std::fs::read(&mine).unwrap(), b"mine");
+        assert!(!global.join("resourcepacks/pack (1).zip").exists());
+        assert!(!global.join("resourcepacks/pack (2).zip").exists());
         assert_eq!(
-            std::fs::read(global.join("resourcepacks/pack (2).zip")).unwrap(),
+            std::fs::read(global.join("resourcepacks/pack.zip")).unwrap(),
             b"mine"
         );
     }
