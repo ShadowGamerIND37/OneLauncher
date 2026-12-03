@@ -20,6 +20,10 @@ if [ "$status" -ne 0 ]; then
     case "$annotated" in
         "annotated 0 "*|"") python3 .github/scripts/annotate_tail.py "$log" ;;
     esac
+    # Also leave the interesting part in a file the workflow can attach to the
+    # pull request: annotations made from this step are reported against
+    # .github/workflows/tglauncher_check.yml as a whole, which loses the text.
+    python3 .github/scripts/summarise_log.py "$log" --out "$log.summary" >/dev/null 2>&1 || true
 fi
 
 exit "$status"
