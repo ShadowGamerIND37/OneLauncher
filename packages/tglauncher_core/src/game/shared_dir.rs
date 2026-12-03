@@ -3906,12 +3906,44 @@ mod tests {
             .unwrap();
         let mine = own.join("resourcepacks/pack.zip");
         polyio::write(&mine, b"mine".as_slice()).await.unwrap();
+        // on the shared side an absolute link (a cache file lives outside both
+        // folders); the case where the shared folder itself links into the cluster
+        // is covered by the test below
         std::os::unix::fs::symlink(&mine, global.join("resourcepacks/pack.zip")).unwrap();
 
         adopt_into_global(&own, &global).await;
 
         assert_eq!(
             std::fs::read(global.join("resourcepacks/pack (2).zip")).unwrap(),
+            b"mine"
+        );
+    }
+
+    /// The shared folder playing the cluster's own file (it is a link back into
+    /// the cluster, or holds links to it) must never be removed as "stale".
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn a_cluster_link_the_shared_folder_reaches_is_kept() {
+        let root = polyio::testing::ScratchDir::new("shared_link_into_cluster");
+        let own = root.path().join("own");
+        let global = root.path().join("global");
+        let mine = own.join("resourcepacks/pack.zip");
+        polyio::create_dir_all(mine.parent().unwrap()).await.unwrap();
+        polyio::write(&mine, b"mine".as_slice()).await.unwrap();
+        polyio::create_dir_all(global.join("resourcepacks"))
+            .await
+            .unwrap();
+        // relative link, the way a linked shared folder is set up
+        std::os::unix::fs::symlink(
+            "../../own/resourcepacks/pack.zip",
+            global.join("resourcepacks/pack.zip"),
+        )
+        .unwrap();
+
+        adopt_into_global(&own, &global).await;
+
+        assert_eq!(
+            std::fs::read(&mine).expect("the only copy of the pack must survive"),
             b"mine"
         );
     }
