@@ -87,7 +87,7 @@ impl ShareCode {
             // repository file whose name looks like a code is not a share link.
             // Compared segment by segment, so repeated separators and a trailing
             // slash do not change the answer.
-            *prefix == share_link_prefix().as_slice()
+            prefix == share_link_prefix().as_slice()
         } else {
             false
         };
