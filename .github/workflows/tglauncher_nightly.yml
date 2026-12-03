@@ -165,35 +165,10 @@ jobs:
           if [ -n "${{ matrix.target }}" ]; then
             ARGS="$ARGS --target ${{ matrix.target }}"
           fi
-          # Packaging is the one step that fails without saying why: its output
-          # is long, and the log needs a GitHub session to read. On failure, work
-          # through the causes that have actually bitten this step - a missing
-          # icon catalog, a full or over-full disk, a stale packager target - and
-          # edit the last lines of its output into an annotation.
-          status=0
-          cargo packager $ARGS --verbose > packager.log 2>&1 || status=$?
-          if [ "$status" -ne 0 ]; then
-            echo "::group::cargo packager output"
-            tail -n 120 packager.log
-            echo "::endgroup::"
-            echo "--- disk ---"
-            df -h / /home . 2>/dev/null || true
-            du -sh target 2>/dev/null || true
-            ls -la packages/tglauncher_app/icons/generated 2>&1 || true
-            # The AppImage bundler's own step is a `chmod -R` over the AppDir,
-            # which fails when an entry in it is a symlink to something that is
-            # not there any more - so name those entries.
-            appdir="target/release/.cargo-packager/appimage"
-            if [ -d "$appdir" ]; then
-              echo "--- dangling symlinks in $appdir ---"
-              find "$appdir" -xtype l -print 2>/dev/null | head -n 40 || true
-            fi
-            # Annotations are single-line: join the tail, drop the escapes.
-            summary="$(grep -v '^[[:space:]]*$' packager.log | tail -n 25 | tr '\n' ' ' | tr -s ' ')"
-            echo "::error title=cargo packager failed (exit $status)::${summary//'%'/'%25'}"
-            exit "$status"
-          fi
-          tail -n 30 packager.log
+          # See .github/scripts/package.sh: it seeds the AppRun mode appimagetool
+          # now insists on, retries once with an opened-up AppDir, and turns a
+          # failure into an annotation that says what went wrong.
+          .github/scripts/package.sh $ARGS
 
       - name: Resolve packager output dir
         id: outdir

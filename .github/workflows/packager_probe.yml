@@ -51,18 +51,24 @@ jobs:
       - name: Build release binary
         run: cargo build --release --bin tglauncher_app
 
-      - name: Package and report
+      - name: Verify the AppRun mode the AppDir gets
+        run: |
+          set -uo pipefail
+          # Independent of the package run below: what mode does the cache hold,
+          # and therefore what does the copy inside an AppDir look like?
+          mkdir -p "$HOME/.cache/.cargo-packager/AppImage"
+          f="$HOME/.cache/.cargo-packager/AppImage/AppRun-$(uname -m)"
+          if [ -s "$f" ]; then stat -c 'cached AppRun mode %a' "$f"; else echo "cache is empty before packaging"; fi
+
+      - name: Package with the repo script
         env:
           CI: 'true'
         run: |
           set -uo pipefail
           status=0
-          cargo packager --release --formats appimage --verbose > packager.log 2>&1 || status=$?
-          echo "packager exit: $status"
+          .github/scripts/package.sh --release --formats appimage || status=$?
+          echo "package.sh exit: $status"
 
-          # Each diagnostic is its own annotation: GitHub keeps the whole message
-          # text (readable through the checks API) even though the UI shows one
-          # line, so a chunked annotation is how a log gets out of here.
           report() {
             local title="$1"; shift
             local text
@@ -71,24 +77,8 @@ jobs:
             echo "::error title=$title::$(printf '%s' "$text" | tr '\n' ' | ')"
           }
 
-          report "disk" df -h /
-          report "target size" du -sh target
-          report "whoami" id
-
-          appdir="target/release/.cargo-packager/appimage/tglauncher_app.AppDir"
-          report "appdir owners" find "$appdir" ! -user "$(id -u)" -printf '%u %m %p\n' 2>/dev/null
-          report "appdir unreadable" find "$appdir" ! -perm -o+r -printf '%m %p\n' 2>/dev/null
-          report "appdir dangling links" find "$appdir" -xtype l -printf '%p -> %l\n' 2>/dev/null
-          report "appdir entries" find "$appdir" -maxdepth 3 -printf '%m %u %y %p\n' 2>/dev/null
-          report "mounts" findmnt -T "$appdir"
-
-          # The interesting part of the packager log, in slices.
-          total=$(wc -l < packager.log)
-          echo "log lines: $total"
-          for start in 1 40 80 120 160 200; do
-            chunk="$(sed -n "${start},$((start + 39))p" packager.log | tr '\n' '|' | head -c 3500)"
-            chunk="${chunk//'%'/'%25'}"
-            echo "::error title=packager.log from line $start::$chunk"
-          done
-
+          appdir="$(find target -maxdepth 6 -type d -name '*.AppDir' -print -quit 2>/dev/null || true)"
+          report "appdir" find "$appdir" -maxdepth 1 -printf '%m %u %p\n'
+          report "apprun modes" stat -c '%a %U %n' "$appdir/AppRun" "$HOME/.cache/.cargo-packager/AppImage/AppRun-$(uname -m)"
+          report "appimage built" ls -la target/release/*.AppImage
           exit "$status"

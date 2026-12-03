@@ -238,32 +238,7 @@ jobs:
           CARGO_PACKAGER_SIGN_PRIVATE_KEY: ${{ secrets.CARGO_PACKAGER_SIGN_PRIVATE_KEY }}
           CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD: ${{ secrets.CARGO_PACKAGER_SIGN_PRIVATE_KEY_PASSWORD }}
         run: |
-          # Same self-reporting as the nightly workflow: this step's failure is
-          # otherwise a bare exit code behind a log that needs a GitHub session.
-          status=0
-          cargo packager --release --formats ${{ matrix.formats }} --verbose > packager.log 2>&1 || status=$?
-          if [ "$status" -ne 0 ]; then
-            echo "::group::cargo packager output"
-            tail -n 120 packager.log
-            echo "::endgroup::"
-            echo "--- disk ---"
-            df -h / /home . 2>/dev/null || true
-            du -sh target 2>/dev/null || true
-            ls -la packages/tglauncher_app/icons/generated 2>&1 || true
-            # The AppImage bundler's own step is a `chmod -R` over the AppDir,
-            # which fails when an entry in it is a symlink to something that is
-            # not there any more - so name those entries.
-            appdir="target/release/.cargo-packager/appimage"
-            if [ -d "$appdir" ]; then
-              echo "--- dangling symlinks in $appdir ---"
-              find "$appdir" -xtype l -print 2>/dev/null | head -n 40 || true
-            fi
-            # Annotations are single-line: join the tail, drop the escapes.
-            summary="$(grep -v '^[[:space:]]*$' packager.log | tail -n 25 | tr '\n' ' ' | tr -s ' ')"
-            echo "::error title=cargo packager failed (exit $status)::${summary//'%'/'%25'}"
-            exit "$status"
-          fi
-          tail -n 30 packager.log
+          .github/scripts/package.sh --release --formats ${{ matrix.formats }}
 
       - name: Resolve packager output dir
         id: outdir
