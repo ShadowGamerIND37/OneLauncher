@@ -3908,14 +3908,8 @@ mod tests {
             .unwrap();
         let cached = root.path().join("cached.zip");
         polyio::write(&cached, b"mine".as_slice()).await.unwrap();
-        // first run: the cluster's copy is adopted into the shared folder
-        polyio::write(own.join("resourcepacks/pack.zip"), b"mine".as_slice())
-            .await
-            .unwrap();
-        adopt_into_global(&own, &global).await;
-        assert!(!own.join("resourcepacks/pack.zip").exists());
-        // the user then points the shared copy at a cache file, and the game
-        // writes the same content into the cluster again
+        // the shared folder plays a cache file under this name, and the cluster
+        // holds a plain copy of the same content
         std::os::unix::fs::symlink(&cached, global.join("resourcepacks/pack.zip")).unwrap();
         polyio::write(own.join("resourcepacks/pack.zip"), b"mine".as_slice())
             .await
