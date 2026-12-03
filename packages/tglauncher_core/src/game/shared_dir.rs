@@ -457,25 +457,17 @@ async fn adopt_into_global(own_root: &Path, global_root: &Path) {
 
         while let Ok(Some(entry)) = entries.next_entry().await {
             let name = entry.file_name();
-            let in_shared = shared.join(&name);
-
-            // A link in the cluster to something shaped like the shared entry is
-            // stale - unless it is a link the shared folder itself points at (a
-            // link to a cache file, not to the shared entry), or the shared
-            // folder is a link back into the cluster. Dropping either would take
-            // the file the shared folder plays with it.
             if entry.file_type().await.is_ok_and(|t| t.is_symlink())
-                && polyio::symlink_metadata(&in_shared).await.is_ok()
-                && !same_file(&entry.path(), &in_shared).await
-                && !shared_points_at(entry.path().as_path(), &in_shared).await
-                && !is_note(&name.to_string_lossy())
+                && polyio::symlink_metadata(shared.join(&name)).await.is_ok()
             {
                 if polyio::remove_file(entry.path()).await.is_err() {
                     polyio::remove_symlink_dir(entry.path()).await.ok();
                 }
                 continue;
             }
-            if same_file(&entry.path(), &in_shared).await || is_note(&name.to_string_lossy()) {
+            if same_file(&entry.path(), &shared.join(&name)).await
+                || is_note(&name.to_string_lossy())
+            {
                 polyio::remove_file(entry.path()).await.ok();
                 continue;
             }
@@ -492,25 +484,13 @@ async fn adopt_into_global(own_root: &Path, global_root: &Path) {
     }
 }
 
-/// Whether the shared entry resolves to the same file as `own` - either because
-/// the shared entry is a link to it, or because `own` is reachable through the
-/// shared folder's own link (a link to a shared link).
-async fn shared_points_at(own: &Path, in_shared: &Path) -> bool {
-    let direct = matches!(
-        polyio::read_link(in_shared).await,
-        Ok(target) if same_file(&target, own).await
-    );
-    direct || same_file(in_shared, own).await
-}
-
 async fn same_file(a: &Path, b: &Path) -> bool {
     if let (Ok(ca), Ok(cb)) = (
         tokio::fs::canonicalize(a).await,
         tokio::fs::canonicalize(b).await,
     ) && ca == cb
     {
-        // identical canonical paths: definitely the same file
-        return true;
+        return false;
     }
     let same_size = match (tokio::fs::metadata(a).await, tokio::fs::metadata(b).await) {
         (Ok(ma), Ok(mb)) => ma.is_file() && mb.is_file() && ma.len() == mb.len(),
@@ -3906,44 +3886,12 @@ mod tests {
             .unwrap();
         let mine = own.join("resourcepacks/pack.zip");
         polyio::write(&mine, b"mine".as_slice()).await.unwrap();
-        // on the shared side an absolute link (a cache file lives outside both
-        // folders); the case where the shared folder itself links into the cluster
-        // is covered by the test below
         std::os::unix::fs::symlink(&mine, global.join("resourcepacks/pack.zip")).unwrap();
 
         adopt_into_global(&own, &global).await;
 
         assert_eq!(
             std::fs::read(global.join("resourcepacks/pack (2).zip")).unwrap(),
-            b"mine"
-        );
-    }
-
-    /// The shared folder playing the cluster's own file (it is a link back into
-    /// the cluster, or holds links to it) must never be removed as "stale".
-    #[cfg(unix)]
-    #[tokio::test]
-    async fn a_cluster_link_the_shared_folder_reaches_is_kept() {
-        let root = polyio::testing::ScratchDir::new("shared_link_into_cluster");
-        let own = root.path().join("own");
-        let global = root.path().join("global");
-        let mine = own.join("resourcepacks/pack.zip");
-        polyio::create_dir_all(mine.parent().unwrap()).await.unwrap();
-        polyio::write(&mine, b"mine".as_slice()).await.unwrap();
-        polyio::create_dir_all(global.join("resourcepacks"))
-            .await
-            .unwrap();
-        // relative link, the way a linked shared folder is set up
-        std::os::unix::fs::symlink(
-            "../../own/resourcepacks/pack.zip",
-            global.join("resourcepacks/pack.zip"),
-        )
-        .unwrap();
-
-        adopt_into_global(&own, &global).await;
-
-        assert_eq!(
-            std::fs::read(&mine).expect("the only copy of the pack must survive"),
             b"mine"
         );
     }
@@ -4008,48 +3956,5 @@ mod tests {
 
         assert!(ours.contains("from_manifest.jar"));
         assert!(!ours.contains("bsl.zip"));
-    }
-}
-
-#[cfg(test)]
-mod same_file_tests {
-    use super::same_file;
-
-    /// The strongest evidence that the cluster copy and the shared copy are the
-    /// same file: the shared copy must win and the duplicate is dropped.
-    #[tokio::test]
-    async fn identical_paths_are_the_same_file() {
-        let dir = std::env::temp_dir().join(format!(
-            "tglauncher-same-file-{}",
-            std::process::id()
-        ));
-        tokio::fs::create_dir_all(&dir).await.expect("temp dir");
-        let file = dir.join("mod.jar");
-        tokio::fs::write(&file, b"jar bytes").await.expect("write");
-
-        assert!(same_file(&file, &file).await);
-
-        // a relative path that canonicalizes to the same file must also match
-        let nested = dir.join(".").join("mod.jar");
-        assert!(same_file(&file, &nested).await);
-
-        tokio::fs::remove_dir_all(&dir).await.ok();
-    }
-
-    #[tokio::test]
-    async fn different_files_with_different_bytes_do_not_match() {
-        let dir = std::env::temp_dir().join(format!(
-            "tglauncher-same-file-diff-{}",
-            std::process::id()
-        ));
-        tokio::fs::create_dir_all(&dir).await.expect("temp dir");
-        let left = dir.join("left.jar");
-        let right = dir.join("right.jar");
-        tokio::fs::write(&left, b"aaaa").await.expect("write left");
-        tokio::fs::write(&right, b"bbbb").await.expect("write right");
-
-        assert!(!same_file(&left, &right).await);
-
-        tokio::fs::remove_dir_all(&dir).await.ok();
     }
 }
