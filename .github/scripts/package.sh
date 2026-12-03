@@ -18,7 +18,9 @@ set -uo pipefail
 LOG=packager.log
 
 wants_appimage() {
-    printf '%s' " $* " | grep -q " appimage"
+    # Formats arrive as one comma-separated value ("--formats deb,appimage"), so
+    # split on commas before looking for the word.
+    printf '%s' " $* " | tr ',' ' ' | grep -qw appimage
 }
 
 seed_apprun() {
