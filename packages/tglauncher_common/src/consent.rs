@@ -102,10 +102,10 @@ mod tests {
     #[test]
     fn the_exemption_is_the_exact_host_and_nothing_near_it() {
         for host in [
-            "plus.tg.org",
-            "evil.data-v2.tg.org",
-            "meta.tg.org.evil.tg.org",
-            "status.tg.org.evil.tg.org",
+            "plus.polyfrost.org",
+            "evil.data-v2.polyfrost.org",
+            "meta.polyfrost.org.evil.polyfrost.org",
+            "status.polyfrost.org.evil.polyfrost.org",
         ] {
             assert!(is_gated_host(host), "expected {host} to stay gated");
         }
@@ -114,7 +114,7 @@ mod tests {
     #[test]
     fn gates_urls_by_their_host() {
         assert!(is_gated_url("https://plus.polyfrost.org/account/login"));
-        assert!(is_gated_url("wss://plus.tg.org/websocket"));
+        assert!(is_gated_url("wss://plus.polyfrost.org/websocket"));
         assert!(!is_gated_url("https://api.modrinth.com/v2/search"));
     }
 
