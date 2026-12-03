@@ -366,8 +366,12 @@ impl CloudSync {
         let Some(entry) = self.ledger.find(account.id, cluster_id).await? else {
             return Err(SyncError::NotSynced.into());
         };
-        Box::pin(self.sync_entry(state, account, entry, None)).await
+        let Some(hold) = self.try_apply(state, cluster_id) else {
+            return Err(SyncError::Busy.into());
+        };
+        Box::pin(self.sync_entry_holding(state, account, entry, None, Some(&hold))).await
     }
+
 
     #[tracing::instrument(skip(self, state, account))]
     pub async fn sync_all(
@@ -388,9 +392,11 @@ impl CloudSync {
                 self.ledger.bury_cluster(cluster_id).await?;
                 continue;
             }
-            if self.try_apply(state, cluster_id).is_none() {
+            // keep the guard alive for the whole entry sync: dropping it here let a
+            // sync run while the game directory was being written
+            let Some(hold) = self.try_apply(state, cluster_id) else {
                 continue;
-            }
+            };
             let listed = records
                 .iter()
                 .find(|record| record.id == entry.remote)
@@ -403,7 +409,9 @@ impl CloudSync {
                     continue;
                 }
             };
-            match Box::pin(self.sync_entry(state, account, entry, listed)).await {
+            match Box::pin(self.sync_entry_holding(state, account, entry, listed, Some(&hold)))
+                .await
+            {
                 Ok(SyncOutcome::Unchanged) => {}
                 Ok(SyncOutcome::Pushed { .. }) => report.pushed.push(cluster_id),
                 Ok(SyncOutcome::Pulled { cluster_id, .. }) => report.pulled.push(cluster_id),
@@ -452,7 +460,11 @@ impl CloudSync {
         let Some(entry) = self.ledger.find(account.id, cluster_id).await? else {
             return Err(SyncError::NotSynced.into());
         };
-        let outcome = Box::pin(self.resolve_entry(state, account, &entry, resolution)).await;
+        let Some(hold) = self.try_apply(state, cluster_id) else {
+            return Err(SyncError::Busy.into());
+        };
+        let outcome =
+            Box::pin(self.resolve_entry(state, account, &entry, resolution, Some(&hold))).await;
         self.settle(account, cluster_id, &outcome).await;
         outcome
     }
@@ -463,6 +475,7 @@ impl CloudSync {
         account: &SyncAccount,
         entry: &SyncEntry,
         resolution: Resolution,
+        held: Option<&tokio::sync::OwnedMutexGuard<()>>,
     ) -> LauncherResult<SyncOutcome> {
         let cluster_id = entry.cluster_id;
         let remote = match self.store.get(account, &entry.remote).await {
@@ -479,7 +492,9 @@ impl CloudSync {
                 let snapshot = self.snapshot(state, cluster_id).await?;
                 self.push(account, entry, remote.revision, snapshot).await
             }
-            Resolution::KeepCloud => Box::pin(self.pull(state, account, entry, &remote)).await,
+            Resolution::KeepCloud => {
+                Box::pin(self.pull(state, account, entry, &remote, held)).await
+            }
             Resolution::KeepBoth => {
                 let snapshot = self.snapshot(state, cluster_id).await?;
                 let fresh = self.create(account, &snapshot).await?;
@@ -504,15 +519,19 @@ impl CloudSync {
         }
     }
 
-    async fn sync_entry(
+    /// `held` is the instance lock the caller already owns (taken with
+    /// [`Self::try_apply`]) for the whole call. Without it the inner pull would
+    /// try to take the same mutex again, see it busy and silently defer.
+    async fn sync_entry_holding(
         &self,
         state: &Arc<LauncherState>,
         account: &SyncAccount,
         entry: SyncEntry,
         listed: Option<SyncRecord>,
+        held: Option<&tokio::sync::OwnedMutexGuard<()>>,
     ) -> LauncherResult<SyncOutcome> {
         let cluster_id = entry.cluster_id;
-        let outcome = Box::pin(self.sync_entry_inner(state, account, &entry, listed)).await;
+        let outcome = Box::pin(self.sync_entry_inner(state, account, &entry, listed, held)).await;
         self.settle(account, cluster_id, &outcome).await;
         outcome
     }
@@ -542,6 +561,7 @@ impl CloudSync {
         account: &SyncAccount,
         entry: &SyncEntry,
         listed: Option<SyncRecord>,
+        held: Option<&tokio::sync::OwnedMutexGuard<()>>,
     ) -> LauncherResult<SyncOutcome> {
         let cluster_id = entry.cluster_id;
         let remote = match listed {
@@ -571,7 +591,7 @@ impl CloudSync {
         let outcome = match (local_changed, remote_changed) {
             (false, false) => Ok(SyncOutcome::Unchanged),
             (true, false) => self.push(account, entry, entry.revision, snapshot).await,
-            (false, true) => Box::pin(self.pull(state, account, entry, &remote)).await,
+            (false, true) => Box::pin(self.pull(state, account, entry, &remote, held)).await,
             (true, true) => {
                 tracing::info!(
                     cluster_id,
@@ -692,11 +712,19 @@ impl CloudSync {
         account: &SyncAccount,
         entry: &SyncEntry,
         remote: &SyncRecord,
+        held: Option<&tokio::sync::OwnedMutexGuard<()>>,
     ) -> LauncherResult<SyncOutcome> {
         let (_dir, path, record) = Box::pin(self.download(account, &remote.id)).await?;
-        let Some(_apply) = self.try_apply(state, entry.cluster_id) else {
-            return Ok(SyncOutcome::Deferred);
+        // Reuse the caller's hold: taking the same mutex again would report the
+        // instance as busy and silently defer a pull that is already authorized
+        let acquired = match held {
+            Some(_) => None,
+            None => match self.try_apply(state, entry.cluster_id) {
+                Some(guard) => Some(guard),
+                None => return Ok(SyncOutcome::Deferred),
+            },
         };
+        let _hold = held.or(acquired.as_ref());
         let (applied, failed) = Box::pin(apply_existing(
             state,
             entry.cluster_id,

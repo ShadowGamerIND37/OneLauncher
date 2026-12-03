@@ -243,16 +243,23 @@ pub(crate) fn client() -> Result<&'static reqwest::Client, PlusError> {
 
 pub(crate) async fn token_for(account: &MinecraftAccount, stale: Option<&str>) -> Result<String, PlusError> {
     let key = (base_url(), account.id);
-    let mut tokens = TOKENS.lock().await;
-    if let Some((token, issued)) = tokens.get(&key)
-        && issued.elapsed() < TOKEN_LIFETIME
-        && stale != Some(token.as_str())
     {
-        return Ok(token.clone());
+        let tokens = TOKENS.lock().await;
+        if let Some((token, issued)) = tokens.get(&key)
+            && issued.elapsed() < TOKEN_LIFETIME
+            && stale != Some(token.as_str())
+        {
+            return Ok(token.clone());
+        }
     }
 
+    // The HTTP round-trip happens without the lock: holding it serialized every
+    // other Poly+ request behind one (up to 30s) re-login
     let token = login(client()?, account).await?;
-    tokens.insert(key, (token.clone(), Instant::now()));
+    TOKENS
+        .lock()
+        .await
+        .insert(key, (token.clone(), Instant::now()));
     Ok(token)
 }
 

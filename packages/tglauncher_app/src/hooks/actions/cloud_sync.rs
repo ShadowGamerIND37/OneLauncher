@@ -86,7 +86,11 @@ fn engine_or_err() -> LauncherResult<Arc<CloudSync>> {
 fn quiet(err: &LauncherError) -> bool {
     matches!(
         err,
-        LauncherError::SyncError(SyncError::NotSignedIn | SyncError::NotSynced)
+        LauncherError::SyncError(
+            // Busy only means another sync (or the game itself) owns the instance
+            // right now; the next scheduled pass picks it up, so it is not noise
+            SyncError::NotSignedIn | SyncError::NotSynced | SyncError::Busy
+        )
     )
 }
 
@@ -478,6 +482,11 @@ impl Actions {
         spawn_global(async move {
             let Ok(state) = launcher::state() else { return };
             let Ok(engine) = engine_or_err() else { return };
+            // A sync can still be running while the prompt is open, and resolving
+            // now would fail with "busy" - the resolution only takes the instance
+            // lock once it has one. Wait for that lock while the user decides, so
+            // the actual resolution runs straight after their click.
+            let wait = engine.hold(cluster_id);
             let resolution = match actions.events().ask(conflict_prompt(&name)).await {
                 Ok(Some(chosen)) => chosen.value,
                 Ok(None) => return,
@@ -486,6 +495,11 @@ impl Actions {
                     return;
                 }
             };
+            // Take the lock only to wait for it, then drop it again: `resolve`
+            // takes the lock itself and must not find it held by us.
+            if let Ok(guard) = tokio::time::timeout(BEFORE_LAUNCH_LIMIT, wait).await {
+                drop(guard);
+            }
             if state.games.is_active(cluster_id) {
                 actions.report_cloud_failure(t("tglauncher.actions.cloud_sync.close_game_first"));
                 return;
@@ -547,7 +561,13 @@ impl Actions {
                 Err(SyncError::Unavailable("it took too long".into()).into())
             }
         };
-        let hold = engine.hold(cluster_id).await;
+        // Same budget as the sync itself: when the sync blew its limit it is still
+        // writing, and waiting here without a bound would undo that limit and hang
+        // the launch button. With the bound the launch goes ahead, as it already
+        // did for a timed-out sync.
+        let hold = tokio::time::timeout(BEFORE_LAUNCH_LIMIT, engine.hold(cluster_id))
+            .await
+            .ok();
         if let Ok(SyncOutcome::Conflict { .. }) = &outcome {
             self.notify(t("tglauncher.actions.cloud_sync.launch_local.title"))
                 .body(t("tglauncher.actions.cloud_sync.launch_local.body"))
@@ -556,7 +576,7 @@ impl Actions {
         } else {
             self.finish_cloud_sync(state, cluster_id, outcome).await;
         }
-        Some(hold)
+        hold
     }
 
     fn report_cloud_failure(&self, message: &str) {

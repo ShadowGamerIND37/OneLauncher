@@ -222,7 +222,17 @@ impl MutationCapability for AddOfflineAccountMutation {
     type Keys = AddOfflineAccountKeys;
 
     async fn run(&self, keys: &Self::Keys) -> Result<Self::Ok, Self::Err> {
-        Ok(crate::launcher::state()?
+        let state = crate::launcher::state()?;
+        // Offline play is a fallback for when Microsoft is not reachable, not a
+        // way to skip it: without one signed-in Microsoft account anyone could
+        // use the launcher without ever agreeing to the terms. The check lives
+        // here rather than in the auth store because refresh/remove operations
+        // legitimately leave a store with no Microsoft account behind.
+        let accounts = state.auth.list_accounts().await;
+        if !accounts_have_microsoft(&accounts) {
+            return Err(tglauncher_auth::AuthError::OfflineRequiresMicrosoft.into());
+        }
+        Ok(state
             .auth
             .add_offline_account(keys.username.clone())
             .await?)

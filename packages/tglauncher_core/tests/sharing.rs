@@ -8,7 +8,8 @@ use tglauncher_core::clusters::{
     create_modpack_instance, install_modpack_instance, prepare_modpack,
 };
 use tglauncher_core::sharing::{
-    CODE_LENGTH, LinkedLedger, LocalShareStore, MAX_SHARE_BYTES, ShareCode, ShareLedger, ShareMeta,
+    CODE_LENGTH, LinkedLedger, LocalShareStore, MAX_SHARE_BYTES, SHARE_LINK_BASE, ShareCode,
+    ShareLedger, ShareMeta,
     ShareStore, ShareUpdate, SharingError, apply_update, check_update, describe_payload,
     fetch_share_into, link_import, owner_status, share_cluster, share_settings_only, stop_sharing,
 };
@@ -73,8 +74,9 @@ fn links_carry_the_code() {
         Some(code.clone())
     );
     assert_eq!(
-        ShareCode::parse("https://share.polyfrost.org/ABCD-EFGH/"),
-        Some(code.clone())
+        ShareCode::parse(&format!("{SHARE_LINK_BASE}/ABCD-EFGH/")),
+        None,
+        "a bare repository link is not a share link"
     );
     assert_eq!(ShareCode::parse("TGLAUNCHER://share/abcdefgh"), Some(code));
 }

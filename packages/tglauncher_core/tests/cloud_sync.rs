@@ -349,6 +349,85 @@ async fn two_machines() {
 }
 
 #[test]
+fn a_held_instance_still_pulls() {
+    std::thread::Builder::new()
+        .stack_size(64 * 1024 * 1024)
+        .spawn(|| {
+            tokio::runtime::Builder::new_current_thread()
+                .enable_all()
+                .build()
+                .unwrap()
+                .block_on(held_instance_pulls());
+        })
+        .unwrap()
+        .join()
+        .unwrap();
+}
+
+/// The sync takes the instance lock up front now. The pull path must reuse that
+/// lock instead of trying to take it again - that reports the instance as busy
+/// and turns every pull of a locally unchanged instance into a silent no-op.
+async fn held_instance_pulls() {
+    let scratch = polyio::testing::ScratchDir::new("sync-held-pull");
+    let cloud = scratch.path().join("cloud");
+    let a = Machine::new(scratch.path(), &cloud, "machine-a").await;
+    let b = Machine::new(scratch.path(), &cloud, "machine-b").await;
+    let account = SyncAccount {
+        id: Uuid::new_v4(),
+        name: "Steve".into(),
+        token: None,
+    };
+
+    let on_a = create_instance(&a, "Held Pull").await;
+    a.write(on_a, "options.txt", b"fov:one").await;
+    a.sync.enable(&a.state, &account, on_a).await.unwrap();
+    let report = b.sync.sync_all(&b.state, &account).await.unwrap();
+    let on_b = report.created[0];
+    assert_eq!(b.read(on_b, "options.txt").await, b"fov:one");
+
+    // remote changes, the local copy does not: this is the `pull` branch
+    a.write(on_a, "options.txt", b"fov:two").await;
+    assert_eq!(
+        a.sync.sync_cluster(&a.state, &account, on_a).await.unwrap(),
+        SyncOutcome::Pushed { revision: 2 }
+    );
+    assert!(
+        matches!(
+            b.sync.sync_cluster(&b.state, &account, on_b).await.unwrap(),
+            SyncOutcome::Pulled { .. }
+        ),
+        "a single-instance sync must pull, not defer to itself"
+    );
+    assert_eq!(b.read(on_b, "options.txt").await, b"fov:two");
+
+    // same through sync_all, and through the conflict resolution path
+    a.write(on_a, "options.txt", b"fov:three").await;
+    a.sync.sync_cluster(&a.state, &account, on_a).await.unwrap();
+    let report = b.sync.sync_all(&b.state, &account).await.unwrap();
+    assert_eq!(report.pulled, vec![on_b]);
+    assert_eq!(b.read(on_b, "options.txt").await, b"fov:three");
+
+    a.write(on_a, "options.txt", b"fov:a").await;
+    b.write(on_b, "options.txt", b"fov:b").await;
+    a.sync.sync_cluster(&a.state, &account, on_a).await.unwrap();
+    assert!(matches!(
+        b.sync.sync_cluster(&b.state, &account, on_b).await.unwrap(),
+        SyncOutcome::Conflict { .. }
+    ));
+    assert!(
+        matches!(
+            b.sync
+                .resolve(&b.state, &account, on_b, Resolution::KeepCloud)
+                .await
+                .unwrap(),
+            SyncOutcome::Pulled { .. }
+        ),
+        "resolving to the cloud copy must actually apply it"
+    );
+    assert_eq!(b.read(on_b, "options.txt").await, b"fov:a");
+}
+
+#[test]
 fn left_out_settings_stay_on_each_machine() {
     std::thread::Builder::new()
         .stack_size(64 * 1024 * 1024)

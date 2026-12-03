@@ -309,7 +309,7 @@ mod tests {
 
         assert_eq!(
             settings.data_dir,
-            Some(std::path::PathBuf::from("D:\\TG Launcher")),
+            Some(std::path::PathBuf::from("D:\\TGLauncher")),
             "the location has to survive whatever else is wrong with the file"
         );
         assert!(settings.log_debug);

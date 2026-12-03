@@ -917,7 +917,7 @@ fn submit_draft(
     on_sent: &EventHandler<()>,
 ) {
     let content = draft.read().clone();
-    if content.trim().is_empty() || content.len() > MAX_MESSAGE_LENGTH {
+    if content.trim().is_empty() || content.chars().count() > MAX_MESSAGE_LENGTH {
         return;
     }
 
@@ -1042,7 +1042,7 @@ impl Component for Composer {
         let cooling = left() > 0;
 
         let text = draft.read().clone();
-        let too_long = text.len() > MAX_MESSAGE_LENGTH;
+        let too_long = text.chars().count() > MAX_MESSAGE_LENGTH;
 
         let on_key = dispatch.clone();
         let sent_by_key = self.on_sent.clone();

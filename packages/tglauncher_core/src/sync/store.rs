@@ -27,6 +27,8 @@ pub enum SyncError {
     Deleted(ShareCode),
     #[error("This instance isn't synced to the cloud.")]
     NotSynced,
+    #[error("This instance is busy right now; try again in a moment.")]
+    Busy,
     #[error("Cloud sync is unavailable: {0}")]
     Unavailable(String),
     #[error("{error}")]

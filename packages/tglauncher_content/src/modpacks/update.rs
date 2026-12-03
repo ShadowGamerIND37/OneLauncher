@@ -152,11 +152,21 @@ fn newest(versions: Vec<VersionSummary>, current: &ModpackRelease) -> Option<Ver
                 .map(|at| at.with_timezone(&chrono::Utc))
         });
 
+    // Without a known publish time for the installed version every comparison
+    // would count as "newer" and nag on every check; only trust comparisons
+    // where the installed version has a timestamp.
+    let Some(current_published) = current_published else {
+        tracing::debug!(
+            version = %current.version_id,
+            "installed modpack version has no publish time; not reporting an update"
+        );
+        return None;
+    };
+
     let newer = versions
         .into_iter()
         .filter(|version| {
-            version.version_id != current.version_id
-                && current_published.is_none_or(|published| version.published > published)
+            version.version_id != current.version_id && version.published > current_published
         })
         .collect();
 

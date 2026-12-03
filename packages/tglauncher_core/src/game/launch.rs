@@ -480,10 +480,8 @@ async fn start(
     let crash_dir = cluster.dir()?.join("crash-reports");
     polyio::create_dir_all(&crash_dir).await.ok();
     let error_file = crash_dir.join("hs_err_pid").display().to_string();
-    jvm_args.insert(
-        0,
-        format!("-XX:ErrorFile={}%p.log", error_file.replace('%', "%%")),
-    );
+    // the path must reach HotSpot verbatim; see error_file_argument below
+    jvm_args.insert(0, error_file_argument(&error_file));
 
     tglauncher_cluster::logs::censor_username(&account.username);
 
@@ -617,6 +615,11 @@ async fn start(
         mc_version: cluster.mc_version.clone(),
     });
 
+    // Registered before the session bookkeeping so a "stop" click during those
+    // awaits is delivered instead of silently doing nothing
+    let (kill_tx, kill_rx) = tokio::sync::oneshot::channel::<()>();
+    state.games.register_kill(cluster_id, kill_tx);
+
     let recorder = SessionRecorder::start(
         state,
         cluster_id,
@@ -647,9 +650,6 @@ async fn start(
         recorder.clone(),
         crash_watch.clone(),
     );
-
-    let (kill_tx, kill_rx) = tokio::sync::oneshot::channel::<()>();
-    state.games.register_kill(cluster_id, kill_tx);
 
     let state = Arc::clone(state);
     let post_hook = profile.hook_post.clone();
@@ -1325,6 +1325,57 @@ mod tests {
     fn an_unobserved_exit_counts_when_the_game_wrote_a_crash_report() {
         assert!(counts_as_crash(&Exit::Inferred, None, true));
         assert!(!counts_as_crash(&Exit::Inferred, None, false));
+    }
+}
+
+/// Builds `-XX:ErrorFile=<crash dir>%p.log`.
+///
+/// HotSpot's `make_log_name_internal` only expands `%p`/`%t` when they appear in
+/// the *basename* (everything after the last separator), and it has no `%%`
+/// escape: it substitutes the first occurrence and leaves the rest untouched.
+/// The path therefore has to be passed verbatim. Doubling `%` "to escape it"
+/// changed paths like `50% off` into `50%% off`, so HotSpot could not open the
+/// file and silently dropped the crash report into the temp directory.
+#[must_use]
+pub fn error_file_argument(crash_dir: &str) -> String {
+    format!("-XX:ErrorFile={crash_dir}%p.log")
+}
+
+#[cfg(test)]
+mod error_file_tests {
+    use super::error_file_argument;
+
+    /// A '%' in a *directory* component is safe: HotSpot only scans the basename
+    /// for %p/%t, so the path must reach the JVM untouched.
+    #[test]
+    fn keeps_literal_percent_in_the_directory() {
+        assert_eq!(
+            error_file_argument("/home/me/50%off/clusters/1/crash-reports/hs_err_pid"),
+            "-XX:ErrorFile=/home/me/50%off/clusters/1/crash-reports/hs_err_pid%p.log"
+        );
+        assert_eq!(
+            error_file_argument(r"C:\Users\me\50%off\crash-reports\hs_err_pid"),
+            r"-XX:ErrorFile=C:\Users\me\50%off\crash-reports\hs_err_pid%p.log"
+        );
+    }
+
+    #[test]
+    fn leaves_plain_paths_alone() {
+        assert_eq!(
+            error_file_argument("/home/me/clusters/1/crash-reports/hs_err_pid"),
+            "-XX:ErrorFile=/home/me/clusters/1/crash-reports/hs_err_pid%p.log"
+        );
+    }
+
+    #[test]
+    fn only_the_pid_placeholder_is_left_for_hotspot() {
+        let arg = error_file_argument("/tmp/crash-reports/hs_err_pid");
+        let basename = arg
+            .rsplit(|ch| ch == '/' || ch == '\\')
+            .next()
+            .expect("basename");
+        assert_eq!(basename, "hs_err_pid%p.log");
+        assert_eq!(basename.matches('%').count(), 1);
     }
 }
 

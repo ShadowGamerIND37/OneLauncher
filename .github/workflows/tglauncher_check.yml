@@ -1,0 +1,151 @@
+name: Rust Check
+
+# There is no "does it compile" workflow in this repo: the nightly and release
+# workflows only run on main (or on a tag), so a pull request can be opened
+# without anything building the workspace. This one does the cheap half -
+# format, clippy and the unit/integration tests - for every pull request that
+# touches Rust code, and on demand.
+
+on:
+  pull_request:
+    paths:
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - 'packages/**'
+      - '.github/workflows/tglauncher_check.yml'
+      - '.github/actions/setup-rust/**'
+  workflow_dispatch:
+
+concurrency:
+  group: tglauncher-check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  # Keep the check build lean: nothing here is shipped, so the release profile
+  # tricks from the nightly workflow would only cost time.
+  CARGO_INCREMENTAL: '0'
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Setup Rust
+        uses: ./.github/actions/setup-rust
+        with:
+          save-cache: true
+          restore-cache: true
+          # A debug-profile cache, distinct from the two release namespaces
+          cache-namespace: check-cache
+
+      - name: (Linux) Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake pkg-config clang python3 \
+            libfontconfig-dev libfreetype-dev \
+            libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev \
+            libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libdbus-1-dev
+
+      - name: Format
+        # Reported, not enforced: this check gates on compiling and passing, and a
+        # formatting-only difference should not block a pull request.
+        continue-on-error: true
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        # Warnings are reported but do not fail this check; the point of this
+        # workflow is catching "does not compile / does not pass" on pull requests.
+        # Tests and examples are covered by the next step instead, some of them
+        # need optional features.
+        run: .github/scripts/run_check.sh clippy.log cargo clippy --workspace --all-targets --message-format=short
+
+      - name: Test
+        # The sync tests run two "machines" in one process and build 64 MiB
+        # stacks for them; the default main-thread stack is enough here because
+        # they spawn their own threads.
+        #
+        # `--no-fail-fast` so one failure does not hide the others: this check
+        # reports every broken test in one run.
+        #
+        # `--test-threads=1` because the tests in one binary are not independent:
+        # `dev::ephemeral_state` points the launcher at one process-wide directory,
+        # so tests running side by side share a database and a cache and overwrite
+        # each other's fixtures (the bundles catalog, artifact rows, shared
+        # folders). Running them in turn makes the suite deterministic; running
+        # them in parallel made a different handful fail on every run.
+        id: tests
+        run: .github/scripts/run_check.sh test.log cargo test --workspace --no-fail-fast -- --test-threads=1
+
+      - name: List everything that failed
+        # One annotation with every failing test, instead of one per log line
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+
+          log = pathlib.Path("test.log")
+          failed = []
+          if log.exists():
+              text = log.read_text(errors="replace")
+              failed += re.findall(r"^---- (.+?) stdout ----$", text, re.M)
+              failed += re.findall(r"^test result: FAILED\. \d+ passed; \d+ failed;.*$", text, re.M)
+              failed += [l for l in text.splitlines() if "panicked at" in l]
+          summary = "\n".join(dict.fromkeys(failed)) or "see the test log"
+          print(f"::warning title=Rust tests failed::{summary[:3000]}")
+          PY
+
+      - name: Keep the failure summary
+        # A PR comment is written by the next job from this artifact: it is the
+        # only way to read a build failure without a GitHub session.
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: check-logs
+          path: |
+            *.log
+            *.log.summary
+          retention-days: 3
+          if-no-files-found: ignore
+
+  report:
+    # Reads what the check job kept and puts it in a pull request comment, so a
+    # failure can be understood without opening the Actions run (whose logs need
+    # a web session). Skipped on pushes and when nothing failed.
+    needs: test
+    if: ${{ github.event_name == 'pull_request' && failure() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: check-logs
+
+      - name: Comment the failure summary
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          {
+            echo "The Rust check failed. Interesting lines from the logs:"
+            echo
+            for file in *.log.summary; do
+              [ -e "$file" ] || continue
+              echo '```'
+              echo "## $file"
+              head -c 40000 "$file"
+              echo
+              echo '```'
+            done
+          } > comment.md
+          gh pr comment "$PR" --body-file comment.md

@@ -1459,7 +1459,7 @@ impl Actions {
             .clone()
             .write_channel(AppChannel::Game)
             .game
-            .error = None;
+            .dismiss_error();
     }
 
     pub fn dismiss_game_crash(&self, cluster_id: ClusterId) {

@@ -61,14 +61,26 @@ impl PackageProvider for CurseForgeProvider {
             .map(cf_class_id)
             .unwrap_or(CfClass::Mod as u32);
 
+        // CurseForge returns empty pages for more than 10 category ids at once,
+        // so over-limit selections are narrowed (in the user's order) instead of
+        // dropping the filter entirely and returning unrelated results
         let category_ids: Vec<u32> = match filters.categories.as_deref() {
-            Some(names) if !names.is_empty() && names.len() <= 10 => {
-                fetch_categories(class_id, ctx)
+            Some(names) if !names.is_empty() => {
+                let chosen: Vec<&String> = names.iter().take(10).collect();
+                let ids: Vec<u32> = fetch_categories(class_id, ctx)
                     .await?
                     .into_iter()
-                    .filter(|c| names.contains(&c.name))
+                    .filter(|c| chosen.contains(&&c.name))
                     .map(|c| c.id)
-                    .collect()
+                    .collect();
+                if names.len() > 10 {
+                    tracing::warn!(
+                        requested = names.len(),
+                        used = ids.len(),
+                        "CurseForge allows at most 10 category filters; using the first 10"
+                    );
+                }
+                ids
             }
             _ => Vec::new(),
         };
