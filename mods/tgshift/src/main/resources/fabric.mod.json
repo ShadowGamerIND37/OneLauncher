@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "tgshift",
+  "version": "1.0-1.21.11",
+  "name": "TGShift",
+  "description": "Client-side HUD, PvP and quality-of-life essentials with a movable, resizable HUD editor (Right Shift).",
+  "authors": [
+    "ShadowGamerIND"
+  ],
+  "contact": {
+    "homepage": "https://github.com/ShadowGamerIND/TGLauncher"
+  },
+  "license": "MIT",
+  "icon": "assets/tgshift/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "pl.tgshift.TGShift"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "tgshift.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  },
+  "accessWidener": "tgshift.accesswidener",
+  "contributors": []
+}

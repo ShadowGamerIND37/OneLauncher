@@ -1,0 +1,43 @@
+plugins {
+    id 'fabric-loom' version '1.12-SNAPSHOT'
+}
+
+version = "${project.mod_version}+${project.minecraft_version}"
+group = project.maven_group
+
+loom {
+    accessWidenerPath = file("src/main/resources/tgshift.accesswidener")
+}
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    maven { url = "https://maven.fabricmc.net/" }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    // Sources are written against intermediary names (class_*, method_*).
+    mappings "net.fabricmc:intermediary:${project.intermediary_version}"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    // Plain library (not modImplementation): with intermediary-only mappings,
+    // loom's mod-javadoc processor would reject fabric-api's named javadoc.
+    // The API is provided at runtime by the user's installation, not bundled.
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    // MixinExtras (@WrapOperation/@ModifyExpressionValue/@WrapMethod/@Local) is
+    // shipped inside the Fabric Loader at runtime; only needed at compile time.
+    compileOnly "io.github.llamalad7:mixinextras-common:${project.mixin_extras_version}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = "UTF-8"
+    it.options.release = 21
+}
+
+java {
+    withSourcesJar()
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
