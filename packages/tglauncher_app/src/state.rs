@@ -1,7 +1,7 @@
 //! [`AppChannel`] gives per-concern subscription a single `watch` channel woke every
 //! consumer and deep-cloned the inbox on every event
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::Arc;
 
 use freya::radio::RadioChannel;
@@ -477,6 +477,8 @@ impl LaunchBlock {
 pub struct GameState {
     pub stages: HashMap<i64, LaunchStage>,
     pub error: Option<String>,
+    /// Failures from the same batch that are waiting for the current dialog to close
+    pub queued_errors: VecDeque<String>,
     crashes: Vec<Arc<tglauncher_events::GameCrash>>,
     pub logs: HashMap<i64, Arc<Vec<Arc<str>>>>,
     /// Launches started from the UI but not yet answered by core which takes a few
@@ -505,6 +507,20 @@ impl GameState {
         self.shared_syncs
             .values()
             .any(|folders| folders.contains(folder))
+    }
+
+    /// Shows `message` right away, or queues it behind the dialog that is open
+    pub fn push_error(&mut self, message: String) {
+        if self.error.is_none() {
+            self.error = Some(message);
+        } else {
+            self.queued_errors.push(message);
+        }
+    }
+
+    /// Closes the visible error and promotes the next queued one
+    pub fn dismiss_error(&mut self) {
+        self.error = self.queued_errors.pop_front();
     }
 
     #[must_use]
@@ -663,6 +679,43 @@ mod tests {
         assert_eq!(opening_direction(&inbound, &[], From, Some(3)), None);
         assert_eq!(opening_direction(&inbound, &[], From, None), Some(Into));
         assert_eq!(opening_direction(&[], &[], Into, None), None);
+    }
+
+    #[test]
+    fn one_error_is_shown_and_the_rest_wait_their_turn() {
+        let mut game = GameState::default();
+
+        game.push_error("first".to_string());
+        game.push_error("second".to_string());
+        game.push_error("third".to_string());
+
+        assert_eq!(game.error.as_deref(), Some("first"));
+        assert_eq!(
+            game.queued_errors.iter().cloned().collect::<Vec<_>>(),
+            ["second", "third"]
+        );
+
+        game.dismiss_error();
+        assert_eq!(game.error.as_deref(), Some("second"));
+
+        game.dismiss_error();
+        assert_eq!(game.error.as_deref(), Some("third"));
+
+        game.dismiss_error();
+        assert_eq!(game.error, None);
+        assert!(game.queued_errors.is_empty());
+    }
+
+    #[test]
+    fn an_error_after_dismissing_the_last_one_shows_immediately() {
+        let mut game = GameState::default();
+
+        game.push_error("only".to_string());
+        game.dismiss_error();
+        game.push_error("later".to_string());
+
+        assert_eq!(game.error.as_deref(), Some("later"));
+        assert!(game.queued_errors.is_empty());
     }
 
     #[test]

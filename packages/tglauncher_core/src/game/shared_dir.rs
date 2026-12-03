@@ -490,7 +490,8 @@ async fn same_file(a: &Path, b: &Path) -> bool {
         tokio::fs::canonicalize(b).await,
     ) && ca == cb
     {
-        return false;
+        // identical canonical paths: definitely the same file
+        return true;
     }
     let same_size = match (tokio::fs::metadata(a).await, tokio::fs::metadata(b).await) {
         (Ok(ma), Ok(mb)) => ma.is_file() && mb.is_file() && ma.len() == mb.len(),
@@ -3956,5 +3957,48 @@ mod tests {
 
         assert!(ours.contains("from_manifest.jar"));
         assert!(!ours.contains("bsl.zip"));
+    }
+}
+
+#[cfg(test)]
+mod same_file_tests {
+    use super::same_file;
+
+    /// The strongest evidence that the cluster copy and the shared copy are the
+    /// same file: the shared copy must win and the duplicate is dropped.
+    #[tokio::test]
+    async fn identical_paths_are_the_same_file() {
+        let dir = std::env::temp_dir().join(format!(
+            "tglauncher-same-file-{}",
+            std::process::id()
+        ));
+        tokio::fs::create_dir_all(&dir).await.expect("temp dir");
+        let file = dir.join("mod.jar");
+        tokio::fs::write(&file, b"jar bytes").await.expect("write");
+
+        assert!(same_file(&file, &file).await);
+
+        // a relative path that canonicalizes to the same file must also match
+        let nested = dir.join(".").join("mod.jar");
+        assert!(same_file(&file, &nested).await);
+
+        tokio::fs::remove_dir_all(&dir).await.ok();
+    }
+
+    #[tokio::test]
+    async fn different_files_with_different_bytes_do_not_match() {
+        let dir = std::env::temp_dir().join(format!(
+            "tglauncher-same-file-diff-{}",
+            std::process::id()
+        ));
+        tokio::fs::create_dir_all(&dir).await.expect("temp dir");
+        let left = dir.join("left.jar");
+        let right = dir.join("right.jar");
+        tokio::fs::write(&left, b"aaaa").await.expect("write left");
+        tokio::fs::write(&right, b"bbbb").await.expect("write right");
+
+        assert!(!same_file(&left, &right).await);
+
+        tokio::fs::remove_dir_all(&dir).await.ok();
     }
 }

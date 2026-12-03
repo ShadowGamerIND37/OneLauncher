@@ -158,9 +158,26 @@ async fn wait_for_redirect(pending: &PendingBrowserLogin) -> Result<String, Mine
             .await
             .map_err(|err| MinecraftAuthError::LoopbackBind(err.to_string()))?;
 
-        let mut buf = [0u8; 2048];
-        let read = stream.read(&mut buf).await.unwrap_or(0);
-        let request = String::from_utf8_lossy(&buf[..read]);
+        // the request line can arrive split across TCP segments: read until the
+        // end of the headers so the authorization code is never truncated
+        let mut buf = Vec::with_capacity(2048);
+        let mut chunk = [0u8; 1024];
+        loop {
+            let read = match tokio::time::timeout(
+                std::time::Duration::from_secs(5),
+                stream.read(&mut chunk),
+            )
+            .await
+            {
+                Ok(Ok(0) | Err(_)) | Err(_) => break,
+                Ok(Ok(read)) => read,
+            };
+            buf.extend_from_slice(&chunk[..read]);
+            if buf.windows(4).any(|w| w == b"\r\n\r\n") || buf.len() >= 16 * 1024 {
+                break;
+            }
+        }
+        let request = String::from_utf8_lossy(&buf);
         let Some(target) = request.split_whitespace().nth(1) else {
             respond(&mut stream, RedirectPage::Waiting).await;
             continue;
@@ -181,8 +198,13 @@ async fn wait_for_redirect(pending: &PendingBrowserLogin) -> Result<String, Mine
                 match key.as_ref() {
                     "code" => code = Some(value.into_owned()),
                     "state" => state = Some(value.into_owned()),
+                    // the machine-readable code wins: downstream classification
+                    // matches on access_denied/consent_required, and Microsoft
+                    // always sends a human-readable description alongside it
                     "error" => error = Some(value.into_owned()),
-                    "error_description" => error = Some(value.into_owned()),
+                    "error_description" => {
+                        tracing::debug!(description = %value, "browser authorization error description");
+                    }
                     _ => {}
                 }
             }

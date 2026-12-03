@@ -515,17 +515,23 @@ impl JavaService {
                 .list_arch_packages(Some(major), arch, &self.net)
                 .await;
             let package = match &packages {
-                Ok(packages) => match packages
-                    .iter()
-                    .find(|p| p.java_version.first() == Some(&major))
-                    .or_else(|| packages.first())
-                {
-                    Some(package) => package,
-                    None => {
-                        tracing::warn!(?vendor, major, ?arch, "no packages found");
+                Ok(packages) => {
+                    // Never fall back to another major: downloading a ~200 MB JDK
+                    // only to fail the version check wastes time and bandwidth
+                    let Some(package) = packages
+                        .iter()
+                        .find(|p| p.java_version.first() == Some(&major))
+                    else {
+                        tracing::warn!(
+                            ?vendor,
+                            major,
+                            ?arch,
+                            "vendor has no build of this major for this arch"
+                        );
                         continue;
-                    }
-                },
+                    };
+                    package
+                }
                 Err(err) => {
                     tracing::warn!(?vendor, major, "failed to query packages: {err}");
                     continue;

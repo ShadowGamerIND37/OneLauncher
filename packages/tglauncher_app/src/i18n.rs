@@ -1,5 +1,5 @@
 use std::cell::Cell;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::fmt::Display;
 use std::sync::{LazyLock, RwLock};
 
@@ -9,7 +9,26 @@ pub(crate) static EN_US: LazyLock<HashMap<String, String>> = LazyLock::new(|| {
     serde_json::from_str(include_str!("../lang/en_us.json")).expect("lang/en_us.json is valid")
 });
 
-static ACTIVE: RwLock<Option<&'static HashMap<String, String>>> = RwLock::new(None);
+/// Installed table: keys and values are interned, so re-installing a language
+/// (switch, refresh, same text seen again) never leaks a second copy.
+static ACTIVE: RwLock<Option<HashMap<&'static str, &'static str>>> = RwLock::new(None);
+
+/// Every distinct translation string ever installed. Bounded by the number of
+/// distinct strings across all languages, not by the number of installs.
+static INTERNED: LazyLock<std::sync::Mutex<HashSet<&'static str>>> =
+    LazyLock::new(|| std::sync::Mutex::new(HashSet::new()));
+
+fn intern(text: &str) -> &'static str {
+    let mut interned = INTERNED.lock().unwrap_or_else(|e| e.into_inner());
+    // the pattern dereferences the &&'static str the set hands back, so the
+    // returned lifetime really is 'static instead of the borrow's
+    if let Some(&existing) = interned.get(text) {
+        return existing;
+    }
+    let leaked: &'static str = Box::leak(text.to_owned().into_boxed_str());
+    interned.insert(leaked);
+    leaked
+}
 
 thread_local! {
     static REVISION: Cell<Option<State<u32>>> = const { Cell::new(None) };
@@ -24,12 +43,20 @@ pub fn source() -> &'static HashMap<String, String> {
 }
 
 pub fn install(table: Option<HashMap<String, String>>) {
-    let table = table.map(|table| &*Box::leak(Box::new(table)));
+    // Intern once per install: switching languages repeatedly reuses the same
+    // 'static strings instead of leaking a fresh table every time.
+    let table = table.map(|table| {
+        table
+            .into_iter()
+            .map(|(key, value)| (intern(&key), intern(&value)))
+            .collect::<HashMap<_, _>>()
+    });
     *ACTIVE.write().unwrap_or_else(|e| e.into_inner()) = table;
 }
 
 pub fn coverage() -> Option<u32> {
-    let active = (*ACTIVE.read().unwrap_or_else(|e| e.into_inner()))?;
+    let guard = ACTIVE.read().unwrap_or_else(|e| e.into_inner());
+    let active = guard.as_ref()?;
     Some((active.len() * 100 / EN_US.len().max(1)) as u32)
 }
 
@@ -63,10 +90,11 @@ pub fn t(key: &'static str) -> &'static str {
             let _ = revision.try_read();
         }
     });
-    let active = *ACTIVE.read().unwrap_or_else(|e| e.into_inner());
-    if let Some(value) = active.and_then(|table| table.get(key)) {
+    let guard = ACTIVE.read().unwrap_or_else(|e| e.into_inner());
+    if let Some(value) = guard.as_ref().and_then(|table| table.get(key)) {
         return value;
     }
+    drop(guard);
     match EN_US.get(key) {
         Some(value) => value,
         None => {

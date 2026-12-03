@@ -1485,7 +1485,8 @@ impl Actions {
 
     pub fn send_chat_message(&self, group_id: i32, content: impl Into<String>) {
         let content = content.into().trim().to_string();
-        if content.is_empty() || content.len() > MAX_MESSAGE_LENGTH {
+        // char count, matching the composer: byte length rejected emoji/CJK early
+        if content.trim().is_empty() || content.chars().count() > MAX_MESSAGE_LENGTH {
             return;
         }
 
@@ -1530,7 +1531,8 @@ impl Actions {
 
     pub fn edit_chat_message(&self, group_id: i32, message_id: i64, content: impl Into<String>) {
         let content = content.into().trim().to_string();
-        if content.is_empty() || content.len() > MAX_MESSAGE_LENGTH {
+        // char count, matching the composer: byte length rejected emoji/CJK early
+        if content.trim().is_empty() || content.chars().count() > MAX_MESSAGE_LENGTH {
             return;
         }
 

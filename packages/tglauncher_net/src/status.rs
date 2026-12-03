@@ -147,7 +147,11 @@ pub async fn check_service_status(requester: &RequestClient) -> ServiceStatus {
                     .as_str()
                     .map(|s| s == "operational")
             })
-            .unwrap_or(true),
+            // an unreadable payload is not a health signal: don't claim "up"
+            .unwrap_or_else(|| {
+                tracing::warn!("could not parse the TG status page response");
+                false
+            }),
         Err(_) => false,
     };
 

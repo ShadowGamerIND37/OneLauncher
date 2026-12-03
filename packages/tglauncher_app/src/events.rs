@@ -158,7 +158,7 @@ impl EventPump {
         let mut engine_events = Vec::new();
         let mut stages: Vec<(i64, LaunchStage)> = Vec::new();
         let mut logs: Vec<(i64, String)> = Vec::new();
-        let mut failed: Option<(i64, String)> = None;
+        let mut failed: Vec<(i64, String)> = Vec::new();
         let mut crashed: Vec<tglauncher_events::GameCrash> = Vec::new();
         let mut login: Option<Option<LoginProgress>> = None;
         let mut storage_scan: Option<Option<StorageScanProgress>> = None;
@@ -201,7 +201,9 @@ impl EventPump {
                     message,
                 }) => {
                     folded.saw_stage = true;
-                    failed = Some((cluster_id, message));
+                    // a batch can carry failures for several clusters: keep them
+                    // all, otherwise the earlier ones stay stuck on "Starting"
+                    failed.push((cluster_id, message));
                 }
                 Event::Game(GameEvent::Crashed(crash)) => crashed.push(*crash),
                 Event::Progress(ProgressEvent::Update {
@@ -232,7 +234,7 @@ impl EventPump {
             }
         }
 
-        if stages.is_empty() && failed.is_none() && crashed.is_empty() {
+        if stages.is_empty() && failed.is_empty() && crashed.is_empty() {
             pending_logs.extend(logs);
         } else {
             let mut guard = self.station.write_channel(AppChannel::Game);
@@ -414,7 +416,7 @@ fn apply_game_status(
     pending_logs: &mut Vec<(i64, String)>,
     stages: Vec<(i64, LaunchStage)>,
     logs: Vec<(i64, String)>,
-    failed: Option<(i64, String)>,
+    failed: Vec<(i64, String)>,
     crashed: Vec<tglauncher_events::GameCrash>,
 ) -> bool {
     // Logs from earlier batches must land before Checking resets the buffer.
@@ -429,9 +431,9 @@ fn apply_game_status(
         }
     }
     append_game_logs(game, logs);
-    if let Some((cluster_id, message)) = failed {
+    for (cluster_id, message) in failed {
         game.stages.insert(cluster_id, LaunchStage::Exited);
-        game.error = Some(message);
+        game.push_error(message);
     }
     let mut show_crash = false;
     for crash in crashed {
@@ -458,7 +460,7 @@ mod tests {
             &mut pending,
             vec![(1, LaunchStage::Checking)],
             vec![(1, "new session".into())],
-            None,
+            Vec::new(),
             Vec::new(),
         );
 
@@ -478,7 +480,7 @@ mod tests {
             &mut pending,
             Vec::new(),
             vec![(1, "third".into())],
-            Some((1, "launch failed".into())),
+            vec![(1, "launch failed".into())],
             Vec::new(),
         );
 
@@ -487,6 +489,32 @@ mod tests {
         assert_eq!(lines, ["first", "second", "third"]);
         assert_eq!(game.stage(1), Some(LaunchStage::Exited));
         assert_eq!(game.error.as_deref(), Some("launch failed"));
+    }
+
+    #[test]
+    fn every_failure_in_a_batch_reaches_the_dialog() {
+        let mut game = GameState::default();
+        let mut pending = Vec::new();
+
+        apply_game_status(
+            &mut game,
+            &mut pending,
+            Vec::new(),
+            Vec::new(),
+            vec![
+                (1, "first instance failed".into()),
+                (2, "second instance failed".into()),
+            ],
+            Vec::new(),
+        );
+
+        assert_eq!(game.stage(1), Some(LaunchStage::Exited));
+        assert_eq!(game.stage(2), Some(LaunchStage::Exited));
+        assert_eq!(game.error.as_deref(), Some("first instance failed"));
+        assert_eq!(
+            game.queued_errors.iter().cloned().collect::<Vec<_>>(),
+            vec!["second instance failed".to_string()]
+        );
     }
 }
 
