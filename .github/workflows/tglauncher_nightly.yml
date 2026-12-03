@@ -180,7 +180,16 @@ jobs:
             df -h / /home . 2>/dev/null || true
             du -sh target 2>/dev/null || true
             ls -la packages/tglauncher_app/icons/generated 2>&1 || true
-            summary="$(grep -v '^\s*$' packager.log | tail -n 25)"
+            # The AppImage bundler's own step is a `chmod -R` over the AppDir,
+            # which fails when an entry in it is a symlink to something that is
+            # not there any more - so name those entries.
+            appdir="target/release/.cargo-packager/appimage"
+            if [ -d "$appdir" ]; then
+              echo "--- dangling symlinks in $appdir ---"
+              find "$appdir" -xtype l -print 2>/dev/null | head -n 40 || true
+            fi
+            # Annotations are single-line: join the tail, drop the escapes.
+            summary="$(grep -v '^[[:space:]]*$' packager.log | tail -n 25 | tr '\n' ' ' | tr -s ' ')"
             echo "::error title=cargo packager failed (exit $status)::${summary//'%'/'%25'}"
             exit "$status"
           fi
