@@ -457,17 +457,23 @@ async fn adopt_into_global(own_root: &Path, global_root: &Path) {
 
         while let Ok(Some(entry)) = entries.next_entry().await {
             let name = entry.file_name();
+            let in_shared = shared.join(&name);
+
+            // A link in the cluster to something shaped like the shared entry is
+            // stale - unless it is the shared entry. That last case matters when
+            // the shared folder is a link back into the cluster: dropping the
+            // cluster's link would take the shared folder's only copy with it.
             if entry.file_type().await.is_ok_and(|t| t.is_symlink())
-                && polyio::symlink_metadata(shared.join(&name)).await.is_ok()
+                && polyio::symlink_metadata(&in_shared).await.is_ok()
+                && !same_file(&entry.path(), &in_shared).await
+                && !is_note(&name.to_string_lossy())
             {
                 if polyio::remove_file(entry.path()).await.is_err() {
                     polyio::remove_symlink_dir(entry.path()).await.ok();
                 }
                 continue;
             }
-            if same_file(&entry.path(), &shared.join(&name)).await
-                || is_note(&name.to_string_lossy())
-            {
+            if same_file(&entry.path(), &in_shared).await || is_note(&name.to_string_lossy()) {
                 polyio::remove_file(entry.path()).await.ok();
                 continue;
             }

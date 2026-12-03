@@ -1341,20 +1341,9 @@ pub fn error_file_argument(crash_dir: &str) -> String {
     format!("-XX:ErrorFile={crash_dir}%p.log")
 }
 
-/// Returns the first `%t` in the basename of a log name, if any. `%p` is the
-/// pid placeholder we emit ourselves, so only extra placeholders are suspicious.
-#[must_use]
-pub fn percent_free_basename(log_name: &str) -> Option<String> {
-    let basename = log_name
-        .rsplit(|ch| ch == '/' || ch == '\\')
-        .next()
-        .unwrap_or(log_name);
-    basename.find("%t").map(|at| basename[..at].to_owned())
-}
-
 #[cfg(test)]
 mod error_file_tests {
-    use super::{error_file_argument, percent_free_basename};
+    use super::error_file_argument;
 
     /// A '%' in a *directory* component is safe: HotSpot only scans the basename
     /// for %p/%t, so the path must reach the JVM untouched.
@@ -1387,15 +1376,6 @@ mod error_file_tests {
             .expect("basename");
         assert_eq!(basename, "hs_err_pid%p.log");
         assert_eq!(basename.matches('%').count(), 1);
-    }
-
-    #[test]
-    fn detects_a_basename_that_would_be_expanded() {
-        assert_eq!(percent_free_basename("hs_err_pid%p.log"), None);
-        assert_eq!(
-            percent_free_basename("hs_err_%t_pid%p.log").as_deref(),
-            Some("%t_")
-        );
     }
 }
 
