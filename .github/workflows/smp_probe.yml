@@ -8,6 +8,9 @@ on:
       - '.github/workflows/smp_probe.yml'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -17,22 +20,33 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Maven probe (record real failure)
+      - name: Maven probe
         continue-on-error: true
         shell: bash
-        run: mvn -B -f mods/smpessentials/pom.xml compile 2>&1 | tail -40
+        run: mvn -B -f mods/smpessentials/pom.xml compile > /tmp/maven.log 2>&1; echo "mvn exit: $?"
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14.3'
       - name: Gradle (Loom) build
+        continue-on-error: true
+        shell: bash
+        run: gradle -p mods/smpessentials build --no-daemon > /tmp/gradle.log 2>&1; echo "gradle exit: $?"
+      - name: Push logs + jars to mod-debug branch
+        if: always()
         shell: bash
         run: |
-          set -o pipefail
-          gradle -p mods/smpessentials build --no-daemon --stacktrace 2>&1 | tee /tmp/gradle.log | tail -150
-      - name: Upload log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: smp-logs
-          path: /tmp/gradle.log
+          set -uo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/out
+          cp /tmp/maven.log /tmp/gradle.log /tmp/out/ 2>/dev/null || true
+          find mods/smpessentials/build/libs -maxdepth 1 -name '*.jar' -exec cp {} /tmp/out/ \; 2>/dev/null || true
+          git checkout --orphan mod-debug-smplogs
+          git rm -rf --cached . -q
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/out/* . 2>/dev/null || true
+          git add -A
+          git commit -qm "smp logs from ${{ github.sha }}"
+          git push --force origin HEAD:refs/heads/mod-debug-smplogs
