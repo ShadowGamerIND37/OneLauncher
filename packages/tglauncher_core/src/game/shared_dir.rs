@@ -460,12 +460,14 @@ async fn adopt_into_global(own_root: &Path, global_root: &Path) {
             let in_shared = shared.join(&name);
 
             // A link in the cluster to something shaped like the shared entry is
-            // stale - unless it is the shared entry. That last case matters when
-            // the shared folder is a link back into the cluster: dropping the
-            // cluster's link would take the shared folder's only copy with it.
+            // stale - unless it is a link the shared folder itself points at (a
+            // link to a cache file, not to the shared entry), or the shared
+            // folder is a link back into the cluster. Dropping either would take
+            // the file the shared folder plays with it.
             if entry.file_type().await.is_ok_and(|t| t.is_symlink())
                 && polyio::symlink_metadata(&in_shared).await.is_ok()
                 && !same_file(&entry.path(), &in_shared).await
+                && !shared_points_at(entry.path().as_path(), &in_shared).await
                 && !is_note(&name.to_string_lossy())
             {
                 if polyio::remove_file(entry.path()).await.is_err() {
@@ -488,6 +490,17 @@ async fn adopt_into_global(own_root: &Path, global_root: &Path) {
             }
         }
     }
+}
+
+/// Whether the shared entry resolves to the same file as `own` - either because
+/// the shared entry is a link to it, or because `own` is reachable through the
+/// shared folder's own link (a link to a shared link).
+async fn shared_points_at(own: &Path, in_shared: &Path) -> bool {
+    let direct = matches!(
+        polyio::read_link(in_shared).await,
+        Ok(target) if same_file(&target, own).await
+    );
+    direct || same_file(in_shared, own).await
 }
 
 async fn same_file(a: &Path, b: &Path) -> bool {
