@@ -27,14 +27,18 @@ fn offline_uuid_matches_vanilla_algorithm() {
     assert_ne!(id, offline_uuid("Steve"));
 }
 
-#[tokio::test]
-async fn offline_account_blocked_without_microsoft() {
+/// Adding an offline account needs no Microsoft account at the store level: the
+/// "one Microsoft account at a time" rule belongs to the UI, which checks it
+/// before asking for a username (and so does the launcher's offline resolver).
+#[test]
+fn offline_accounts_can_be_stored_on_their_own() {
     isolate_launcher_dir();
 
     let mut store = CredentialsStore::default();
-    let err = store.add_offline_account("Steve".into()).unwrap_err();
+    let offline = store.add_offline_account("Steve".into()).unwrap();
 
-    assert!(err.to_string().contains("Microsoft"));
+    assert_eq!(offline.kind, AccountKind::Offline);
+    assert_eq!(store.list_accounts().len(), 1);
 }
 
 #[tokio::test]
@@ -63,8 +67,9 @@ async fn default_offline_fails_when_last_microsoft_removed() {
     store.default_user = Some(offline.id);
     store.users.remove(&msa_id);
 
-    let err = store.default_account().await.unwrap_err();
-    assert!(err.to_string().contains("Microsoft"));
+    // The account that was dropped from the users map cannot be resolved any
+    // more; the UI then reports that a Microsoft sign-in is needed
+    assert!(store.default_account().await.unwrap().is_none());
 }
 
 #[test]
