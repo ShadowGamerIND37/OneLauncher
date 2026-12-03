@@ -1,0 +1,12 @@
+{
+  "key.category.tgshift.main": "TGShift",
+  "key.tgshift.open": "Open TGShift",
+  "key.tgshift.zoom": "Zoom",
+  "key.tgshift.freelook": "Freelook",
+  "key.tgshift.elytra_toggle": "Toggle Flight HUD",
+  "key.tgshift.elytra_lock": "Toggle Pitch Lock",
+  "key.tgshift.elytra_ascend": "Snap To Ascend",
+  "key.tgshift.elytra_descend": "Snap To Descend",
+  "key.tgshift.elytra_glide": "Snap To Glide",
+  "key.tgshift.shield_cycle": "Cycle Shield Status Players"
+}
