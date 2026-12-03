@@ -514,13 +514,20 @@ impl GameState {
         if self.error.is_none() {
             self.error = Some(message);
         } else {
-            self.queued_errors.push(message);
+            self.queued_errors.push_back(message);
         }
     }
 
     /// Closes the visible error and promotes the next queued one
     pub fn dismiss_error(&mut self) {
         self.error = self.queued_errors.pop_front();
+    }
+
+    /// Drops the visible error and everything queued behind it. A new launch
+    /// starts with a clean slate, so yesterday's failures do not pop up later.
+    pub fn clear_errors(&mut self) {
+        self.error = None;
+        self.queued_errors.clear();
     }
 
     #[must_use]

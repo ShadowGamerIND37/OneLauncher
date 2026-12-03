@@ -424,7 +424,7 @@ fn apply_game_status(
     for (cluster_id, stage) in stages {
         game.stages.insert(cluster_id, stage);
         if stage == LaunchStage::Checking {
-            game.error = None;
+            game.clear_errors();
             game.clear_crash(cluster_id);
             game.logs
                 .insert(cluster_id, std::sync::Arc::new(Vec::new()));
