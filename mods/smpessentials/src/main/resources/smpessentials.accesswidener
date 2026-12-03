@@ -1,0 +1,4 @@
+accessWidener	v2	named
+
+# KeyMapping's reset helper is protected upstream and is called from the mixin.
+accessible	method	net/minecraft/class_304	method_1425	()V

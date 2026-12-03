@@ -1,0 +1,12 @@
+{
+  "key.category.smpessentials.main": "SMP Essentials",
+  "key.smpessentials.open": "Open SMP Essentials",
+  "key.smpessentials.zoom": "Zoom",
+  "key.smpessentials.freelook": "Freelook",
+  "key.smpessentials.elytra_toggle": "Toggle Flight HUD",
+  "key.smpessentials.elytra_lock": "Toggle Pitch Lock",
+  "key.smpessentials.elytra_ascend": "Snap To Ascend",
+  "key.smpessentials.elytra_descend": "Snap To Descend",
+  "key.smpessentials.elytra_glide": "Snap To Glide",
+  "key.smpessentials.shield_cycle": "Cycle Shield Status Players"
+}
