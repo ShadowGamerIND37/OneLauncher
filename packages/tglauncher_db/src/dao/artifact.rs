@@ -1165,7 +1165,10 @@ mod tests {
             .execute(&mut *conn)
             .await
             .expect("disable foreign keys");
-        sqlx::query!("DELETE FROM artifacts WHERE hash = ?", "hash_local")
+        // runtime API: this statement only exists in the test, so compiling the
+        // test target offline must not need a .sqlx cache entry for it
+        sqlx::query("DELETE FROM artifacts WHERE hash = ?")
+            .bind("hash_local")
             .execute(&mut *conn)
             .await
             .expect("drop artifact row");
