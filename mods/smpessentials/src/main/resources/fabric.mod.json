@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "smpessentials",
+  "version": "1.0-1.21.11",
+  "name": "SMP Essentials",
+  "description": "Client-side HUD, PvP and quality-of-life essentials with a movable, resizable HUD editor (Right Shift).",
+  "authors": [],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/smpessentials/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "pl.smpessentials.SMPEssentials"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "smpessentials.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  }
+}

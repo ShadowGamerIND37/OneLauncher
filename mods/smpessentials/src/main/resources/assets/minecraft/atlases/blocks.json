@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "smpessentials:block/cobweb_outline_lite"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "smpessentials:block/cobweb_outline_thick"
+    }
+  ]
+}
