@@ -17,7 +17,7 @@ public abstract class LivingEntityMixin {
    )
    private void smpe$jump(CallbackInfo ci) {
       class_310 minecraft = class_310.method_1551();
-      if (this == minecraft.field_1724) {
+      if ((Object)this == minecraft.field_1724) {
          JumpResetHud.onJump(minecraft.field_1724.field_6012);
       }
 
@@ -29,7 +29,7 @@ public abstract class LivingEntityMixin {
    )
    private void smpe$damage(class_1282 source, CallbackInfo ci) {
       class_310 minecraft = class_310.method_1551();
-      if (this == minecraft.field_1724) {
+      if ((Object)this == minecraft.field_1724) {
          JumpResetHud.onHurt(minecraft.field_1724.field_6012);
       }
 

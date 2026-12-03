@@ -39,7 +39,7 @@ public abstract class AbstractContainerScreenMixin {
       at = {@At("HEAD")}
    )
    private void smpe$mouseClicked(class_11909 event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
-      MouseTweaks.onMouseClicked((class_465)this, event.comp_4798(), event.comp_4799(), event.method_74245());
+      MouseTweaks.onMouseClicked((class_465)(Object)this, event.comp_4798(), event.comp_4799(), event.method_74245());
    }
 
    @Inject(
@@ -47,7 +47,7 @@ public abstract class AbstractContainerScreenMixin {
       at = {@At("HEAD")}
    )
    private void smpe$mouseDragged(class_11909 event, double dragX, double dragY, CallbackInfoReturnable<Boolean> cir) {
-      MouseTweaks.onMouseDrag((class_465)this, event.comp_4798(), event.comp_4799(), event.method_74245());
+      MouseTweaks.onMouseDrag((class_465)(Object)this, event.comp_4798(), event.comp_4799(), event.method_74245());
    }
 
    @Inject(
@@ -55,7 +55,7 @@ public abstract class AbstractContainerScreenMixin {
       at = {@At("HEAD")}
    )
    private void smpe$mouseReleased(class_11909 event, CallbackInfoReturnable<Boolean> cir) {
-      MouseTweaks.onMouseReleased((class_465)this, event.comp_4798(), event.comp_4799(), event.method_74245());
+      MouseTweaks.onMouseReleased((class_465)(Object)this, event.comp_4798(), event.comp_4799(), event.method_74245());
    }
 
    @Inject(
@@ -65,7 +65,7 @@ public abstract class AbstractContainerScreenMixin {
    )
    private void smpe$mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY, CallbackInfoReturnable<Boolean> cir) {
       if (!cir.getReturnValueZ()) {
-         if (MouseTweaks.onMouseScrolled((class_465)this, mouseX, mouseY, scrollY)) {
+         if (MouseTweaks.onMouseScrolled((class_465)(Object)this, mouseX, mouseY, scrollY)) {
             cir.setReturnValue(true);
          }
 

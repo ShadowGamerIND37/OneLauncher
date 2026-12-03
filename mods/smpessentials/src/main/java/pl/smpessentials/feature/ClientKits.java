@@ -57,6 +57,7 @@ import net.minecraft.class_9290;
 import net.minecraft.class_9304;
 import net.minecraft.class_9326;
 import net.minecraft.class_9334;
+import net.minecraft.class_9334;
 import pl.smpessentials.SMPEssentials;
 
 public class ClientKits {
@@ -330,11 +331,11 @@ public class ClientKits {
    }
 
    public static String extraNbt(class_1799 stack) {
-      Object var2 = class_1799.field_24671.encodeStart(nbtOps(), stack).result().orElse((Object)null);
+      Object var2 = class_1799.field_24671.encodeStart(nbtOps(), stack).result().orElse(null);
       if (!(var2 instanceof class_2487 tag)) {
          return "";
       } else {
-         class_2487 components = (class_2487)tag.method_10562("components").orElse((Object)null);
+         class_2487 components = tag.method_10562("components").orElse(null);
          if (components == null) {
             return "";
          } else {
@@ -384,7 +385,7 @@ public class ClientKits {
       JsonObject enchantments = new JsonObject();
 
       for(Object2IntMap.Entry<class_6880<class_1887>> entry : stack.method_58657().method_57539()) {
-         ((class_6880)entry.getKey()).method_40230().ifPresent((key) -> enchantments.addProperty(key.method_29177().toString(), entry.getIntValue()));
+         entry.getKey().method_40230().ifPresent((key) -> enchantments.addProperty(key.method_29177().toString(), entry.getIntValue()));
       }
 
       if (enchantments.size() > 0) {
@@ -486,8 +487,7 @@ public class ClientKits {
             JsonElement nbt = spec.get("nbt");
             if (nbt != null && nbt.isJsonPrimitive() && !nbt.getAsString().isBlank()) {
                try {
-                  Optional var10000 = class_9326.field_49589.parse(nbtOps(), class_2522.method_67315(nbt.getAsString())).result();
-                  Objects.requireNonNull(stack);
+                  Optional<class_9334> var10000 = class_9326.field_49589.parse(nbtOps(), class_2522.method_67315(nbt.getAsString())).result();
                   var10000.ifPresent(stack::method_57366);
                } catch (Exception var20) {
                   SMPEssentials.LOGGER.warn("Ignoring unreadable kit item data on {}", id.getAsString());
@@ -703,7 +703,7 @@ public class ClientKits {
 
    public static String itemString(class_1799 stack) {
       StringBuilder text = new StringBuilder(class_7923.field_41178.method_10221(stack.method_7909()).toString());
-      class_2520 encoded = (class_2520)class_9326.field_49589.encodeStart(nbtOps(), stack.method_57380()).result().orElse((Object)null);
+      class_2520 encoded = class_9326.field_49589.encodeStart(nbtOps(), stack.method_57380()).result().orElse(null);
       if (encoded instanceof class_2487 components) {
          if (!components.method_33133()) {
             List<String> parts = new ArrayList();

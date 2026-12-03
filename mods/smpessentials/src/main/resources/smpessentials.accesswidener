@@ -1,0 +1,5 @@
+accessWidener	v2	named
+
+# Byte-buffer codec registration helper used for the custom AppleSkin-ish food
+# payload; it is package-private upstream.
+accessible	method	net/minecraft/class_11631	method_72763	(Lnet/minecraft/class_2960;Lnet/minecraft/class_11632;)Lnet/minecraft/class_11632;

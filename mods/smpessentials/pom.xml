@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SMP Essentials build.
+
+  Fabric mods are built with Gradle + Fabric Loom: Loom downloads the official
+  Minecraft jar, merges client+server and remaps it to intermediary (the names the
+  sources use). None of that exists as a Maven plugin, and "net.fabricmc:intermediary"
+  on the Fabric maven is only the *mapping file*, not a usable Minecraft jar - so a
+  plain Maven-only compile of this mod cannot resolve `net.minecraft.class_*`.
+
+  This POM therefore wraps the Loom build so `mvn package` works:
+    1. exec-maven-plugin  -> `gradle build` (Loom does the remapping)
+    2. antrun             -> copies the built mod jar to target/<finalName>.jar
+-->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -6,90 +19,60 @@
 
   <groupId>pl.smpessentials</groupId>
   <artifactId>smpessentials</artifactId>
-  <version>1.0+1.21.11</version>
-  <packaging>jar</packaging>
+  <version>1.0-1.21.11</version>
+  <packaging>pom</packaging>
   <name>SMP Essentials</name>
-  <description>Client-side HUD, PvP and quality-of-life essentials (Fabric 1.21.11).</description>
+  <description>Client-side HUD, PvP and quality-of-life essentials for Fabric 1.21.11.</description>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.release>21</maven.compiler.release>
-    <minecraft.version>1.21.11</minecraft.version>
-    <loader.version>0.17.3</loader.version>
-    <fabric.api.version>0.141.6+1.21.11</fabric.api.version>
-    <intermediary.version>1.21.11:v2</intermediary.version>
+    <gradle.executable>gradle</gradle.executable>
+    <gradle.task>build</gradle.task>
+    <built.jar>${project.basedir}/build/libs/smpessentials-1.0+1.21.11.jar</built.jar>
   </properties>
 
-  <repositories>
-    <repository>
-      <id>fabric</id>
-      <url>https://maven.fabricmc.net/</url>
-    </repository>
-    <repository>
-      <id>central</id>
-      <url>https://repo.maven.apache.org/maven2</url>
-    </repository>
-  </repositories>
-
-  <dependencies>
-    <!-- Intermediary-named Minecraft (what Loom's minecraft-merged-intermediary jar provides). -->
-    <dependency>
-      <groupId>net.fabricmc</groupId>
-      <artifactId>intermediary</artifactId>
-      <version>${intermediary.version}</version>
-      <type>v2</type>
-      <scope>provided</scope>
-    </dependency>
-    <dependency>
-      <groupId>net.fabricmc</groupId>
-      <artifactId>fabric-loader</artifactId>
-      <version>${loader.version}</version>
-      <scope>provided</scope>
-    </dependency>
-    <dependency>
-      <groupId>net.fabricmc.fabric-api</groupId>
-      <artifactId>fabric-api</artifactId>
-      <version>${fabric.api.version}</version>
-      <scope>provided</scope>
-    </dependency>
-    <dependency>
-      <groupId>io.github.llamalad7</groupId>
-      <artifactId>mixinextras-common</artifactId>
-      <version>0.5.1</version>
-      <scope>provided</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.spongepowered</groupId>
-      <artifactId>mixin</artifactId>
-      <version>0.8.7</version>
-      <scope>provided</scope>
-    </dependency>
-  </dependencies>
-
   <build>
-    <finalName>smpessentials-${project.version}</finalName>
-    <resources>
-      <resource>
-        <directory>src/main/resources</directory>
-        <filtering>false</filtering>
-      </resource>
-    </resources>
     <plugins>
       <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.13.0</version>
-        <configuration>
-          <release>21</release>
-          <compilerArgs>
-            <arg>-Xlint:-processing</arg>
-          </compilerArgs>
-        </configuration>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.3.0</version>
+        <executions>
+          <execution>
+            <id>loom-build</id>
+            <phase>compile</phase>
+            <goals><goal>exec</goal></goals>
+            <configuration>
+              <executable>${gradle.executable}</executable>
+              <workingDirectory>${project.basedir}</workingDirectory>
+              <arguments>
+                <argument>--no-daemon</argument>
+                <argument>${gradle.task}</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-jar-plugin</artifactId>
-        <version>3.4.1</version>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <version>3.1.0</version>
+        <executions>
+          <execution>
+            <id>collect-mod-jar</id>
+            <phase>package</phase>
+            <goals><goal>run</goal></goals>
+            <configuration>
+              <target>
+                <mkdir dir="${project.build.directory}"/>
+                <copy file="${built.jar}"
+                      tofile="${project.build.directory}/smpessentials-${project.version}.jar"
+                      failonerror="true"/>
+                <echo>Mod jar: ${project.build.directory}/smpessentials-${project.version}.jar</echo>
+              </target>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
     </plugins>
   </build>

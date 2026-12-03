@@ -141,7 +141,7 @@ public class ShulkerPreview {
          }
       }
 
-      merged.sort(Comparator.comparingInt((entryx) -> entryx.stack().method_7947()).reversed().thenComparingInt(Merged::firstSlot));
+      merged.sort(Comparator.comparingInt((Merged entryx) -> entryx.stack().method_7947()).reversed().thenComparingInt(Merged::firstSlot));
       List<class_1799> stacks = new ArrayList();
 
       for(Merged entry : merged) {

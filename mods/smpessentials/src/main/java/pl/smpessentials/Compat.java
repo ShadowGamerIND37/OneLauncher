@@ -55,7 +55,7 @@ public class Compat {
 
    public static List<class_1799> filled(class_9288 contents) {
       List<class_1799> items = new ArrayList();
-      Iterable var10000 = contents.method_59715();
+      Iterable<class_1799> var10000 = contents.method_59715();
       Objects.requireNonNull(items);
       var10000.forEach(items::add);
       return items;
@@ -63,7 +63,7 @@ public class Compat {
 
    public static List<class_1799> slots(class_9288 contents) {
       List<class_1799> items = new ArrayList();
-      Stream var10000 = contents.method_57489().map(class_1799::method_7972);
+      Stream<class_1799> var10000 = contents.method_57489().map(class_1799::method_7972);
       Objects.requireNonNull(items);
       var10000.forEach(items::add);
       return items;
@@ -71,7 +71,7 @@ public class Compat {
 
    public static List<class_1799> bundle(class_9276 contents) {
       List<class_1799> items = new ArrayList();
-      Iterable var10000 = contents.method_59708();
+      Iterable<class_1799> var10000 = contents.method_59708();
       Objects.requireNonNull(items);
       var10000.forEach(items::add);
       return items;

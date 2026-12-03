@@ -35,7 +35,7 @@ public abstract class KeyMappingMixin {
                }
             }
 
-            ((KeyMappingMixin)mapping).method_1425();
+            mapping.method_1425();
          }
 
          ci.cancel();

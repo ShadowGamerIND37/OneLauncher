@@ -460,9 +460,9 @@ public class ModulesScreen extends class_437 {
                   }
 
                   if (row.type == 2) {
-                     Setting buttonHover = row.setting;
-                     if (buttonHover instanceof Setting.KeySetting) {
-                        Setting.KeySetting key = (Setting.KeySetting)buttonHover;
+                     Setting setting = row.setting;
+                     if (setting instanceof Setting.KeySetting) {
+                        Setting.KeySetting key = (Setting.KeySetting)setting;
                         class_304 mapping = (class_304)key.mapping.get();
                         String label = this.listening == key ? "> Press a key <" : (mapping == null ? "-" : mapping.method_16007().getString());
                         boolean buttonHover = hover && Theme.inside((double)mouseX, (double)mouseY, right - 130, y + 3, 130, 16);
@@ -485,9 +485,9 @@ public class ModulesScreen extends class_437 {
                   }
 
                   if (row.type == 2) {
-                     Setting buttonHover = row.setting;
-                     if (buttonHover instanceof Setting.ModeSetting) {
-                        Setting.ModeSetting mode = (Setting.ModeSetting)buttonHover;
+                     Setting setting = row.setting;
+                     if (setting instanceof Setting.ModeSetting) {
+                        Setting.ModeSetting mode = (Setting.ModeSetting)setting;
                         boolean buttonHover = hover && Theme.inside((double)mouseX, (double)mouseY, right - 130, y + 3, 130, 16);
                         Theme.button(graphics, this.field_22793, right - 130, y + 3, 130, 16, "< " + mode.current() + " >", buttonHover);
                         continue;

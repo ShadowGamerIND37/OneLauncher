@@ -3,8 +3,7 @@
   "minVersion": "0.8",
   "package": "pl.smpessentials.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [
-  ],
+  "mixins": [],
   "client": [
     "ExperienceBarMixin",
     "LocatorBarMixin",

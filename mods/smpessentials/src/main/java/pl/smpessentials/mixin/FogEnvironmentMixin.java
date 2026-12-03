@@ -19,7 +19,7 @@ public abstract class FogEnvironmentMixin {
       at = {@At("RETURN")}
    )
    private void smpe$clearFluid(class_7285 data, class_4184 camera, class_638 level, float renderDistance, class_9779 deltaTracker, CallbackInfo ci) {
-      boolean water = this instanceof class_11403;
+      boolean water = (Object)this instanceof class_11403;
       if (water) {
          if (!Modules.CLEAR_WATER.enabled || !Modules.CLEAR_WATER_FOG.value) {
             return;

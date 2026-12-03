@@ -17,7 +17,7 @@ public abstract class GuiMessageTagMixin {
    )
    private static void smpe$hideSystemTag(CallbackInfoReturnable<class_7591> cir) {
       if (NoChatReports.on() && Modules.NCR_HIDE_SYSTEM.value) {
-         cir.setReturnValue((Object)null);
+         cir.setReturnValue(null);
       }
 
    }

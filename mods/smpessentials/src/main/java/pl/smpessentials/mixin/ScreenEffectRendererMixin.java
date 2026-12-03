@@ -21,7 +21,7 @@ public abstract class ScreenEffectRendererMixin {
    @ModifyExpressionValue(
       method = {"method_23067", "submit"},
       at = {@At(
-   value = "INVOKE",
+   type = "INVOKE",
    target = "Lnet/minecraft/class_746;method_5809()Z"
 )}
    )
@@ -56,11 +56,11 @@ public abstract class ScreenEffectRendererMixin {
    @Inject(
       method = {"method_70939"},
       at = {@At(
-   value = "INVOKE",
+   type = "INVOKE",
    target = "Lnet/minecraft/class_10444;method_65604(Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;III)V"
 )}
    )
-   private void smpe$smallTotem(class_4587 pose, float partialTick, class_11659 collector, CallbackInfo ci) {
+   private static void smpe$smallTotem(class_4587 pose, float partialTick, class_11659 collector, CallbackInfo ci) {
       if (Modules.SMALL_TOTEM.enabled) {
          pose.method_34425((new Matrix4f()).translate(0.0F, -0.25F, 0.0F).scale(0.3F).rotateY((float)Math.PI));
       }
@@ -69,7 +69,7 @@ public abstract class ScreenEffectRendererMixin {
    @ModifyArg(
       method = {"method_23070"},
       at = {@At(
-   value = "INVOKE",
+   type = "INVOKE",
    target = "Lnet/minecraft/class_4587;method_46416(FFF)V"
 )},
       index = 1

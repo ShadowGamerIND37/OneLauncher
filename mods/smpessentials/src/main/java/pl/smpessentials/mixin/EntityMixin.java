@@ -16,7 +16,7 @@ public abstract class EntityMixin {
       cancellable = true
    )
    private void smpe$freelook(double yawDelta, double pitchDelta, CallbackInfo ci) {
-      if (this instanceof class_746 && Freelook.turn(yawDelta, pitchDelta)) {
+      if ((Object)this instanceof class_746 && Freelook.turn(yawDelta, pitchDelta)) {
          ci.cancel();
       }
 

@@ -17,7 +17,7 @@ public abstract class LevelRendererMixin {
    @ModifyArg(
       method = {"method_62210"},
       at = {@At(
-   value = "INVOKE",
+   type = "INVOKE",
    ordinal = 1,
    target = "Lnet/minecraft/class_761;method_22712(Lnet/minecraft/class_4587;Lnet/minecraft/class_4588;DDDLnet/minecraft/class_12074;IF)V"
 )},

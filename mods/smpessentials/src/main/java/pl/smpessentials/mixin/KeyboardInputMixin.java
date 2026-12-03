@@ -11,7 +11,7 @@ public abstract class KeyboardInputMixin {
    @ModifyArg(
       method = {"method_3129"},
       at = {@At(
-   value = "INVOKE",
+   type = "INVOKE",
    target = "Lnet/minecraft/class_10185;<init>(ZZZZZZZ)V"
 )},
       index = 6
