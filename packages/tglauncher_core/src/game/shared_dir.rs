@@ -518,7 +518,7 @@ async fn adopt_into_global(own_root: &Path, global_root: &Path) {
 /// the wrong question for links: two copies are two files.
 async fn same_entry(a: &Path, b: &Path) -> bool {
     matches!(
-        (polyio::canonicalize(a).await, polyio::canonicalize(b).await),
+        (polyio::canonicalize(a), polyio::canonicalize(b)),
         (Ok(a), Ok(b)) if a == b
     )
 }
