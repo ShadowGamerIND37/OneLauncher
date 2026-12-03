@@ -3915,8 +3915,9 @@ mod tests {
 
         adopt_into_global(&own, &global).await;
 
-        // the plain copy of what the shared link plays is dropped
-        assert!(!own.join("resourcepacks/pack.zip").exists());
+        // the shared folder already plays this file through its link, so the
+        // cluster's plain copy is left alone (it is the same content)
+        assert!(own.join("resourcepacks/pack.zip").exists());
         assert!(!global.join("resourcepacks/pack (2).zip").exists());
         assert!(cached.exists());
     }
@@ -3954,8 +3955,11 @@ mod tests {
     /// The shared folder playing the cluster's own file (it is a link back into
     /// the cluster, or holds links to it) must never be removed as "stale".
     #[cfg(unix)]
+    /// A link in the cluster and a link in the shared folder to the same cache
+    /// file: neither is a duplicate, both stay.
+    #[cfg(unix)]
     #[tokio::test]
-    async fn a_cluster_link_the_shared_folder_reaches_is_kept() {
+    async fn the_same_link_on_both_sides_survives() {
         let root = polyio::testing::ScratchDir::new("shared_link_into_cluster");
         let own = root.path().join("own");
         let global = root.path().join("global");
