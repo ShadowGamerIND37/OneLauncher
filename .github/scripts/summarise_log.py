@@ -16,16 +16,37 @@ ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 NOISE = re.compile(r"^\s*(Checking|Compiling|Downloaded|Downloading|Fresh|Blocking)\b")
 
 
+# A panic message is only the first line of the failure: the values that did
+# not match (`left:` / `right:`) follow on the next lines, and without them the
+# comment says a test failed but not why.
+CONTEXT_LINES = 6
+
+
 def interesting(lines: list[str]) -> list[str]:
     hits = [
-        line
-        for line in lines
+        index
+        for index, line in enumerate(lines)
         if re.search(r"\berror\b|\bpanicked\b|\baborting\b|\bkilled\b|\bfatal\b|could not compile", line, re.I)
         and not NOISE.match(line)
     ]
     if not hits:
-        hits = [line for line in lines if line.strip() and not NOISE.match(line)]
-    return hits
+        return [line for line in lines if line.strip() and not NOISE.match(line)]
+
+    keep: list[str] = []
+    shown_until = -1
+    for index in hits:
+        for offset in range(index, min(index + CONTEXT_LINES + 1, len(lines))):
+            if offset <= shown_until:
+                continue
+            line = lines[offset]
+            # stop at the next test result, so one failure does not drag in
+            # the tests that ran after it
+            if line.startswith(("test ", "running ", "failures:", "---- ")) and offset > index:
+                break
+            if line.strip():
+                keep.append(line)
+            shown_until = offset
+    return keep
 
 
 def main() -> int:

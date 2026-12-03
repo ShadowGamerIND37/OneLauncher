@@ -3158,15 +3158,22 @@ async fn content_serving(
     content
 }
 
+/// The file names the catalog lists for the test version/loader, sorted.
+///
+/// The rows come out in the database's order (`name`, then `file_name`), which
+/// for these fixtures are all unnamed, so the order is an implementation
+/// detail; the tests care about which bundles are listed, not in what order.
 async fn listed_bundles(state: &LauncherState, content: &ContentCtx) -> Vec<String> {
-    state
+    let mut names: Vec<String> = state
         .bundles
         .list_for(content, MC_VERSION, GameLoader::Fabric)
         .await
         .unwrap()
         .into_iter()
         .map(|bundle| bundle.file_name)
-        .collect()
+        .collect();
+    names.sort();
+    names
 }
 
 #[tokio::test]
@@ -3193,7 +3200,7 @@ async fn sync_records_the_catalog_without_downloading_any_archive() {
     assert_eq!(state.bundles.catalog_revision(), before + 1);
     assert_eq!(
         listed_bundles(&state, &content).await,
-        ["stages-fine.mrpack", "not-a-zip.mrpack"]
+        ["not-a-zip.mrpack", "stages-fine.mrpack"]
     );
     assert!(!root.join("bundles/stages-fine.mrpack").exists());
     assert!(!root.join("bundles/not-a-zip.mrpack").exists());
