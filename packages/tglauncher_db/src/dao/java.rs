@@ -185,11 +185,13 @@ pub async fn delete_by_path(pool: &SqlitePool, absolute_path: &str) -> Result<()
 pub async fn list_all(pool: &SqlitePool) -> Result<Vec<JavaVersionRow>, DbError> {
     // Same TEXT-sorting caveat as in [`get_latest_by_major`] for the `version`
     // column: the ordering that reaches the UI has to be numeric, so it is done
-    // here instead of in the query.
-    let mut rows = sqlx::query_as!(
-        JavaVersionRow,
+    // here instead of in the query. The offline query cache would have to be
+    // regenerated for a new statement (`cargo sqlx prepare` needs a live
+    // database), so the runtime API is used instead; `JavaVersionRow` derives
+    // `FromRow` and the columns match `get_latest_by_major`.
+    let mut rows = sqlx::query_as::<_, JavaVersionRow>(
         r#"
-        SELECT absolute_path, major, version, vendor, os_arch, is_jdk as "is_jdk: bool", probe_version
+        SELECT absolute_path, major, version, vendor, os_arch, is_jdk, probe_version
         FROM java_versions
         "#,
     )
