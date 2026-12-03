@@ -1,0 +1,90 @@
+name: Packager Probe (temporary)
+
+# Temporary: reports why `cargo packager` fails on Linux. Deleted once the cause
+# is fixed. It reuses the nightly build cache, so the build step is only a
+# recompile-on-top rather than a full dependency build.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: packager-probe
+  cancel-in-progress: true
+
+env:
+  CARGO_PROFILE_RELEASE_LTO: thin
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16'
+
+jobs:
+  probe:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Setup Rust
+        uses: ./.github/actions/setup-rust
+        with:
+          save-cache: false
+          restore-cache: true
+          cache-namespace: nightly-cache
+
+      - name: (Linux) Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake pkg-config clang python3 \
+            libfontconfig-dev libfreetype-dev \
+            libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev \
+            libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libdbus-1-dev \
+            libfuse2
+
+      - name: Install cargo-packager
+        uses: ./.github/actions/install-cargo-tool
+        with:
+          tool: cargo-packager
+          version: 0.11.8
+
+      - name: Build release binary
+        run: cargo build --release --bin tglauncher_app
+
+      - name: Package and report
+        env:
+          CI: 'true'
+        run: |
+          set -uo pipefail
+          status=0
+          cargo packager --release --formats appimage --verbose > packager.log 2>&1 || status=$?
+          echo "packager exit: $status"
+
+          # Each diagnostic is its own annotation: GitHub keeps the whole message
+          # text (readable through the checks API) even though the UI shows one
+          # line, so a chunked annotation is how a log gets out of here.
+          report() {
+            local title="$1"; shift
+            local text
+            text="$("$@" 2>&1 | head -c 4000 || true)"
+            text="${text//'%'/'%25'}"
+            echo "::error title=$title::$(printf '%s' "$text" | tr '\n' ' | ')"
+          }
+
+          report "disk" df -h /
+          report "target size" du -sh target
+          report "whoami" id
+
+          appdir="target/release/.cargo-packager/appimage/tglauncher_app.AppDir"
+          report "appdir owners" find "$appdir" ! -user "$(id -u)" -printf '%u %m %p\n' 2>/dev/null
+          report "appdir unreadable" find "$appdir" ! -perm -o+r -printf '%m %p\n' 2>/dev/null
+          report "appdir dangling links" find "$appdir" -xtype l -printf '%p -> %l\n' 2>/dev/null
+          report "appdir entries" find "$appdir" -maxdepth 3 -printf '%m %u %y %p\n' 2>/dev/null
+          report "mounts" findmnt -T "$appdir"
+
+          # The interesting part of the packager log, in slices.
+          total=$(wc -l < packager.log)
+          echo "log lines: $total"
+          for start in 1 40 80 120 160 200; do
+            chunk="$(sed -n "${start},$((start + 39))p" packager.log | tr '\n' '|' | head -c 3500)"
+            chunk="${chunk//'%'/'%25'}"
+            echo "::error title=packager.log from line $start::$chunk"
+          done
+
+          exit "$status"
