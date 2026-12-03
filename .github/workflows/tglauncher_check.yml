@@ -72,8 +72,15 @@ jobs:
         #
         # `--no-fail-fast` so one failure does not hide the others: this check
         # reports every broken test in one run.
+        #
+        # `--test-threads=1` because the tests in one binary are not independent:
+        # `dev::ephemeral_state` points the launcher at one process-wide directory,
+        # so tests running side by side share a database and a cache and overwrite
+        # each other's fixtures (the bundles catalog, artifact rows, shared
+        # folders). Running them in turn makes the suite deterministic; running
+        # them in parallel made a different handful fail on every run.
         id: tests
-        run: .github/scripts/run_check.sh test.log cargo test --workspace --no-fail-fast
+        run: .github/scripts/run_check.sh test.log cargo test --workspace --no-fail-fast -- --test-threads=1
 
       - name: List everything that failed
         # One annotation with every failing test, instead of one per log line
