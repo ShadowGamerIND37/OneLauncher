@@ -6,6 +6,10 @@ name: Packager Probe (temporary)
 
 on:
   workflow_dispatch:
+  # A workflow can only be dispatched once it exists on the default branch, and
+  # this one is temporary, so it also runs when it is pushed.
+  push:
+    branches: [arena/6e0db4a6-onelauncher]
 
 concurrency:
   group: packager-probe
