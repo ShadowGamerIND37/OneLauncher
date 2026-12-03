@@ -73,18 +73,11 @@ jobs:
         # `--no-fail-fast` so one failure does not hide the others: this check
         # reports every broken test in one run.
         id: tests
-        continue-on-error: true
         run: .github/scripts/run_check.sh test.log cargo test --workspace --no-fail-fast
 
       - name: List everything that failed
-        # The repo's tests do not all pass on a clean checkout (unused
-        # translation keys, the old brand name in fixtures, and a few
-        # environment-dependent cases), so this check reports them without
-        # blocking; the comment job below is what people read. Drop the
-        # `continue-on-error` on the test step once the baseline is green and
-        # this check becomes a gate.
-        if: steps.tests.outcome == 'failure'
-        continue-on-error: true
+        # One annotation with every failing test, instead of one per log line
+        if: failure()
         run: |
           python3 - <<'PY'
           import pathlib
@@ -104,7 +97,7 @@ jobs:
       - name: Keep the failure summary
         # A PR comment is written by the next job from this artifact: it is the
         # only way to read a build failure without a GitHub session.
-        if: steps.tests.outcome == 'failure' || failure()
+        if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: check-logs
@@ -119,9 +112,7 @@ jobs:
     # failure can be understood without opening the Actions run (whose logs need
     # a web session). Skipped on pushes and when nothing failed.
     needs: test
-    # Runs when a step failed *and* when the test step failed softly, which is
-    # the usual case here (see the note on that step).
-    if: ${{ github.event_name == 'pull_request' && always() && needs.test.result != 'success' }}
+    if: ${{ github.event_name == 'pull_request' && failure() }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
