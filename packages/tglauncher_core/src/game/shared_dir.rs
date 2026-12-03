@@ -3897,7 +3897,7 @@ mod tests {
 
     #[cfg(unix)]
     #[tokio::test]
-    async fn a_copy_the_shared_folder_already_plays_is_left_alone() {
+    async fn a_plain_copy_of_a_linked_shared_pack_is_dropped() {
         let root = polyio::testing::ScratchDir::new("adopt_linked_copy");
         let (own, global) = (root.path().join("own"), root.path().join("global"));
         polyio::create_dir_all(own.join("resourcepacks"))
@@ -3917,11 +3917,15 @@ mod tests {
 
         adopt_into_global(&own, &global).await;
 
-        // the shared folder already plays this file through its link, so the
-        // cluster's plain copy is left alone (it is the same content)
-        assert!(own.join("resourcepacks/pack.zip").exists());
+        // the shared link still plays the content, so the cluster's plain copy is
+        // only a duplicate and goes; nothing else is created
+        assert!(!own.join("resourcepacks/pack.zip").exists());
         assert!(!global.join("resourcepacks/pack (2).zip").exists());
         assert!(cached.exists());
+        assert_eq!(
+            std::fs::read(global.join("resourcepacks/pack.zip")).unwrap(),
+            b"mine"
+        );
     }
 
     #[cfg(unix)]
