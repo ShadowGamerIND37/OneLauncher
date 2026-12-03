@@ -10,10 +10,10 @@ import pl.smpessentials.module.Modules;
 public abstract class KeyboardInputMixin {
    @ModifyArg(
       method = {"method_3129"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lnet/minecraft/class_10185;<init>(ZZZZZZZ)V"
-)},
+),
       index = 6
    )
    private boolean smpe$alwaysSprint(boolean sprint) {

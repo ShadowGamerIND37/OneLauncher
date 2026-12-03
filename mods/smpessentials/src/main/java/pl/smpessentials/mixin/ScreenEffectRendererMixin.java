@@ -31,7 +31,7 @@ public abstract class ScreenEffectRendererMixin {
 
    @Inject(
       method = {"method_23070"},
-      at = {@At("HEAD")},
+      at = @At("HEAD"),
       cancellable = true
    )
    private static void smpe$hideFire(class_4587 pose, class_4597 buffers, class_1058 sprite, CallbackInfo ci) {
@@ -43,7 +43,7 @@ public abstract class ScreenEffectRendererMixin {
 
    @Inject(
       method = {"method_23069"},
-      at = {@At("HEAD")},
+      at = @At("HEAD"),
       cancellable = true
    )
    private static void smpe$hideWater(class_310 minecraft, class_4587 pose, class_4597 buffers, CallbackInfo ci) {
@@ -55,10 +55,10 @@ public abstract class ScreenEffectRendererMixin {
 
    @Inject(
       method = {"method_70939"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lnet/minecraft/class_10444;method_65604(Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;III)V"
-)}
+)
    )
    private static void smpe$smallTotem(class_4587 pose, float partialTick, class_11659 collector, CallbackInfo ci) {
       if (Modules.SMALL_TOTEM.enabled) {
@@ -68,10 +68,10 @@ public abstract class ScreenEffectRendererMixin {
 
    @ModifyArg(
       method = {"method_23070"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lnet/minecraft/class_4587;method_46416(FFF)V"
-)},
+),
       index = 1
    )
    private static float smpe$lowFire(float y) {

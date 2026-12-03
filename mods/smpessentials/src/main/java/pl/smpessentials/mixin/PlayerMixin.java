@@ -12,7 +12,7 @@ import pl.smpessentials.module.Modules;
 public abstract class PlayerMixin {
    @ModifyReturnValue(
       method = {"method_5476"},
-      at = {@At("RETURN")}
+      at = @At("RETURN")
    )
    private class_2561 smpe$tier(class_2561 original) {
       return !Modules.TIER_TAGGER.enabled ? original : TierTagger.prepend(((class_1657)(Object)this).method_5667(), original);

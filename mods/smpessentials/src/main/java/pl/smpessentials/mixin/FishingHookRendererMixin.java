@@ -16,11 +16,11 @@ import pl.smpessentials.module.Modules;
 public abstract class FishingHookRendererMixin {
    @WrapOperation(
       method = {"method_3974(Lnet/minecraft/class_10026;Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;Lnet/minecraft/class_12075;)V"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    ordinal = 0,
    target = "Lnet/minecraft/class_11659;method_73483(Lnet/minecraft/class_4587;Lnet/minecraft/class_1921;Lnet/minecraft/class_11659$class_11660;)V"
-)}
+)
    )
    private void smpe$hideBobber(class_11659 collector, class_4587 pose, class_1921 type, class_11659.class_11660 renderer, Operation<Void> original, class_10026 state, class_4587 outerPose, class_11659 outerCollector, class_12075 camera) {
       if (!Modules.NO_BOBBER.enabled) {

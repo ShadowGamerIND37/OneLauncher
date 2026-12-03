@@ -31,7 +31,7 @@ public abstract class PlayerTabOverlayMixin {
 
    @Inject(
       method = {"method_1923"},
-      at = {@At("HEAD")},
+      at = @At("HEAD"),
       cancellable = true
    )
    private void smpe$pingNumber(class_332 graphics, int width, int x, int y, class_640 info, CallbackInfo ci) {
@@ -56,7 +56,7 @@ public abstract class PlayerTabOverlayMixin {
 
    @ModifyReturnValue(
       method = {"method_1918"},
-      at = {@At("RETURN")}
+      at = @At("RETURN")
    )
    private class_2561 smpe$tierInTab(class_2561 original, class_640 info) {
       return Modules.TIER_TAGGER.enabled && Modules.TIER_TAB.value ? TierTagger.prepend(info.method_2966().id(), original) : original;

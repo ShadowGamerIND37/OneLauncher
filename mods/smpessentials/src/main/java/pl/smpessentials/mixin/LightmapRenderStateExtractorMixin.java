@@ -25,10 +25,10 @@ public abstract class LightmapRenderStateExtractorMixin {
 
    @WrapOperation(
       method = {"method_3313"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lnet/minecraft/class_757;method_3174(Lnet/minecraft/class_1309;F)F"
-)}
+)
    )
    private float smpe$fullbrightScale(class_1309 entity, float partialTick, Operation<Float> original) {
       return Modules.FULLBRIGHT.enabled ? 1.0F : (Float)original.call(new Object[]{entity, partialTick});

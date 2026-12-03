@@ -20,7 +20,7 @@ import pl.smpessentials.module.Modules;
 public abstract class ChatComponentMixin {
    @ModifyVariable(
       method = {"method_44811(Lnet/minecraft/class_2561;Lnet/minecraft/class_7469;Lnet/minecraft/class_7591;)V"},
-      at = {@At("HEAD")},
+      at = @At("HEAD"),
       argsOnly = true,
       ordinal = 0
    )
@@ -30,7 +30,7 @@ public abstract class ChatComponentMixin {
 
    @Inject(
       method = {"method_1808"},
-      at = {@At("HEAD")}
+      at = @At("HEAD")
    )
    private void smpe$clearStacks(boolean clearHistory, CallbackInfo ci) {
       StackChat.clear();
@@ -38,7 +38,7 @@ public abstract class ChatComponentMixin {
 
    @Inject(
       method = {"method_1805(Lnet/minecraft/class_338$class_12233;IIZ)V"},
-      at = {@At("HEAD")}
+      at = @At("HEAD")
    )
    private void smpe$moveChat(class_338.class_12233 access, int screenHeight, int tickCount, boolean focused, CallbackInfo ci) {
       if (Modules.CHAT.moved()) {
@@ -49,10 +49,10 @@ public abstract class ChatComponentMixin {
 
    @WrapOperation(
       method = {"method_44813"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lnet/minecraft/class_338;method_1815(Lnet/minecraft/class_303;)V"
-)}
+)
    )
    private void smpe$filter(class_338 chat, class_303 message, Operation<Void> original) {
       if (ChatTweaks.visible(message)) {
@@ -63,7 +63,7 @@ public abstract class ChatComponentMixin {
 
    @Inject(
       method = {"method_1815"},
-      at = {@At("HEAD")}
+      at = @At("HEAD")
    )
    private void smpe$current(class_303 message, CallbackInfo ci) {
       ChatTweaks.adding = message;
@@ -71,10 +71,10 @@ public abstract class ChatComponentMixin {
 
    @ModifyArg(
       method = {"method_1815"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Ljava/util/List;addFirst(Ljava/lang/Object;)V"
-)},
+),
       index = 0
    )
    private Object smpe$line(Object line) {

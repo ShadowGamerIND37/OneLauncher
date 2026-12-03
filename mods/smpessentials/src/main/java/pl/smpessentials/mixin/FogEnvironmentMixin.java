@@ -16,7 +16,7 @@ import pl.smpessentials.module.Modules;
 public abstract class FogEnvironmentMixin {
    @Inject(
       method = {"method_42591"},
-      at = {@At("RETURN")}
+      at = @At("RETURN")
    )
    private void smpe$clearFluid(class_7285 data, class_4184 camera, class_638 level, float renderDistance, class_9779 deltaTracker, CallbackInfo ci) {
       boolean water = (Object)this instanceof class_11403;

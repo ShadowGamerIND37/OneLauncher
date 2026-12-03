@@ -19,7 +19,7 @@ import pl.smpessentials.module.Modules;
 public abstract class EntityHitboxDebugRendererMixin {
    @Inject(
       method = {"method_75432"},
-      at = {@At("HEAD")},
+      at = @At("HEAD"),
       cancellable = true
    )
    private void smpe$playersOnly(class_1297 entity, float partialTick, boolean server, CallbackInfo ci) {
@@ -31,11 +31,11 @@ public abstract class EntityHitboxDebugRendererMixin {
 
    @WrapOperation(
       method = {"method_75432"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lnet/minecraft/class_12180;method_75541(Lnet/minecraft/class_238;Lnet/minecraft/class_12179;)Lnet/minecraft/class_12178;",
    ordinal = 0
-)}
+)
    )
    private class_12178 smpe$ownBox(class_238 box, class_12179 style, Operation<class_12178> original) {
       return Modules.PLAYER_HITBOX.enabled ? null : (class_12178)original.call(new Object[]{box, style});
@@ -43,11 +43,11 @@ public abstract class EntityHitboxDebugRendererMixin {
 
    @WrapOperation(
       method = {"method_75432"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lnet/minecraft/class_12180;method_75541(Lnet/minecraft/class_238;Lnet/minecraft/class_12179;)Lnet/minecraft/class_12178;",
    ordinal = 2
-)}
+)
    )
    private class_12178 smpe$eyeLine(class_238 box, class_12179 style, Operation<class_12178> original) {
       return Modules.PLAYER_HITBOX.enabled && Modules.PLAYER_HITBOX_HIDE_LINES.value ? null : (class_12178)original.call(new Object[]{box, style});
@@ -55,11 +55,11 @@ public abstract class EntityHitboxDebugRendererMixin {
 
    @WrapOperation(
       method = {"method_75432"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lnet/minecraft/class_12180;method_75555(Lnet/minecraft/class_243;Lnet/minecraft/class_243;I)Lnet/minecraft/class_12178;",
    ordinal = 0
-)}
+)
    )
    private class_12178 smpe$lookArrow(class_243 from, class_243 to, int color, Operation<class_12178> original) {
       return Modules.PLAYER_HITBOX.enabled && Modules.PLAYER_HITBOX_HIDE_LINES.value ? null : (class_12178)original.call(new Object[]{from, to, color});

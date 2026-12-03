@@ -21,11 +21,11 @@ import pl.smpessentials.feature.LocatorHeads;
 public abstract class LocatorBarMixin {
    @Inject(
       method = {"*"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lnet/minecraft/class_332;method_52707(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/class_2960;IIIII)V",
    shift = Shift.BEFORE
-)}
+)
    )
    private void smpe$captureWaypoint(class_1297 camera, class_1937 level, class_11728 ticks, class_332 graphics, int top, class_11200 waypoint, CallbackInfo ci) {
       LocatorHeads.capture(level, camera, waypoint);
@@ -33,10 +33,10 @@ public abstract class LocatorBarMixin {
 
    @WrapOperation(
       method = {"*"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lnet/minecraft/class_332;method_52707(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/class_2960;IIIII)V"
-)}
+)
    )
    private void smpe$drawHead(class_332 graphics, RenderPipeline pipeline, class_2960 icon, int x, int y, int width, int height, int color, Operation<Void> original) {
       if (!LocatorHeads.on() || !LocatorHeads.hidden) {

@@ -49,10 +49,10 @@ public abstract class HudMixin {
 
    @WrapOperation(
       method = {"method_55800"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lorg/joml/Matrix3x2fStack;translate(FF)Lorg/joml/Matrix3x2f;"
-)}
+)
    )
    private Matrix3x2f smpe$moveActionBar(Matrix3x2fStack stack, float x, float y, Operation<Matrix3x2f> original, class_332 graphics, class_9779 deltaTracker) {
       if (!Modules.ACTION_BAR.moved()) {
@@ -72,10 +72,10 @@ public abstract class HudMixin {
 
    @WrapOperation(
       method = {"method_55801"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lorg/joml/Matrix3x2fStack;translate(FF)Lorg/joml/Matrix3x2f;"
-)}
+)
    )
    private Matrix3x2f smpe$moveTitle(Matrix3x2fStack stack, float x, float y, Operation<Matrix3x2f> original, class_332 graphics, class_9779 deltaTracker) {
       if (!Modules.TITLE.moved()) {
@@ -102,7 +102,7 @@ public abstract class HudMixin {
 
    @Inject(
       method = {"method_1736"},
-      at = {@At("HEAD")}
+      at = @At("HEAD")
    )
    private void smpe$crosshairAddons(class_332 graphics, class_9779 deltaTracker, CallbackInfo ci) {
       AttackIndicator.renderFullness = false;
@@ -111,10 +111,10 @@ public abstract class HudMixin {
 
    @WrapOperation(
       method = {"method_1736"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lnet/minecraft/class_746;method_7261(F)F"
-)}
+)
    )
    private float smpe$crosshairProgress(class_746 player, float partialTick, Operation<Float> original) {
       return AttackIndicator.crosshair((Float)original.call(new Object[]{player, partialTick}));
@@ -122,10 +122,10 @@ public abstract class HudMixin {
 
    @WrapOperation(
       method = {"method_1736"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lnet/minecraft/class_1297;method_5805()Z"
-)}
+)
    )
    private boolean smpe$noPlus(class_1297 entity, Operation<Boolean> original) {
       return Modules.ATTACK_INDICATOR.enabled ? false : (Boolean)original.call(new Object[]{entity});
@@ -133,10 +133,10 @@ public abstract class HudMixin {
 
    @WrapOperation(
       method = {"method_1736"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lnet/minecraft/class_332;method_52706(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/class_2960;IIII)V"
-)}
+)
    )
    private void smpe$moveIndicator(class_332 graphics, RenderPipeline pipeline, class_2960 sprite, int x, int y, int width, int height, Operation<Void> original) {
       int moved = sprite.method_12832().contains("crosshair_attack") ? CrosshairAddons.attackIndicatorY(graphics.method_51443(), y) : y;
@@ -145,10 +145,10 @@ public abstract class HudMixin {
 
    @WrapOperation(
       method = {"method_1736"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lnet/minecraft/class_332;method_70846(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/class_2960;IIIIIIII)V"
-)}
+)
    )
    private void smpe$moveIndicatorProgress(class_332 graphics, RenderPipeline pipeline, class_2960 sprite, int textureWidth, int textureHeight, int u, int v, int x, int y, int width, int height, Operation<Void> original) {
       int moved = sprite.method_12832().contains("crosshair_attack") ? CrosshairAddons.attackIndicatorY(graphics.method_51443(), y) : y;
@@ -157,7 +157,7 @@ public abstract class HudMixin {
 
    @Inject(
       method = {"method_1736"},
-      at = {@At("TAIL")}
+      at = @At("TAIL")
    )
    private void smpe$fullness(class_332 graphics, class_9779 deltaTracker, CallbackInfo ci) {
       if (AttackIndicator.renderFullness) {
@@ -170,10 +170,10 @@ public abstract class HudMixin {
 
    @WrapOperation(
       method = {"method_1759"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lnet/minecraft/class_746;method_7261(F)F"
-)}
+)
    )
    private float smpe$hotbarProgress(class_746 player, float partialTick, Operation<Float> original) {
       return AttackIndicator.hotbar((Float)original.call(new Object[]{player, partialTick}));
@@ -206,7 +206,7 @@ public abstract class HudMixin {
 
    @Inject(
       method = {"method_31977"},
-      at = {@At("HEAD")},
+      at = @At("HEAD"),
       cancellable = true
    )
    private void smpe$pumpkinBlur(class_332 graphics, class_2960 texture, float alpha, CallbackInfo ci) {
@@ -218,7 +218,7 @@ public abstract class HudMixin {
 
    @Inject(
       method = {"method_58477"},
-      at = {@At("HEAD")}
+      at = @At("HEAD")
    )
    private void smpe$beforeFood(class_332 graphics, class_1657 player, int top, int right, CallbackInfo ci) {
       AppleSkin.beforeFood(graphics, player, top, right);
@@ -226,11 +226,11 @@ public abstract class HudMixin {
 
    @WrapOperation(
       method = {"method_58477"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lnet/minecraft/class_332;method_52706(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/class_2960;IIII)V",
    ordinal = 0
-)}
+)
    )
    private void smpe$recordFoodIcon(class_332 graphics, RenderPipeline pipeline, class_2960 sprite, int x, int y, int width, int height, Operation<Void> original) {
       AppleSkin.recordFoodIcon(x, y);
@@ -239,7 +239,7 @@ public abstract class HudMixin {
 
    @Inject(
       method = {"method_58477"},
-      at = {@At("TAIL")}
+      at = @At("TAIL")
    )
    private void smpe$afterFood(class_332 graphics, class_1657 player, int top, int right, CallbackInfo ci) {
       AppleSkin.afterFood(graphics, player, top, right);
@@ -248,7 +248,7 @@ public abstract class HudMixin {
 
    @Inject(
       method = {"method_37298"},
-      at = {@At("TAIL")}
+      at = @At("TAIL")
    )
    private void smpe$afterHearts(class_332 graphics, class_1657 player, int left, int bottom, int rowHeight, int regenIndex, float maxHealth, int health, int displayHealth, int absorption, boolean blinking, CallbackInfo ci) {
       AppleSkin.afterHearts(graphics, player, left, bottom, this.field_2042);
@@ -256,7 +256,7 @@ public abstract class HudMixin {
 
    @Inject(
       method = {"method_70840"},
-      at = {@At("RETURN")},
+      at = @At("RETURN"),
       cancellable = true
    )
    private void smpe$alwaysShowXp(CallbackInfoReturnable<Boolean> cir) {

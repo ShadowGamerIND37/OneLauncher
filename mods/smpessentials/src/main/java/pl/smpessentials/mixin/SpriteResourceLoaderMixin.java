@@ -20,10 +20,10 @@ import pl.smpessentials.feature.TextureTweaks;
 public interface SpriteResourceLoaderMixin {
    @WrapOperation(
       method = {"method_52851"},
-      at = {@At(
+      at = @At(
    value = "NEW",
    target = "(Lnet/minecraft/class_2960;Lnet/minecraft/class_7771;Lnet/minecraft/class_1011;Ljava/util/Optional;Ljava/util/List;Ljava/util/Optional;)Lnet/minecraft/class_7764;"
-)}
+)
    )
    private static class_7764 smpe$animatedTotem(class_2960 name, class_7771 size, class_1011 image, Optional<class_1079> animation, List<class_7677.class_11554<?>> metadata, Optional<class_1084> texture, Operation<class_7764> original) {
       if (animation.isEmpty() && TextureTweaks.isTotem(name, image)) {

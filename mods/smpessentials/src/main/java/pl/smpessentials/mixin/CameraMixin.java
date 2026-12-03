@@ -11,10 +11,10 @@ import pl.smpessentials.feature.Freelook;
 public abstract class CameraMixin {
    @WrapOperation(
       method = {"method_19321"},
-      at = {@At(
+      at = @At(
    value = "INVOKE",
    target = "Lnet/minecraft/class_4184;method_19325(FF)V"
-)}
+)
    )
    private void smpe$freelook(class_4184 camera, float yaw, float pitch, Operation<Void> original) {
       if (Freelook.active) {
