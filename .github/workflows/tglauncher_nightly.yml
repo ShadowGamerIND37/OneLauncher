@@ -165,7 +165,10 @@ jobs:
           if [ -n "${{ matrix.target }}" ]; then
             ARGS="$ARGS --target ${{ matrix.target }}"
           fi
-          cargo packager $ARGS --verbose
+          # See .github/scripts/package.sh: it seeds the AppRun mode appimagetool
+          # now insists on, retries once with an opened-up AppDir, and turns a
+          # failure into an annotation that says what went wrong.
+          .github/scripts/package.sh $ARGS
 
       - name: Resolve packager output dir
         id: outdir
