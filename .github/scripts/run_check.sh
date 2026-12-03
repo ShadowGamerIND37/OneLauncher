@@ -15,7 +15,11 @@ if [ "$status" -ne 0 ]; then
     echo "::group::$log failures"
     tail -n 60 "$log" || true
     echo "::endgroup::"
-    python3 .github/scripts/annotate_errors.py "$log" || true
+    annotated=$(python3 .github/scripts/annotate_errors.py "$log" | tail -n 1) || true
+    echo "$annotated"
+    case "$annotated" in
+        "annotated 0 "*|"") python3 .github/scripts/annotate_tail.py "$log" ;;
+    esac
 fi
 
 exit "$status"
