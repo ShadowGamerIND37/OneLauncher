@@ -41,3 +41,16 @@ java {
     withSourcesJar()
     toolchain.languageVersion = JavaLanguageVersion.of(21)
 }
+
+// TEMP diagnostics
+tasks.withType(JavaCompile).configureEach {
+    it.options.compilerArgs += ['-Xdiags:verbose']
+}
+tasks.register('printClasspath') {
+    doLast {
+        println '--- compileClasspath ---'
+        configurations.compileClasspath.each { println it }
+        println '--- mixin jars ---'
+        configurations.compileClasspath.each { if (it.name.contains('mixin')) println it }
+    }
+}
