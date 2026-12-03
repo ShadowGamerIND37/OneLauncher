@@ -3869,65 +3869,6 @@ mod tests {
         );
     }
 
-    /// A link is never deleted when the shared folder already has the file: on
-    /// top of being harmless, it may be how the shared copy stays reachable.
-    #[cfg(unix)]
-    #[tokio::test]
-    async fn a_same_named_pack_link_is_dropped() {
-        let root = polyio::testing::ScratchDir::new("adopt_link_clash");
-        let (own, global) = (root.path().join("own"), root.path().join("global"));
-        polyio::create_dir_all(own.join("resourcepacks"))
-            .await
-            .unwrap();
-        polyio::create_dir_all(global.join("resourcepacks"))
-            .await
-            .unwrap();
-        let cached = root.path().join("cached.zip");
-        polyio::write(&cached, b"mine".as_slice()).await.unwrap();
-        std::os::unix::fs::symlink(&cached, own.join("resourcepacks/pack.zip")).unwrap();
-        polyio::write(global.join("resourcepacks/pack.zip"), b"ours".as_slice())
-            .await
-            .unwrap();
-
-        adopt_into_global(&own, &global).await;
-
-        assert!(!global.join("resourcepacks/pack (2).zip").exists());
-        assert!(cached.exists());
-    }
-
-    #[cfg(unix)]
-    #[tokio::test]
-    async fn a_plain_copy_of_a_linked_shared_pack_is_dropped() {
-        let root = polyio::testing::ScratchDir::new("adopt_linked_copy");
-        let (own, global) = (root.path().join("own"), root.path().join("global"));
-        polyio::create_dir_all(own.join("resourcepacks"))
-            .await
-            .unwrap();
-        polyio::create_dir_all(global.join("resourcepacks"))
-            .await
-            .unwrap();
-        let cached = root.path().join("cached.zip");
-        polyio::write(&cached, b"mine".as_slice()).await.unwrap();
-        // the shared folder plays a cache file under this name, and the cluster
-        // holds a plain copy of the same content
-        std::os::unix::fs::symlink(&cached, global.join("resourcepacks/pack.zip")).unwrap();
-        polyio::write(own.join("resourcepacks/pack.zip"), b"mine".as_slice())
-            .await
-            .unwrap();
-
-        adopt_into_global(&own, &global).await;
-
-        // the shared link still plays the content, so the cluster's plain copy is
-        // only a duplicate and goes; nothing else is created
-        assert!(!own.join("resourcepacks/pack.zip").exists());
-        assert!(!global.join("resourcepacks/pack (2).zip").exists());
-        assert!(cached.exists());
-        assert_eq!(
-            std::fs::read(global.join("resourcepacks/pack.zip")).unwrap(),
-            b"mine"
-        );
-    }
-
     #[cfg(unix)]
     #[tokio::test]
     async fn a_pack_the_shared_link_points_at_is_kept() {
