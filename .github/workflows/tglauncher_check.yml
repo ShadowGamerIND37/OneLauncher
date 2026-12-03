@@ -59,14 +59,38 @@ jobs:
         run: cargo fmt --all --check
 
       - name: Clippy
-        # Tests and examples are covered by the next step instead: some examples
-        # are built by hand and may need optional features. A warning is reported
-        # but does not fail this check - the point of this workflow is catching
-        # "does not compile / does not pass" on pull requests.
-        run: cargo clippy --workspace --all-targets
+        # Warnings are reported but do not fail this check; the point of this
+        # workflow is catching "does not compile / does not pass" on pull requests.
+        # Tests and examples are covered by the next step instead, some of them
+        # need optional features.
+        run: |
+          set -o pipefail
+          cargo clippy --workspace --all-targets --message-format=short 2>&1 | tee clippy.log
 
       - name: Test
         # The sync tests run two "machines" in one process and build 64 MiB
         # stacks for them; the default main-thread stack is enough here because
         # they spawn their own threads.
-        run: cargo test --workspace
+        run: |
+          set -o pipefail
+          cargo test --workspace 2>&1 | tee test.log
+
+      - name: Annotate compiler errors
+        # Run logs are awkward to read from a phone; a failed build reports each
+        # error inline on the pull request instead.
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import re
+          import pathlib
+
+          for log in ("clippy.log", "test.log"):
+              path = pathlib.Path(log)
+              if not path.exists():
+                  continue
+              for line in path.read_text(errors="replace").splitlines():
+                  match = re.match(r"^(.+?):(\d+):(\d+): (error|warning)(?:\[[^]]+\])?: (.*)$", line)
+                  if match and match.group(4) == "error":
+                      name, row, column, _, message = match.groups()
+                      print(f"::error file={name},line={row},col={column}::{message}")
+          PY
