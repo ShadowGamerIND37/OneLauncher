@@ -54,22 +54,29 @@ async fn offline_account_allowed_when_microsoft_exists() {
     assert_eq!(offline.username, "Steve");
 }
 
+/// Removing the last Microsoft account leaves the offline account usable, but
+/// the store now reports that no Microsoft account is present: the app asks for
+/// a sign-in before it lets anyone play (see `AddOfflineAccountMutation`).
 #[tokio::test]
-async fn default_offline_fails_when_last_microsoft_removed() {
+async fn removing_the_last_microsoft_account_is_visible_to_the_caller() {
     isolate_launcher_dir();
 
     let mut store = CredentialsStore::default();
     let msa = fake_microsoft_account("MsaUser");
     let msa_id = msa.id;
     store.users.insert(msa_id, msa);
+    assert!(store.has_microsoft_account());
 
     let offline = store.add_offline_account("Steve".into()).unwrap();
     store.default_user = Some(offline.id);
     store.users.remove(&msa_id);
 
-    // The saved default no longer exists, so nothing resolves: the app then
-    // reports that a Microsoft sign-in is needed before it can launch
-    assert!(store.resolve_default_id().await.unwrap().is_none());
+    assert!(!store.has_microsoft_account(), "the caller must be able to tell");
+    assert_eq!(
+        store.resolve_default_id().await.unwrap(),
+        Some(offline.id),
+        "the offline account itself is untouched"
+    );
 }
 
 #[test]
