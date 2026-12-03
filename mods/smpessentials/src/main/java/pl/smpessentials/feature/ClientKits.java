@@ -57,7 +57,6 @@ import net.minecraft.class_9290;
 import net.minecraft.class_9304;
 import net.minecraft.class_9326;
 import net.minecraft.class_9334;
-import net.minecraft.class_9334;
 import pl.smpessentials.SMPEssentials;
 
 public class ClientKits {
@@ -487,7 +486,7 @@ public class ClientKits {
             JsonElement nbt = spec.get("nbt");
             if (nbt != null && nbt.isJsonPrimitive() && !nbt.getAsString().isBlank()) {
                try {
-                  Optional<class_9334> var10000 = class_9326.field_49589.parse(nbtOps(), class_2522.method_67315(nbt.getAsString())).result();
+                  Optional<class_9326> var10000 = class_9326.field_49589.parse(nbtOps(), class_2522.method_67315(nbt.getAsString())).result();
                   var10000.ifPresent(stack::method_57366);
                } catch (Exception var20) {
                   SMPEssentials.LOGGER.warn("Ignoring unreadable kit item data on {}", id.getAsString());

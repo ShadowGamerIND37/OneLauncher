@@ -15,12 +15,13 @@ import net.minecraft.class_2960;
 import net.minecraft.class_310;
 import net.minecraft.class_8710;
 import net.minecraft.class_9139;
+import pl.smpessentials.SMPEssentials;
 import pl.smpessentials.mixin.FoodDataAccessor;
 import pl.smpessentials.module.Modules;
 
 public class AppleSkinSync {
    public static void register() {
-      class_11631.method_72763(class_2960.method_60655("smpessentials", "food_stats"), new FoodStatsEntry());
+      registerFoodStatsPayload();
       if (!FabricLoader.getInstance().isModLoaded("appleskin")) {
          PayloadTypeRegistry.playS2C().register(AppleSkinSync.Exhaustion.TYPE, AppleSkinSync.Exhaustion.CODEC);
          PayloadTypeRegistry.playS2C().register(AppleSkinSync.Saturation.TYPE, AppleSkinSync.Saturation.CODEC);
@@ -79,6 +80,22 @@ public class AppleSkinSync {
             int var10002 = stats.method_7586();
             lines.method_72743(var10001, "hunger: " + var10002 + ", sat: " + saturationFormat.format((double)stats.method_7589()) + ", exh: " + exhaustionFormat.format((double)AppleSkin.exhaustion(minecraft.field_1724)) + "/" + saturationFormat.format((double)4.0F));
          }
+      }
+   }
+
+   /**
+    * PayloadTypeRegistry's id+codec registration helper is package-private upstream and
+    * Fabric API is not part of the Minecraft jar the access widener applies to, so the
+    * "food_stats" payload id is registered reflectively.
+    */
+   private static void registerFoodStatsPayload() {
+      try {
+         java.lang.reflect.Method register = class_11631.class.getDeclaredMethod(
+            "method_72763", class_2960.class, class_11632.class);
+         register.setAccessible(true);
+         register.invoke(null, class_2960.method_60655("smpessentials", "food_stats"), new FoodStatsEntry());
+      } catch (ReflectiveOperationException | RuntimeException error) {
+         SMPEssentials.LOGGER.warn("Could not register the food stats payload", error);
       }
    }
 }

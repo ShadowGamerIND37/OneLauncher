@@ -21,7 +21,7 @@ public abstract class ScreenEffectRendererMixin {
    @ModifyExpressionValue(
       method = {"method_23067", "submit"},
       at = {@At(
-   type = "INVOKE",
+   value = "INVOKE",
    target = "Lnet/minecraft/class_746;method_5809()Z"
 )}
    )
@@ -56,7 +56,7 @@ public abstract class ScreenEffectRendererMixin {
    @Inject(
       method = {"method_70939"},
       at = {@At(
-   type = "INVOKE",
+   value = "INVOKE",
    target = "Lnet/minecraft/class_10444;method_65604(Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;III)V"
 )}
    )
@@ -69,7 +69,7 @@ public abstract class ScreenEffectRendererMixin {
    @ModifyArg(
       method = {"method_23070"},
       at = {@At(
-   type = "INVOKE",
+   value = "INVOKE",
    target = "Lnet/minecraft/class_4587;method_46416(FFF)V"
 )},
       index = 1

@@ -50,7 +50,7 @@ public abstract class ChatComponentMixin {
    @WrapOperation(
       method = {"method_44813"},
       at = {@At(
-   type = "INVOKE",
+   value = "INVOKE",
    target = "Lnet/minecraft/class_338;method_1815(Lnet/minecraft/class_303;)V"
 )}
    )
@@ -72,7 +72,7 @@ public abstract class ChatComponentMixin {
    @ModifyArg(
       method = {"method_1815"},
       at = {@At(
-   type = "INVOKE",
+   value = "INVOKE",
    target = "Ljava/util/List;addFirst(Ljava/lang/Object;)V"
 )},
       index = 0
