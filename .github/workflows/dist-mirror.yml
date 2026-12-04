@@ -74,7 +74,9 @@ jobs:
           wanted=0
           while IFS="$(printf '\t')" read -r id name; do
             case "$name" in
-              tglauncher_app-windows-*.exe|TGLauncher_*-setup.exe) ;;
+              # The build's own artifact names: the portable exe, and the NSIS
+              # installer whatever cargo-packager called it.
+              tglauncher_app-windows-*.exe|*-setup.exe) ;;
               *) continue ;;
             esac
             wanted=$((wanted + 1))
