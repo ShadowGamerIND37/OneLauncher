@@ -5,9 +5,9 @@ name: Mirror Windows Builds to dist/
 # 2026-11-30 while the launcher kept changing, so the "downloads" folder offered
 # builds from before the bug-fix release. Nothing refreshed it.
 #
-# Runs after a successful nightly build, and on demand (workflow_dispatch only
-# takes effect once this file is on the default branch, so it also runs on the
-# push that adds it).
+# Runs after a successful nightly build on main, and on demand. (The push
+# trigger that bootstrapped it before it existed on main is gone: it raced the
+# workflow_run event and cancelled it.)
 #
 # Only the two files the dist/ README advertises are mirrored; the Linux and
 # macOS packages stay as nightly artifacts.
@@ -18,10 +18,6 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/dist-mirror.yml'
 
 permissions:
   contents: write
