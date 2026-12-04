@@ -17,6 +17,7 @@ follow the same `x86_64` / `aarch64` names. `mods/` holds the optional TG mod ja
 `tgclient-hud`) — the launcher never installs them automatically; add them manually
 if you want them.
 
+
 <!-- dist-mirror:start -->
-_These two files are published automatically from build [47287504525](https://github.com/ShadowGamerIND37/TGLauncher/actions/runs/47287504525) (commit `2bbc4e9`, 2026-12-04). Do not edit them by hand._
+_These two files are published automatically from build [47291722990](https://github.com/ShadowGamerIND37/TGLauncher/actions/runs/47291722990) (commit `ccf30cc`, 2026-12-04). Do not edit them by hand._
 <!-- dist-mirror:end -->
