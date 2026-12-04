@@ -1,0 +1,162 @@
+name: Mirror Windows Builds to dist/
+
+# Keeps dist/ - the folder people actually browse for a download - pointing at
+# the newest Windows build. `dist/` had been a hand-committed copy from
+# 2026-11-30 while the launcher kept changing, so the "downloads" folder offered
+# builds from before the bug-fix release. Nothing refreshed it.
+#
+# Runs after a successful nightly build, and on demand (workflow_dispatch only
+# takes effect once this file is on the default branch, so it also runs on the
+# push that adds it).
+#
+# Only the two files the dist/ README advertises are mirrored; the Linux and
+# macOS packages stay as nightly artifacts.
+
+on:
+  workflow_run:
+    workflows: ["TG Launcher Nightly (Unsigned)"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dist-mirror.yml'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: dist-mirror
+  cancel-in-progress: true
+
+jobs:
+  mirror:
+    runs-on: ubuntu-22.04
+    # A nightly that failed may not have produced installers at all.
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Find the newest successful Windows build
+        id: source
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TRIGGERING_RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          if [ -n "${TRIGGERING_RUN:-}" ]; then
+            run="$TRIGGERING_RUN"
+          else
+            run="$(gh run list --workflow tglauncher_nightly.yml --branch main --limit 10 \
+                     --json databaseId,conclusion \
+                     --jq '[.[] | select(.conclusion == "success")][0].databaseId')"
+          fi
+          if [ -z "$run" ] || [ "$run" = "null" ]; then
+            echo "::error::No successful nightly build found to mirror"
+            exit 1
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "Mirroring artifacts of run $run"
+
+      - name: Download the Windows files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p incoming
+          gh run download "${{ steps.source.outputs.run }}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern 'tglauncher_app-windows-*' \
+            --pattern 'TGLauncher_*-setup.exe' \
+            --dir incoming
+          find incoming -type f -printf '%s %p\n' | sort -rn
+
+      - name: Put them where the dist/ README points
+        id: stage
+        run: |
+          set -euo pipefail
+          version="$(sed -n -E '/^\[workspace\.package\]/,/^\[/ s/^version[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' Cargo.toml | head -n1)"
+          if [ -z "$version" ]; then
+            echo "::error::Could not read the version from [workspace.package] in Cargo.toml"
+            exit 1
+          fi
+          setup="$(find incoming -type f -name '*-setup.exe' -print -quit)"
+          portable="$(find incoming -type f -name 'tglauncher_app-windows-*.exe' -print -quit)"
+          for f in "$setup" "$portable"; do
+            if [ -z "$f" ]; then
+              echo "::error::The build did not contain the Windows installer and portable exe"
+              exit 1
+            fi
+          done
+
+          target_setup="dist/TGLauncher_${version}_x64-setup.exe"
+          target_portable="dist/TGLauncher_${version}_windows_x86_64.exe"
+          install -m 644 "$setup" "$target_setup"
+          install -m 644 "$portable" "$target_portable"
+
+          # The same names with an older version in them are the previous
+          # mirror's output; keeping them would leave a stale "download" in the
+          # folder that people would click by mistake.
+          for f in dist/TGLauncher_*_x64-setup.exe dist/TGLauncher_*_windows_*.exe; do
+            [ -e "$f" ] || continue
+            case "$f" in
+              "$target_setup"|"$target_portable") ;;
+              *) echo "removing stale $f"; git rm -q --ignore-unmatch "$f" || rm -f "$f" ;;
+            esac
+          done
+
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          ls -la dist
+
+      - name: Note where the files came from
+        run: |
+          set -euo pipefail
+          commit="${{ github.event.workflow_run.head_sha }}"
+          commit="${commit:0:7}"
+          [ -n "$commit" ] || commit="$(git rev-parse --short HEAD)"
+          # Marked for deletion by the next run (GitHub workflow expressions cannot
+          # start a line with `!`, so the comment does it).
+          {
+            printf '\n<!-- dist-mirror:start -->\n'
+            printf '_These two files are published automatically from build [%s](%s/%s/actions/runs/%s) (commit `%s`, %s). Do not edit them by hand._\n' \
+              "${{ steps.source.outputs.run }}" \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" \
+              "${{ steps.source.outputs.run }}" \
+              "$commit" \
+              "$(date -u +%Y-%m-%d)"
+            printf '<!-- dist-mirror:end -->\n'
+          } >> dist/README.md
+
+      - name: Commit if anything changed
+        run: |
+          set -euo pipefail
+          # Drop the note from the previous run first: it names that build, and a
+          # new one every night would grow the file. Matched on the markers the
+          # previous step wrote.
+          python3 - <<'PY'
+          import pathlib
+          import re
+
+          readme = pathlib.Path("dist/README.md")
+          text = readme.read_text(encoding="utf-8")
+          text = re.sub(
+              r"\n?<!-- dist-mirror:start -->.*?<!-- dist-mirror:end -->\n?",
+              "\n",
+              text,
+              flags=re.S,
+          )
+          readme.write_text(text.rstrip("\n") + "\n", encoding="utf-8")
+          PY
+
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "dist/ is already up to date with build ${{ steps.source.outputs.run }}"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A dist
+          git commit -m "dist: windows builds from nightly run ${{ steps.source.outputs.run }} (${{ steps.stage.outputs.version }})"
+          git push origin HEAD:main
