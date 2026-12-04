@@ -268,19 +268,18 @@ jobs:
           # upload glob then matched the *stale* setup.exe committed under dist/,
           # so every nightly shipped the same installer however much the binary
           # changed.
-          # `set -u` with a glob that matches nothing leaves the pattern as the
-          # literal word, so the patterns are expanded per extension rather than
-          # relying on one `[ -e ]` check to hide them.
-          for f in "${{ steps.outdir.outputs.dir }}"/*-setup.exe \
-                   "${{ steps.outdir.outputs.dir }}"/*.deb \
-                   "${{ steps.outdir.outputs.dir }}"/*.rpm \
-                   "${{ steps.outdir.outputs.dir }}"/*.AppImage \
-                   "${{ steps.outdir.outputs.dir }}"/*.dmg; do
-            case "$f" in
-              *'*'*) continue ;;
-            esac
+          out="${{ steps.outdir.outputs.dir }}"
+          echo "packager wrote:"
+          find "$out" -maxdepth 1 -type f -printf '  %f\n' | sort || true
+          staged=0
+          while IFS= read -r -d '' f; do
             cp "$f" dist/
-          done
+            staged=$((staged + 1))
+            echo "staged $(basename "$f")"
+          done < <(find "$out" -maxdepth 1 -type f \
+                     \( -name '*-setup.exe' -o -name '*.deb' -o -name '*.rpm' \
+                        -o -name '*.AppImage' -o -name '*.dmg' \) -print0)
+          echo "staged $staged package(s)"
           # Raw executable, renamed per platform so the unzipped uploads don't collide.
           bin="${{ steps.outdir.outputs.dir }}/tglauncher_app"
           ext=""
