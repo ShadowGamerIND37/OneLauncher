@@ -10,3 +10,7 @@ Linux/macOS packages published by CI use the matching `x86_64` / `aarch64`
 labels. `mods/` holds the optional TG mod jars (`TGPolyPlus`, `TGOneConfig`, `tgvanillahud`,
 `tgclient-hud`) — the launcher never installs them automatically; add them manually
 if you want them.
+
+<!-- dist-mirror:start -->
+_These two files are published automatically from build [47287504525](https://github.com/ShadowGamerIND37/TGLauncher/actions/runs/47287504525) (commit `2bbc4e9`, 2026-12-04). Do not edit them by hand._
+<!-- dist-mirror:end -->
