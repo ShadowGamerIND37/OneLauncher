@@ -61,17 +61,18 @@ jobs:
           echo "Mirroring artifacts of run $run"
 
       - name: Download the Windows files
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          mkdir -p incoming
-          gh run download "${{ steps.source.outputs.run }}" \
-            --repo "$GITHUB_REPOSITORY" \
-            --pattern 'tglauncher_app-windows-*' \
-            --pattern 'TGLauncher_*-setup.exe' \
-            --dir incoming
-          find incoming -type f -printf '%s %p\n' | sort -rn
+        # The supported way to fetch artifacts of another run: `gh run download`
+        # cross-referenced by run id is not one of the cases it handles.
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        with:
+          pattern: "{tglauncher_app-windows-*,TGLauncher_*-setup.exe}"
+          path: incoming
+          merge-multiple: true
+          run-id: ${{ steps.source.outputs.run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Show what arrived
+        run: find incoming -type f -printf '%s %p\n' | sort -rn
 
       - name: Put them where the dist/ README points
         id: stage
