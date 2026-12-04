@@ -284,6 +284,9 @@ jobs:
                      \( -name '*-setup.exe' -o -name '*.deb' -o -name '*.rpm' \
                         -o -name '*.AppImage' -o -name '*.dmg' \) -print0)
           echo "staged $staged package(s)"
+          # Temporary: the job log is not readable from outside a GitHub session.
+          find dist -maxdepth 1 -printf '%f (%s bytes)\n' > /tmp/dist-probe.txt 2>/dev/null || true
+          echo "::error title=dist after staging::$(tr '\n' ' ' < /tmp/dist-probe.txt | head -c 900)"
           # Raw executable, renamed per platform so the unzipped uploads don't collide.
           bin="${{ steps.outdir.outputs.dir }}/tglauncher_app"
           ext=""
