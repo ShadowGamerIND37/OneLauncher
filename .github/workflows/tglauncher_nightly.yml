@@ -263,10 +263,16 @@ jobs:
           mkdir -p dist
           # Human-facing installers only; skip the .sig-paired updater bundles
           # (no updater manifest is produced for unsigned nightly builds).
-          for f in "${{ steps.outdir.outputs.dir }}"/*.dmg \
+          #
+          # The NSIS setup.exe belongs here too: it used to be left out, and the
+          # upload glob then matched the *stale* setup.exe committed under dist/,
+          # so every nightly shipped the same installer however much the binary
+          # changed.
+          for f in "${{ steps.outdir.outputs.dir }}"/*-setup.exe \
                    "${{ steps.outdir.outputs.dir }}"/*.deb \
                    "${{ steps.outdir.outputs.dir }}"/*.rpm \
-                   "${{ steps.outdir.outputs.dir }}"/*.AppImage; do
+                   "${{ steps.outdir.outputs.dir }}"/*.AppImage \
+                   "${{ steps.outdir.outputs.dir }}"/*.dmg; do
             [ -e "$f" ] || continue
             cp "$f" dist/
           done
@@ -288,6 +294,25 @@ jobs:
           archive: false
           if-no-files-found: error
           retention-days: 14
+
+      - name: (Windows) Check the installer is this build's
+        # Cheap guard against the class of bug above: an installer older than the
+        # binary it is supposed to install means the wrong file was staged.
+        if: matrix.os_key == 'windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          exe="dist/tglauncher_app-windows-x86_64.exe"
+          setup="$(ls dist/*-setup.exe)"
+          if [ ! -f "$setup" ]; then
+            echo "::error::No installer was staged into dist/"
+            exit 1
+          fi
+          if [ "$setup" -ot "$exe" ]; then
+            echo "::error title=stale installer::$setup is older than $exe - the wrong setup.exe was staged"
+            exit 1
+          fi
+          ls -la "$setup" "$exe"
 
       - name: (Windows) Upload unsigned installer
         # The NSIS setup.exe was collected into dist/ but never uploaded, so a
