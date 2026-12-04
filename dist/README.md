@@ -6,8 +6,14 @@ Rust target-triple name for the same architecture Microsoft calls `x64`):
 - `TGLauncher_<version>_windows_x86_64.exe` — portable executable ("x86_64" = x64)
 - `TGLauncher_<version>_x64-setup.exe` — NSIS installer
 
-Linux/macOS packages published by CI use the matching `x86_64` / `aarch64`
-labels. `mods/` holds the optional TG mod jars (`TGPolyPlus`, `TGOneConfig`, `tgvanillahud`,
+These two files are refreshed automatically after every successful build of
+`main` (the note at the bottom of this file names the build) — so if the commit
+date on the folder looks old but the note names a recent run, the files are
+current.
+
+Linux/macOS packages are not mirrored here; download them from the **Artifacts**
+section of the newest run of the *TG Launcher Nightly* workflow. Their labels
+follow the same `x86_64` / `aarch64` names. `mods/` holds the optional TG mod jars (`TGPolyPlus`, `TGOneConfig`, `tgvanillahud`,
 `tgclient-hud`) — the launcher never installs them automatically; add them manually
 if you want them.
 
