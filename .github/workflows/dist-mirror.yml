@@ -162,21 +162,24 @@ jobs:
       - name: Commit if anything changed
         run: |
           set -euo pipefail
-          # Drop the note from the previous run first: it names that build, and a
-          # new one every night would grow the file. Matched on the markers the
-          # previous step wrote.
+          # Trim stale notes: one per run would grow the file forever. This runs
+          # *after* the binary staging above, so files that did not change no
+          # longer stop the note from being corrected.
           python3 - <<'PY'
           import pathlib
           import re
 
           readme = pathlib.Path("dist/README.md")
           text = readme.read_text(encoding="utf-8")
-          text = re.sub(
-              r"\n?<!-- dist-mirror:start -->.*?<!-- dist-mirror:end -->\n?",
-              "\n",
+          notes = list(re.finditer(
+              r"<!-- dist-mirror:start -->.*?<!-- dist-mirror:end -->\n?",
               text,
               flags=re.S,
-          )
+          ))
+          if len(notes) > 1:
+              # Keep the newest (the last one written), drop the rest.
+              for match in reversed(notes[:-1]):
+                  text = text[: match.start()] + text[match.end() :]
           readme.write_text(text.rstrip("\n") + "\n", encoding="utf-8")
           PY
 
