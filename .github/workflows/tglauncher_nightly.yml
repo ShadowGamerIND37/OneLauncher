@@ -268,12 +268,17 @@ jobs:
           # upload glob then matched the *stale* setup.exe committed under dist/,
           # so every nightly shipped the same installer however much the binary
           # changed.
+          # `set -u` with a glob that matches nothing leaves the pattern as the
+          # literal word, so the patterns are expanded per extension rather than
+          # relying on one `[ -e ]` check to hide them.
           for f in "${{ steps.outdir.outputs.dir }}"/*-setup.exe \
                    "${{ steps.outdir.outputs.dir }}"/*.deb \
                    "${{ steps.outdir.outputs.dir }}"/*.rpm \
                    "${{ steps.outdir.outputs.dir }}"/*.AppImage \
                    "${{ steps.outdir.outputs.dir }}"/*.dmg; do
-            [ -e "$f" ] || continue
+            case "$f" in
+              *'*'*) continue ;;
+            esac
             cp "$f" dist/
           done
           # Raw executable, renamed per platform so the unzipped uploads don't collide.
