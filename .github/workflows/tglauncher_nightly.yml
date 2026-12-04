@@ -284,9 +284,6 @@ jobs:
                      \( -name '*-setup.exe' -o -name '*.deb' -o -name '*.rpm' \
                         -o -name '*.AppImage' -o -name '*.dmg' \) -print0)
           echo "staged $staged package(s)"
-          # Temporary: the job log is not readable from outside a GitHub session.
-          find dist -maxdepth 1 -printf '%f (%s bytes)\n' > /tmp/dist-probe.txt 2>/dev/null || true
-          echo "::error title=dist after staging::$(tr '\n' ' ' < /tmp/dist-probe.txt | head -c 900)"
           # Raw executable, renamed per platform so the unzipped uploads don't collide.
           bin="${{ steps.outdir.outputs.dir }}/tglauncher_app"
           ext=""
@@ -307,18 +304,29 @@ jobs:
           retention-days: 14
 
       - name: (Windows) Check the installer is this build's
-        # Cheap guard against an installer older than the binary it installs,
-        # which is what a wrong file being staged looks like.
+        # The installer used to be shipped from the copy committed under dist/
+        # rather than the one this build produced, so check the bytes match what
+        # cargo-packager wrote. (An mtime comparison would not work: the portable
+        # exe is staged after the installer and so is always newer.)
         if: matrix.os_key == 'windows'
         shell: bash
         run: |
           set -euo pipefail
-          exe="dist/tglauncher_app-windows-x86_64.exe"
-          find dist -maxdepth 1 -name '*-setup.exe' -printf '  installer: %f\n' || true
-          if ! find dist -maxdepth 1 -name '*-setup.exe' -newer "$exe" -print -quit | grep -q .; then
-            echo "::error title=no fresh installer::dist/ holds no setup.exe newer than $(basename "$exe")"
+          out="${{ steps.outdir.outputs.dir }}"
+          built="$(find "$out" -maxdepth 1 -name '*-setup.exe' -printf '%f\n' | head -n1)"
+          if [ -z "$built" ]; then
+            echo "::error title=no installer built::cargo packager produced no *-setup.exe in $out"
             exit 1
           fi
+          if [ ! -f "dist/$built" ]; then
+            echo "::error title=installer not staged::$built is not in dist/"
+            exit 1
+          fi
+          if ! cmp -s "$out/$built" "dist/$built"; then
+            echo "::error title=wrong installer::$built in dist/ is not the file this build produced"
+            exit 1
+          fi
+          echo "shipping $built ($(stat -c%s "dist/$built") bytes, matches the build)"
 
       - name: (Windows) Upload unsigned installer
         # The NSIS setup.exe was collected into dist/ but never uploaded, so a
