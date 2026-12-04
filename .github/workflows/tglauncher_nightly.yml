@@ -271,6 +271,13 @@ jobs:
           out="${{ steps.outdir.outputs.dir }}"
           echo "packager wrote:"
           find "$out" -maxdepth 1 -type f -printf '  %f\n' | sort || true
+          # Temporary: the job log is not readable from outside a GitHub session,
+          # so a wrong path has to be visible in the annotations.
+          {
+            printf 'out=[%s] ' "$out"
+            find "$out" -maxdepth 1 -type f -printf '%f ' 2>/dev/null | head -c 900
+          } > /tmp/collect-probe.txt
+          echo "::error title=collect probe::$(tr '\n' ' ' < /tmp/collect-probe.txt)"
           staged=0
           while IFS= read -r -d '' f; do
             cp "$f" dist/
