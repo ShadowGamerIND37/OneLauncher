@@ -83,9 +83,19 @@ jobs:
             esac
             wanted=$((wanted + 1))
             echo "fetching $name"
-            gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${id}/zip" > "incoming/${name}.zip"
-            unzip -o -q "incoming/${name}.zip" -d incoming
-            rm -f "incoming/${name}.zip"
+            blob="incoming/${name}.bin"
+            if ! gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${id}/zip" > "$blob"; then
+              echo "::error title=could not fetch artifact $name::${RUN}/${id}"
+              exit 1
+            fi
+            # The nightly uploads with `archive: false`, so a single-file
+            # artifact comes back as the file itself, not a zip of it.
+            if [ "$(head -c 2 "$blob")" = "PK" ]; then
+              unzip -o -q "$blob" -d incoming || exit 1
+              rm -f "$blob"
+            else
+              mv "$blob" "incoming/${name}"
+            fi
           done < artifacts.txt
 
           if [ "$wanted" -eq 0 ]; then
